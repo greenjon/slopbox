@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Naslov</string>
     <string name="playback_sort_year">Godina</string>
     <string name="playback_sort_file_path">Putanja datoteke</string>
-    <string name="playback_no_debug_screens">Sockhop nema zaslone za otklanjanje pogrešaka.</string>
-    <string name="playback_cant_reboot">Sockhop ne može ponovno pokrenuti telefon.</string>
+    <string name="playback_no_debug_screens">Folkbox nema zaslone za otklanjanje pogrešaka.</string>
+    <string name="playback_cant_reboot">Folkbox ne može ponovno pokrenuti telefon.</string>
 </resources>

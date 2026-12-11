@@ -1,5 +1,5 @@
 /*
- * sb_cli: host-side test driver for the Sockhop engine. Decodes a file
+ * sb_cli: host-side test driver for the Folkbox engine. Decodes a file
  * through Rockbox codecs + DSP and writes a 16-bit stereo WAV.
  *
  *   sb_cli [options] IN... OUT.wav     (several INs play back to back,

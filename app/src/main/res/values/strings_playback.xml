@@ -35,6 +35,6 @@
     <string name="playback_sort_file_path">File Path</string>
 
     <!-- Toasts from shortcuts -->
-    <string name="playback_no_debug_screens">Sockhop has no debug screens.</string>
-    <string name="playback_cant_reboot">Sockhop can\'t reboot the phone.</string>
+    <string name="playback_no_debug_screens">Folkbox has no debug screens.</string>
+    <string name="playback_cant_reboot">Folkbox can\'t reboot the phone.</string>
 </resources>

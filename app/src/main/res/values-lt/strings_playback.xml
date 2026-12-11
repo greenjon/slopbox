@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Pavadinimas</string>
     <string name="playback_sort_year">Metai</string>
     <string name="playback_sort_file_path">Failo kelias</string>
-    <string name="playback_no_debug_screens">Sockhop neturi derinimo ekranų.</string>
-    <string name="playback_cant_reboot">Sockhop negali perkrauti telefono.</string>
+    <string name="playback_no_debug_screens">Folkbox neturi derinimo ekranų.</string>
+    <string name="playback_cant_reboot">Folkbox negali perkrauti telefono.</string>
 </resources>

@@ -1,17 +1,17 @@
-# Sockhop UI: touch-first and themeable
+# Folkbox UI: touch-first and themeable
 
-Status: planned 2026-11-21. All steps except 16 (widget and tile, now planned for 1.2) done 2026-11-21 and released in 1.1.0. Differences from the text below: text size is a Sockhop setting, not Rockbox's Font; step 4 gives Full Path tappable segments and Current Directory Only a dropdown.
+Status: planned 2026-11-21. All steps except 16 (widget and tile, now planned for 1.2) done 2026-11-21 and released in 1.1.0. Differences from the text below: text size is a Folkbox setting, not Rockbox's Font; step 4 gives Full Path tappable segments and Current Directory Only a dropdown.
 
 ## Goal
 
-Sockhop's screens follow cabbiev2, a skin made for players with buttons. On a phone that has two costs: things the
-buttons used to do are now slow or hidden, and the look is fixed. This plan makes Sockhop easier to use by touch and
+Folkbox's screens follow cabbiev2, a skin made for players with buttons. On a phone that has two costs: things the
+buttons used to do are now slow or hidden, and the look is fixed. This plan makes Folkbox easier to use by touch and
 lets people choose its colours and layout, while keeping Rockbox's settings, menus and `.cfg` files the source of truth.
 
 Rules for every step:
 
 - Use the Rockbox setting when one exists (theme colours, `selector type`, `scrollbar`, `statusbar`, `wps`, `font`)
-  rather than inventing a Sockhop one. New settings only where Rockbox has nothing.
+  rather than inventing a Folkbox one. New settings only where Rockbox has nothing.
 - Every behaviour that differs from Rockbox goes in `docs/DIFFERENCES.md` in the same change.
 - Default look stays cabbiev2. Anyone who changes nothing sees the same app, minus the popup problem (step 1).
 
@@ -37,7 +37,7 @@ Rockbox ties this to its own status bar: `statusbar` (Off / Top / Bottom) choose
 ### 3. Haptics
 
 `LocalHapticFeedback` on: long-press (context menus), each repeat of a held seek, Quick Screen value steps, EQ
-−/+ steps, and the bar crossing a cue / A-B marker while scrubbing. One switch in a Sockhop section (see step 9);
+−/+ steps, and the bar crossing a cue / A-B marker while scrubbing. One switch in a Folkbox section (see step 9);
 default on.
 
 ### 4. Breadcrumb title in Files
@@ -81,14 +81,14 @@ themes saved with Save Theme Settings work the same way.
 
 ### 8. Flat style and text size
 
-- Flat vs glossy: a new Sockhop setting; Flat skips the highlight in `glossyPill` and draws solid fills.
+- Flat vs glossy: a new Folkbox setting; Flat skips the highlight in `glossyPill` and draws solid fills.
 - Text size: Rockbox's `font` names a bitmap font file with a pixel height (`15-Adobe-Helvetica`). Offer a short
   list (Small / Normal / Large / Huge, written as font names) and scale `body` / `small` / row height from it.
 
-### 9. Sockhop section in Theme Settings
+### 9. Folkbox section in Theme Settings
 
 One place for settings Rockbox lacks: Flat style, Haptics, Album art accent (step 13), Navigation at bottom
-(step 14), Now Playing gestures (step 11). Saved in `config.cfg` with a `sockhop ` prefix so Rockbox ignores them.
+(step 14), Now Playing gestures (step 11). Saved in `config.cfg` with a `folkbox ` prefix so Rockbox ignores them.
 
 ## Phase 3: lists and Now Playing
 
@@ -141,7 +141,7 @@ and controls right) for every layout in step 13. Quick Screen and the EQ check t
 ### 16. Widget and Quick Settings tile
 
 Home-screen widget (art, title, prev / play / next) and a Quick Settings tile (play / pause, long-press opens
-Sockhop), both talking to the existing media session.
+Folkbox), both talking to the existing media session.
 
 ## Order
 

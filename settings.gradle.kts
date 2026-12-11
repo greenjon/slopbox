@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "sockhop"
+rootProject.name = "folkbox"
 include(":app")

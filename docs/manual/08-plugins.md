@@ -1,7 +1,7 @@
 # 8. Plugins
 
-Rockbox plugins are small programs that run on the player. Sockhop can't
-run Rockbox's plugins, so the music-related ones are rewritten for Sockhop,
+Rockbox plugins are small programs that run on the player. Folkbox can't
+run Rockbox's plugins, so the music-related ones are rewritten for Folkbox,
 keeping their menus, settings and files. *Plugins* in the main menu lists
 them under **apps**. Plugins that aren't about music (games, demos, image
 viewers) aren't ported.
@@ -28,7 +28,7 @@ resumes at the set time. Leave the Alarm Clock screen open until then.
 
 ## Last.fm Logger (`lastfm_scrobbler`)
 
-Turns Sockhop's playback log into a `.scrobbler.log` file, the format
+Turns Folkbox's playback log into a `.scrobbler.log` file, the format
 scrobbling tools read to submit your listening history to Last.fm,
 Libre.fm or ListenBrainz.
 

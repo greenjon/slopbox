@@ -25,6 +25,6 @@
     <string name="playback_sort_title">标题</string>
     <string name="playback_sort_year">年份</string>
     <string name="playback_sort_file_path">文件路径</string>
-    <string name="playback_no_debug_screens">Sockhop 没有调试界面。</string>
-    <string name="playback_cant_reboot">Sockhop 无法重启手机。</string>
+    <string name="playback_no_debug_screens">Folkbox 没有调试界面。</string>
+    <string name="playback_cant_reboot">Folkbox 无法重启手机。</string>
 </resources>

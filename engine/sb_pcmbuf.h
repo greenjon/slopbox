@@ -1,5 +1,5 @@
 /*
- * Sockhop PCM buffer between the decoder and the output, where gapless joins
+ * Folkbox PCM buffer between the decoder and the output, where gapless joins
  * and Rockbox-style crossfades happen. See sb_pcmbuf.c.
  *
  * SPDX-License-Identifier: GPL-2.0-or-later

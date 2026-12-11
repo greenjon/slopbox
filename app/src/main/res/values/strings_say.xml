@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- TalkBack words Sockhop adds (ui/A11y.kt Say): labels, actions, states. -->
+    <!-- TalkBack words Folkbox adds (ui/A11y.kt Say): labels, actions, states. -->
     <string name="say_volume">Volume</string>
     <string name="say_quick_screen">Quick Screen</string>
     <string name="say_progress">Position</string>

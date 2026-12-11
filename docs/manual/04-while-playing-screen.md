@@ -34,7 +34,7 @@ Other layouts are described [below](#layouts).
 
 Rewind and fast forward follow Rockbox's *FF/RW Min Step* and *FF/RW Accel*
 settings (*Playback Settings › Fast-Forward/Rewind*). With the phone's
-volume keys, the volume bar appears too. Sockhop has one volume, the
+volume keys, the volume bar appears too. Folkbox has one volume, the
 phone's media volume, which the *Volume* setting also changes.
 
 ## Touch and gestures
@@ -52,7 +52,7 @@ holds three buttons for a few seconds:
   Hotkey*.
 
 **Gestures** work over the art and the track lines. Each can be turned off
-in *Settings › Theme Settings › Sockhop › Now Playing Gestures*; all are on
+in *Settings › Theme Settings › Folkbox › Now Playing Gestures*; all are on
 by default.
 
 | Gesture | Does |
@@ -119,7 +119,7 @@ the WPS context menu lists them so you can jump to one.
 layout of Rockbox's pitch screen plugin. It changes the playback speed and
 pitch: by rate (both together, like a turntable), by semitones, or, with
 *Sound Settings › Timestretch* on, speed and pitch separately. The cells
-step the value; hold one to repeat. The setting is kept when Sockhop
+step the value; hold one to repeat. The setting is kept when Folkbox
 restarts, as Rockbox does.
 
 ## Layouts
@@ -141,13 +141,13 @@ The gestures, the pop-up and the controls work the same way in every
 layout. When the phone is turned sideways, every layout puts the art and
 track on the left and the progress bar and controls on the right.
 
-**Album Art Colours** (*Theme Settings › Sockhop*, off by default) take the
+**Album Art Colours** (*Theme Settings › Folkbox*, off by default) take the
 bar and button colours from the album art while the playing screen is
 showing, and go back to your theme's colours everywhere else.
 
 ## The Rater layout
 
-Sockhop's own layout, not a Rockbox skin, for rating a large collection
+Folkbox's own layout, not a Rockbox skin, for rating a large collection
 quickly, for example to decide what to keep. Choose **Rater** in *Theme
 Settings › While Playing Screen*, then play what you want to rate: a
 playlist from the Playlist Catalogue, a folder, or an artist or album from
@@ -159,12 +159,12 @@ and **Undo**, which puts the last rating back. A tap on a star key saves
 the rating (stored as Rockbox's rating, stars × 2, the value *Set Song
 Rating* sets) and, with *Next Track After Rating* on, moves to the next
 unrated track. Tracks must be in the database to be rated (see [The
-database](06-database.md)). After each rating Sockhop writes
+database](06-database.md)). After each rating Folkbox writes
 `database_changelog.txt` (*Export Modifications*) to your music folder, so
 other tools can read your ratings off the card.
 
 While Rater is the layout, the context menu has two more items, both on by
-default (they're also in *Theme Settings › Sockhop*):
+default (they're also in *Theme Settings › Folkbox*):
 
 - **Skip Rated Tracks**: whenever the player moves to another track (the
   track ends, you press ⏭, or you swipe), it passes over tracks that

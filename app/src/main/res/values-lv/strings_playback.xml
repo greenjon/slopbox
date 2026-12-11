@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Nosaukums</string>
     <string name="playback_sort_year">Gads</string>
     <string name="playback_sort_file_path">Faila ceļš</string>
-    <string name="playback_no_debug_screens">Sockhop nav atkļūdošanas ekrānu.</string>
-    <string name="playback_cant_reboot">Sockhop nevar pārstartēt tālruni.</string>
+    <string name="playback_no_debug_screens">Folkbox nav atkļūdošanas ekrānu.</string>
+    <string name="playback_cant_reboot">Folkbox nevar pārstartēt tālruni.</string>
 </resources>

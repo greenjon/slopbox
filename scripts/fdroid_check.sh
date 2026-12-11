@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Run F-Droid's own reproducible-build check locally, the way the fdroiddata CI "fdroid build" job does:
 # fdroidserver builds the tagged commit from GitHub inside F-Droid's buildserver image, downloads our signed
-# sockhop-vX.Y.Z.apk from the GitHub release (Binaries: in the metadata) and compares the two.
+# folkbox-vX.Y.Z.apk from the GitHub release (Binaries: in the metadata) and compares the two.
 #
-#   scripts/fdroid_check.sh [versionCode]     # default: the last build entry in docs/fdroid/llm.slop.sockhop.yml
+#   scripts/fdroid_check.sh [versionCode]     # default: the last build entry in docs/fdroid/llm.slop.folkbox.yml
 #
 # Needs podman (or CONTAINER=docker) and network. The tag must be pushed and its GitHub release must carry
-# sockhop-vX.Y.Z.apk. The build runs from GitHub, not from this working tree. Output and logs go to
+# folkbox-vX.Y.Z.apk. The build runs from GitHub, not from this working tree. Output and logs go to
 # build/fdroid-check/. Exit 0 = F-Droid would publish our signed APK.
 set -euo pipefail
 
-APPID=llm.slop.sockhop
+APPID=llm.slop.folkbox
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 META="$ROOT/docs/fdroid/$APPID.yml"
 IMAGE=registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie
@@ -39,7 +39,7 @@ echo "F-Droid build of $APPID:$VERCODE in $IMAGE (logs: $OUT/build.log)"
 
 # fdroidserver keeps the downloaded reference APK in tmp/binaries/ only when it matched the build.
 if [ -e "$OUT/tmp/binaries/${APPID}_$VERCODE.binary.apk" ]; then
-  echo "REPRODUCIBLE: F-Droid's build of $VERCODE matches the GitHub sockhop-vX.Y.Z.apk."
+  echo "REPRODUCIBLE: F-Droid's build of $VERCODE matches the GitHub folkbox-vX.Y.Z.apk."
 else
   echo "NOT REPRODUCIBLE (or build failed): see $OUT/build.log; diffoscope the APKs under $OUT/tmp/ and $OUT/unsigned/."
   exit 1

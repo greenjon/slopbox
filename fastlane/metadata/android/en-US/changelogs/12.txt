@@ -1,0 +1,1 @@
+Sockhop is now Folkbox. The app ID changed to llm.slop.folkbox, so it installs as a new app beside Sockhop. To bring your settings across, use Settings › Manage Settings › Save .cfg File in Sockhop, then Browse .cfg Files in Folkbox. Old SlopBox and Sockhop .cfg files still load.

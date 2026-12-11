@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Titulua</string>
     <string name="playback_sort_year">Urtea</string>
     <string name="playback_sort_file_path">Fitxategi Bidea</string>
-    <string name="playback_no_debug_screens">Sockhop-ek ez du arazketa pantailarik.</string>
-    <string name="playback_cant_reboot">Sockhop-ek ezin du telefonoa berrabiarazi.</string>
+    <string name="playback_no_debug_screens">Folkbox-ek ez du arazketa pantailarik.</string>
+    <string name="playback_cant_reboot">Folkbox-ek ezin du telefonoa berrabiarazi.</string>
 </resources>

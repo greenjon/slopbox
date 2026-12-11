@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Titlu</string>
     <string name="playback_sort_year">An</string>
     <string name="playback_sort_file_path">Calea fișierului</string>
-    <string name="playback_no_debug_screens">Sockhop nu are ecrane de depanare.</string>
-    <string name="playback_cant_reboot">Sockhop nu poate reporni telefonul.</string>
+    <string name="playback_no_debug_screens">Folkbox nu are ecrane de depanare.</string>
+    <string name="playback_cant_reboot">Folkbox nu poate reporni telefonul.</string>
 </resources>

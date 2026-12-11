@@ -1,13 +1,13 @@
-# Sockhop Manual
+# Folkbox Manual
 
-For Sockhop 1.1. Sockhop is a music player for Android built on Rockbox's
+For Folkbox 1.1. Folkbox is a music player for Android built on Rockbox's
 own code: its codecs, sound processing, settings, database menus and
 playlists. This manual describes how to use it on a phone.
 
 It is a modified version of the Rockbox manual. Rockbox's manual covers
 dozens of players with different buttons and screens. This one covers a
 single target, an Android phone with a touchscreen, and adds the parts that
-are Sockhop's own.
+are Folkbox's own.
 
 ## Contents
 
@@ -17,24 +17,24 @@ are Sockhop's own.
 4. [The While Playing Screen](04-while-playing-screen.md): controls, gestures, layouts, A-B repeat, the pitch screen
 5. [Playlists and bookmarks](05-playlists-and-bookmarks.md)
 6. [The database](06-database.md)
-7. [Settings](07-settings.md): sound, playback, general, themes and colours, Sockhop's own settings, settings files
+7. [Settings](07-settings.md): sound, playback, general, themes and colours, Folkbox's own settings, settings files
 8. [Plugins](08-plugins.md)
 9. [Files and advanced topics](09-advanced.md)
-10. [Appendix: the Settings menu](menu-tree.md), every item, with the ones Sockhop doesn't act on yet marked
+10. [Appendix: the Settings menu](menu-tree.md), every item, with the ones Folkbox doesn't act on yet marked
 
-Where Sockhop behaves differently from Rockbox, the details are in
+Where Folkbox behaves differently from Rockbox, the details are in
 [DIFFERENCES.md](../DIFFERENCES.md).
 
-Sockhop is a derivative work (a fork) of Rockbox (www.rockbox.org). It is
+Folkbox is a derivative work (a fork) of Rockbox (www.rockbox.org). It is
 not made, endorsed or supported by the Rockbox project. Please report
-problems at https://github.com/greenjon/sockhop/issues, not to Rockbox.
+problems at https://github.com/greenjon/folkbox/issues, not to Rockbox.
 
 ## Licence
 
 © 2003–2026 The Rockbox Team and its contributors,
 © 2004 Christi Alice Scarborough,
 © 2003 José Maria Garcia-Valdecasas Bernal & Peter Schlenker.
-Modifications © 2026 greenjon and the Sockhop contributors.
+Modifications © 2026 greenjon and the Folkbox contributors.
 
 Permission is granted to copy, distribute and/or modify this document under
 the terms of the GNU Free Documentation License, Version 1.2 or any later
@@ -42,7 +42,7 @@ version published by the Free Software Foundation; with no Invariant
 Sections, no Front-Cover Texts, and no Back-Cover Texts. A copy of the
 license is included in the file [COPYING-MANUAL](COPYING-MANUAL).
 
-Sockhop itself is free software under the GNU General Public License,
+Folkbox itself is free software under the GNU General Public License,
 version 2 or later.
 
 ## History
@@ -51,9 +51,9 @@ version 2 or later.
   contributors, Christi Alice Scarborough, José Maria Garcia-Valdecasas
   Bernal and Peter Schlenker. Published by the Rockbox project; source in
   Rockbox's `manual/` directory (https://www.rockbox.org/manual.shtml), as
-  included in Sockhop's `third_party/rockbox` submodule.
-- **Sockhop Manual** (2026). Modified by greenjon and the Sockhop
-  contributors: rewritten for the Android phone as Sockhop's only target,
+  included in Folkbox's `third_party/rockbox` submodule.
+- **Folkbox Manual** (2026). Modified by greenjon and the Folkbox
+  contributors: rewritten for the Android phone as Folkbox's only target,
   in Markdown, with the chapters on installation, buttons, recording, FM
-  radio, skins and the plugins Sockhop doesn't have removed, and Sockhop's
+  radio, skins and the plugins Folkbox doesn't have removed, and Folkbox's
   touch interface, themes, layouts and own settings and plugins added.

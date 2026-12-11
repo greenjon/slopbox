@@ -1,4 +1,4 @@
-# Host (Linux) build of the Sockhop engine test driver.
+# Host (Linux) build of the Folkbox engine test driver.
 #
 # Uses Rockbox's own build system, unmodified, for the codecs and libraries:
 #   make -C host rockbox   # configure + build Rockbox's warble target

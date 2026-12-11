@@ -25,6 +25,6 @@
     <string name="playback_sort_title">शीर्षक</string>
     <string name="playback_sort_year">वर्ष</string>
     <string name="playback_sort_file_path">फ़ाइल पाथ</string>
-    <string name="playback_no_debug_screens">Sockhop में कोई डीबग स्क्रीन नहीं है।</string>
-    <string name="playback_cant_reboot">Sockhop फ़ोन को रीबूट नहीं कर सकता।</string>
+    <string name="playback_no_debug_screens">Folkbox में कोई डीबग स्क्रीन नहीं है।</string>
+    <string name="playback_cant_reboot">Folkbox फ़ोन को रीबूट नहीं कर सकता।</string>
 </resources>

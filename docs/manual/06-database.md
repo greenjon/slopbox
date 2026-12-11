@@ -9,17 +9,17 @@ metadata parser, so the menus match what a Rockbox player shows.
 
 The database starts empty. Open **Database** from the main menu and tap
 **Initialize Now** (also in *Settings › General Settings › Database*).
-Sockhop reads every audio file in your music folder. The scan:
+Folkbox reads every audio file in your music folder. The scan:
 
 - shows its progress at the top of the Database screen,
 - keeps running if you leave the screen,
-- saves as it goes, so if Sockhop is closed partway it carries on at the
+- saves as it goes, so if Folkbox is closed partway it carries on at the
   next start without reading the same files again,
 - leaves the old database in use until it finishes.
 
 Afterwards, **Update Now** reads only new and changed files and drops
 missing ones. Turn on **Auto Update** to update the database each time
-Sockhop starts. **Initialize Now** starts again from nothing and loses the
+Folkbox starts. **Initialize Now** starts again from nothing and loses the
 runtime data (below); Update Now keeps it.
 
 ## Browsing
@@ -71,7 +71,7 @@ at the top of your music folder, in Rockbox's format: one line per track
 with its file name, rating, play count, last played and so on. *Import
 Modifications* reads such a file back.
 
-Use them to carry ratings and play counts between Sockhop and a Rockbox
+Use them to carry ratings and play counts between Folkbox and a Rockbox
 player (the paths match when the music sits at the same path on both, such
 as `/Music/...`), or for your own scripts to read. The Rater layout writes
 this file after every rating.
@@ -79,6 +79,6 @@ this file after every rating.
 ## Your own menus
 
 Rockbox's `tagnavi.config` includes a `tagnavi_custom.config` for menus of
-your own (the **Custom menu** item). Sockhop looks for that file in its
+your own (the **Custom menu** item). Folkbox looks for that file in its
 private app storage, which release builds give no way to reach yet, so the
 Custom menu is empty for now.

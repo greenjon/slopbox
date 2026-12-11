@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Titolo</string>
     <string name="playback_sort_year">Jaro</string>
     <string name="playback_sort_file_path">Dosiervojo</string>
-    <string name="playback_no_debug_screens">Sockhop ne havas sencimigajn ekranojn.</string>
-    <string name="playback_cant_reboot">Sockhop ne povas relanĉi la telefonon.</string>
+    <string name="playback_no_debug_screens">Folkbox ne havas sencimigajn ekranojn.</string>
+    <string name="playback_cant_reboot">Folkbox ne povas relanĉi la telefonon.</string>
 </resources>

@@ -6,7 +6,7 @@
 #   langs/<file>.json  {"rtl": 0|1, "strings": {LANG_*: text}, "labels": {index: [[value, text]...]},
 #                       "voice": {id: text}}
 #   "voice" is the <voice> text (genlang -o, after updatelang as Rockbox's build
-#   does) of the ids Sockhop speaks with Android's text-to-speech (VOICE_IDS).
+#   does) of the ids Folkbox speaks with Android's text-to-speech (VOICE_IDS).
 #   langs/index.json   [{"file", "locale", "name"}], Rockbox Utility's language table
 #                      (utils/rbutilqt/rbutil.ini [languages]) for the languages there are files for.
 #
@@ -15,7 +15,7 @@ import json, os, re, subprocess, sys, tempfile
 
 exe, lngdir, english_json, rb, outdir, target = sys.argv[1:7]
 
-# What Sockhop says: misc.c's battery announcement and talk_timedate().
+# What Folkbox says: misc.c's battery announcement and talk_timedate().
 VOICE_IDS = {"LANG_BATTERY_TIME", "VOICE_PERCENT", "LANG_CURRENT_TIME", "LANG_UNKNOWN"}
 
 

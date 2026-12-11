@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Pamagat</string>
     <string name="playback_sort_year">Taon</string>
     <string name="playback_sort_file_path">Path ng File</string>
-    <string name="playback_no_debug_screens">Walang debug screen ang Sockhop.</string>
-    <string name="playback_cant_reboot">Hindi kayang i-reboot ng Sockhop ang telepono.</string>
+    <string name="playback_no_debug_screens">Walang debug screen ang Folkbox.</string>
+    <string name="playback_cant_reboot">Hindi kayang i-reboot ng Folkbox ang telepono.</string>
 </resources>

@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Título</string>
     <string name="playback_sort_year">Año</string>
     <string name="playback_sort_file_path">Ruta del archivo</string>
-    <string name="playback_no_debug_screens">Sockhop no tiene pantallas de depuración.</string>
-    <string name="playback_cant_reboot">Sockhop no puede reiniciar el teléfono.</string>
+    <string name="playback_no_debug_screens">Folkbox no tiene pantallas de depuración.</string>
+    <string name="playback_cant_reboot">Folkbox no puede reiniciar el teléfono.</string>
 </resources>

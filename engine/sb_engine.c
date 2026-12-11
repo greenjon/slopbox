@@ -1,8 +1,8 @@
 /*
- * Sockhop playback engine.
+ * Folkbox playback engine.
  *
  * Derived from Rockbox's lib/rbcodec/test/warble.c
- * (Copyright (C) 2011 Sean Bartell), changed for Sockhop: no SDL, no
+ * (Copyright (C) 2011 Sean Bartell), changed for Folkbox: no SDL, no
  * command line, output through a PCM buffer (sb_pcmbuf), file-descriptor input, and DSP
  * settings that can be changed from another thread while a file plays.
  *
@@ -47,7 +47,7 @@
 
 #ifdef __ANDROID__
 #include <android/log.h>
-#define SB_LOG(...) __android_log_print(ANDROID_LOG_INFO, "Sockhop", __VA_ARGS__)
+#define SB_LOG(...) __android_log_print(ANDROID_LOG_INFO, "Folkbox", __VA_ARGS__)
 #else
 #define SB_LOG(...) fprintf(stderr, __VA_ARGS__)
 #endif
@@ -66,7 +66,7 @@ void debugf(const char *fmt, ...)
     va_list ap;
     va_start(ap, fmt);
 #ifdef __ANDROID__
-    __android_log_vprint(ANDROID_LOG_DEBUG, "Sockhop", fmt, ap);
+    __android_log_vprint(ANDROID_LOG_DEBUG, "Folkbox", fmt, ap);
 #else
     vfprintf(stderr, fmt, ap);
 #endif
@@ -78,7 +78,7 @@ void panicf(const char *fmt, ...)
     va_list ap;
     va_start(ap, fmt);
 #ifdef __ANDROID__
-    __android_log_vprint(ANDROID_LOG_FATAL, "Sockhop", fmt, ap);
+    __android_log_vprint(ANDROID_LOG_FATAL, "Folkbox", fmt, ap);
 #else
     vfprintf(stderr, fmt, ap);
 #endif
@@ -93,7 +93,7 @@ int find_first_set_bit(uint32_t value)
     return __builtin_ctz(value);
 }
 
-/* Where Rockbox's ROCKBOX_DIR ("/.rockbox") lives for Sockhop: the app's own
+/* Where Rockbox's ROCKBOX_DIR ("/.rockbox") lives for Folkbox: the app's own
  * storage (set by the app before anything reads codepage tables). */
 static char rockbox_dir[512];
 
@@ -436,7 +436,7 @@ static void ci_debugf(const char *fmt, ...)
     va_list ap;
     va_start(ap, fmt);
 #ifdef __ANDROID__
-    __android_log_vprint(ANDROID_LOG_DEBUG, "Sockhop", fmt, ap);
+    __android_log_vprint(ANDROID_LOG_DEBUG, "Folkbox", fmt, ap);
 #else
     vfprintf(stderr, fmt, ap);
 #endif
@@ -449,7 +449,7 @@ static void ci_logf(const char *fmt, ...)
     va_list ap;
     va_start(ap, fmt);
 #ifdef __ANDROID__
-    __android_log_vprint(ANDROID_LOG_DEBUG, "Sockhop", fmt, ap);
+    __android_log_vprint(ANDROID_LOG_DEBUG, "Folkbox", fmt, ap);
 #else
     vfprintf(stderr, fmt, ap);
     putc('\n', stderr);
@@ -461,11 +461,11 @@ static void ci_logf(const char *fmt, ...)
 static void stub_void_void(void) { }
 
 #ifdef HAVE_RECORDING
-/* Sockhop only loads decoders, so the encoder half of the codec API is never
+/* Folkbox only loads decoders, so the encoder half of the codec API is never
  * entered. Fail loudly instead of leaving these NULL. */
 static void stub_enc_unsupported(const char *func)
 {
-    panicf("Sockhop does not support encoding (%s)\n", func);
+    panicf("Folkbox does not support encoding (%s)\n", func);
 }
 static int ci_enc_pcmbuf_read(void *buf, int count)
 { (void)buf; (void)count; stub_enc_unsupported(__func__); return 0; }
@@ -511,7 +511,7 @@ static struct codec_api ci = {
     stub_void_void, /* yield */
 
 #if NUM_CORES > 1
-#error "Sockhop expects NUM_CORES == 1"
+#error "Folkbox expects NUM_CORES == 1"
 #endif
 
     stub_void_void, /* commit_dcache */
@@ -693,7 +693,7 @@ int sb_play_fd(int fd, const char *name, long start_ms, int serial,
 
     struct mp3entry id3;
     if (!read_metadata(&id3, fd, name)) {
-        SB_LOG("Sockhop: can't read metadata for %s\n", name);
+        SB_LOG("Folkbox: can't read metadata for %s\n", name);
         return -2;
     }
     lseek(fd, 0, SEEK_SET);
@@ -744,7 +744,7 @@ int sb_play_fd(int fd, const char *name, long start_ms, int serial,
              audio_formats[id3.codectype].codec_root_fn);
     void *dlcodec = dlopen(path, RTLD_NOW);
     if (!dlcodec) {
-        SB_LOG("Sockhop: dlopen %s failed: %s\n", path, dlerror());
+        SB_LOG("Folkbox: dlopen %s failed: %s\n", path, dlerror());
         return -3;
     }
     struct codec_header *c_hdr = dlsym(dlcodec, "__header");
@@ -752,7 +752,7 @@ int sb_play_fd(int fd, const char *name, long start_ms, int serial,
     if (!c_hdr || c_hdr->lc_hdr.magic != CODEC_MAGIC
             || c_hdr->lc_hdr.target_id != TARGET_ID
             || c_hdr->lc_hdr.api_version != CODEC_API_VERSION) {
-        SB_LOG("Sockhop: %s is not a compatible codec\n", path);
+        SB_LOG("Folkbox: %s is not a compatible codec\n", path);
         ret = -4;
     } else {
         *c_hdr->api = &ci;

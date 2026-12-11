@@ -1,23 +1,23 @@
-# Where Sockhop differs from Rockbox
+# Where Folkbox differs from Rockbox
 
-Sockhop aims to behave like Rockbox. This file records every known place where
+Folkbox aims to behave like Rockbox. This file records every known place where
 it doesn't, whether it's a shortcut, an Android limitation or something not
-built yet. Each entry says what Rockbox does and what Sockhop does instead.
+built yet. Each entry says what Rockbox does and what Folkbox does instead.
 Anything new goes here in the same change that introduces it.
 
 ## Playback engine
 
 - **Sound-menu low latency.** Rockbox lowers its buffering while you're in
   the sound menus (`lowlatency_callback`), so EQ and other DSP changes are
-  heard at once. Sockhop doesn't. With crossfade on, DSP changes are heard
+  heard at once. Folkbox doesn't. With crossfade on, DSP changes are heard
   only after the audio already buffered has played, which can be up to the
   fade-out delay + duration + 1 s.
 - **Buffer size without crossfade.** Rockbox buffers far ahead (file buffer
-  plus PCM buffer watermark). Sockhop decodes only 1/4 s ahead when crossfade
+  plus PCM buffer watermark). Folkbox decodes only 1/4 s ahead when crossfade
   is off, to keep settings changes quick.
 - **Seeking while the next track is already decoding.** Rockbox re-buffers
-  the current track. Sockhop restarts the current file at the seek position.
-- **Output rate.** Sockhop's DSP always outputs 44.1 kHz (the rate Rockbox's
+  the current track. Folkbox restarts the current file at the seek position.
+- **Output rate.** Folkbox's DSP always outputs 44.1 kHz (the rate Rockbox's
   `warble` configuration fixes) and Android resamples to the device rate.
   Rockbox's hosted builds also use a fixed rate, but hardware targets can
   differ.
@@ -31,10 +31,10 @@ Anything new goes here in the same change that introduces it.
   since the phone's volume keys go past any limit. It isn't in Sound
   Settings and isn't saved or loaded.
 - **Track skip beep.** Rockbox mixes the beep on its own mixer channel,
-  scaled by master volume, and it can sound while playback is paused. Sockhop
+  scaled by master volume, and it can sound while playback is paused. Folkbox
   mixes it into the output after volume and balance, and it isn't heard while
   paused.
-- **Fade on Stop/Pause.** Sockhop fades on pause and resume, but Stop is
+- **Fade on Stop/Pause.** Folkbox fades on pause and resume, but Stop is
   immediate. Rockbox also fades on stop.
 - **Codecs.** `sid` (cRSID) isn't built, because it uses GCC nested functions
   that the NDK's clang rejects. `ape` is missing on x86_64 only (MMX inline
@@ -50,11 +50,11 @@ Anything new goes here in the same change that introduces it.
   as recording, radio or hardware EQ, are absent.
 - **Menu callbacks** (e.g. `lowlatency_callback`, `eq_setting_callback`,
   item-hiding callbacks) aren't run. Every item is always shown.
-- **Dimmed items.** These are a Sockhop addition: settings Sockhop doesn't act
+- **Dimmed items.** These are a Folkbox addition: settings Folkbox doesn't act
   on yet are shown dimmed, but are still editable and saved.
 - **Value screens.** In Rockbox you scroll through values and the setting
   changes as you go (live for sound settings), then you confirm or cancel. In
-  Sockhop you tap a value, which applies it and goes back.
+  Folkbox you tap a value, which applies it and goes back.
 - **Graphical EQ.** The same screen, ranges and steps as Rockbox's. Touch
   is direct: tap a band, tap its type, gain, cutoff or Q to edit that, and
   step with −/+ (−−/++ for big steps), which repeat while held. Rockbox's
@@ -72,33 +72,33 @@ Anything new goes here in the same change that introduces it.
   Language lists them by file name with each one's own name (from Rockbox
   Utility's table) instead of browsing `/.rockbox/langs`; the setting is
   saved as Rockbox saves it (`lang: /.rockbox/langs/deutsch.lng`). With no
-  language chosen Rockbox uses English; Sockhop uses the phone's language
+  language chosen Rockbox uses English; Folkbox uses the phone's language
   when Rockbox has it (matched on Rockbox Utility's locales), else English,
   and the list's first line, Phone's language, goes back to that. Picking
   a language redraws every screen and returns to the top of Settings.
-  Sockhop's own text (its settings, notes and messages, and TalkBack words
+  Folkbox's own text (its settings, notes and messages, and TalkBack words
   Rockbox has no string for) is in Android string resources
   (`app/src/main/res/values/strings*.xml`), looked up in the language
   Rockbox's strings are in rather than the phone's. Its translations
   (`values-<language>/`) are unreviewed machine-translation drafts that use
-  each language's Rockbox terms; the licence notice in About Sockhop stays
+  each language's Rockbox terms; the licence notice in About Folkbox stays
   in English. Right-to-left languages
   show their text right to left, but lists aren't mirrored as Rockbox
   mirrors them.
   Browse .cfg Files and Browse EQ Presets open Android's file picker. There is
-  no bundled EQ preset folder. Browse Theme Files lists Sockhop's own themes
+  no bundled EQ preset folder. Browse Theme Files lists Folkbox's own themes
   (Cabbie, Ocean, OLED Black, Light, High Contrast; colours, Line Selector
   Type and Line Separator only) rather than Rockbox's, marks the one in use,
   and stays open so several can be tried; "Other theme file…" opens
   Android's file picker for themes of your own.
 - **Stored but unused.** Most General and Theme settings are saved and
   written to `.cfg` files but don't change anything yet.
-- **`.cfg` header.** Saved files say they were created by Sockhop, and give
+- **`.cfg` header.** Saved files say they were created by Folkbox, and give
   the Rockbox revision the settings were taken from.
 
 - **File View.** Sorting, Show Files, Show Filename Extensions, Show Path,
   Follow Playlist and Always Remember Last Folder work as in Rockbox.
-  "Supported" files are the ones Sockhop can do something with: audio,
+  "Supported" files are the ones Folkbox can do something with: audio,
   playlists, `.cfg` (loads the settings), `.cue` (shows its tracks), `.bmark`
   (lists its bookmarks) and `.lrc`/`.lrc8`/`.snc` (open the LRC Player).
   Other files, such as images and text, do nothing when opened, since their
@@ -107,7 +107,7 @@ Anything new goes here in the same change that introduces it.
 
 - **Default Codepage.** Tags without an encoding are read through Rockbox's
   own codepage tables, made at build time by Rockbox's `tools/codepages` and
-  kept in Sockhop's storage rather than `/.rockbox/codepages`.
+  kept in Folkbox's storage rather than `/.rockbox/codepages`.
 
 ## Playback settings
 
@@ -119,12 +119,12 @@ Anything new goes here in the same change that introduces it.
   cabbiev2's does. The notification and lock screen know only Media3's
   Off/All/One.
 - **A-B repeat.** Rockbox sets A and B with hardware buttons; cabbiev2's
-  touch screen has none for it. In Sockhop, with Repeat set to A-B, a row of
+  touch screen has none for it. In Folkbox, with Repeat set to A-B, a row of
   A, B and A-B ✕ (clear) buttons appears above the controls. The markers are
   drawn on the progress bar as Rockbox does. The B marker is checked every
   50 ms against Rockbox's 200 ms window.
 - **Party Mode.** Rockbox's playing screen also refuses Play while paused.
-  Sockhop lets a paused player resume, and locks pause, stop, seek and skip
+  Folkbox lets a paused player resume, and locks pause, stop, seek and skip
   only while music plays. Playing from the database or a playlist file
   queues the tracks last; Rockbox refuses with a "Party Mode" message (and
   does nothing for a track picked in a playlist file's viewer).
@@ -139,11 +139,11 @@ Anything new goes here in the same change that introduces it.
 - **FF/RW.** The acceleration follows Rockbox's `ffwd_rew()`, but steps
   repeat every 150 ms of holding (the UI's rate), not at Rockbox's button
   repeat rate.
-- **Cuesheets.** Rockbox also looks in `/.rockbox/cue/`. Sockhop doesn't,
+- **Cuesheets.** Rockbox also looks in `/.rockbox/cue/`. Folkbox doesn't,
   and checks only the embedded cuesheet or chapters, `<name>.cue` beside the
   file, and `<file>.cue`. Cuesheets without a BOM are read as ISO-8859-1;
   Rockbox uses the Default Codepage setting.
-- **Automatic Resume.** Resume points are kept per file in Sockhop. Rockbox
+- **Automatic Resume.** Resume points are kept per file in Folkbox. Rockbox
   keeps them in the database (`tagcache`), so there only database tracks get
   them. "In custom directories only" behaves like "No", because there's no
   directory list setting yet.
@@ -154,7 +154,7 @@ Anything new goes here in the same change that introduces it.
 - **Start Screen.** If music is already playing when the app opens, it shows
   the playing screen whatever the setting says. Recent Bookmarks and Open
   Plugin open the Main Menu.
-- **Minimum Stars and Play Unrated Tracks.** Sockhop additions at the end
+- **Minimum Stars and Play Unrated Tracks.** Folkbox additions at the end
   of Playback Settings (and Minimum Stars in the WPS context menu). Next,
   previous and automatic track changes pass over playlist entries rated
   below the minimum (stars are Rockbox ratings ÷ 2, rounded up), and over
@@ -163,7 +163,7 @@ Anything new goes here in the same change that introduces it.
   under "3 of 12", and its *Next:* line skips filtered tracks. The Rater
   layout's Skip Rated Tracks takes precedence while it's on (previous then
   isn't filtered, so you can go back and rate a track again).
-- **Headset Multi-Press Time.** A Sockhop addition at the end of Playback
+- **Headset Multi-Press Time.** A Folkbox addition at the end of Playback
   Settings. The headset button (KEYCODE_HEADSETHOOK or MEDIA_PLAY_PAUSE)
   plays/pauses with one press, skips to the next track with two and the
   previous track with three, using Rockbox's skip rules like the ⏮/⏭
@@ -178,17 +178,17 @@ Anything new goes here in the same change that introduces it.
 ## General settings
 
 - **Power off.** Rockbox's sleep timer and Idle Poweroff turn the player off.
-  Sockhop does what the clean shutdown does to playback: stop (with the stop
+  Folkbox does what the clean shutdown does to playback: stop (with the stop
   fade), save the resume point and end the playback service, which removes
   the notification. The app's screen, if open, stays.
-- **On the charger.** Rockbox checks for USB and the charger. Sockhop asks
+- **On the charger.** Rockbox checks for USB and the charger. Folkbox asks
   Android whether the phone is charging (USB charging counts).
 - **Key presses.** For the sleep timer and Idle Poweroff, any player command
-  (screen, notification, headset, lock screen) and any touch on Sockhop's
+  (screen, notification, headset, lock screen) and any touch on Folkbox's
   screens counts as a key press. Touches in other apps don't.
 - **Show Shutdown Message** shows a toast ("Shutting down...").
 - **Bookmark files.** Rockbox writes `<folder>.bmark` beside the music and
-  `/.rockbox/most-recent.bmark`. Sockhop keeps the same lines in its own
+  `/.rockbox/most-recent.bmark`. Folkbox keeps the same lines in its own
   storage (`files/bookmarks/`, `files/most-recent.bmark`), because Android
   grants it read-only access to the music folder. `bookmark.ignore` and
   `bookmark.unignore` files aren't checked.
@@ -196,30 +196,30 @@ Anything new goes here in the same change that introduces it.
   Rockbox. A playlist built by inserting tracks is bookmarked by its folder
   only when all its tracks share one.
 - **Shuffled bookmarks.** Rockbox stores its shuffle seed and rebuilds the
-  same order. Sockhop stores the track's place in natural order; loading
+  same order. Folkbox stores the track's place in natural order; loading
   reshuffles with that track first.
-- **Bookmark details.** The byte offset is written as 0, and Sockhop resumes
+- **Bookmark details.** The byte offset is written as 0, and Folkbox resumes
   by time. Pitch and speed are saved and restored as in Rockbox.
 - **Bookmark list actions.** Rockbox offers Resume or Delete from a context
-  menu. In Sockhop you tap to resume and hold to delete.
-- **"Ask" prompts.** They appear only when Sockhop's screen is connected to
+  menu. In Folkbox you tap to resume and hold to delete.
+- **"Ask" prompts.** They appear only when Folkbox's screen is connected to
   the player. Stopping from the notification or a headset doesn't ask.
 
 ## Playlists
 
 - **Play Last after a mid-playlist start.** When a playlist was started
   partway through, Rockbox rotates it and "Play Last" inserts at
-  `first_index`, which is the end of the rotated playlist. Sockhop doesn't
+  `first_index`, which is the end of the rotated playlist. Folkbox doesn't
   rotate, so "Play Last" always appends to the end of the list.
 - **Catalog folder.** The Playlist Catalog is `Playlists/` inside the chosen
   music folder, not `/Playlists` at the root of the storage. Android only
-  grants Sockhop the folder you picked. Absolute paths in playlist files are
+  grants Folkbox the folder you picked. Absolute paths in playlist files are
   still storage paths (`/Music/...`), as in Rockbox.
 - **Write access.** Saving or adding to a playlist needs write permission for
   the music folder. A folder picked before playlists existed was granted
   read-only, so you have to pick it again (General Settings › Database ›
   Select directories to scan).
-- **Saving with queued tracks.** Rockbox asks "Remove Queued Tracks?". Sockhop
+- **Saving with queued tracks.** Rockbox asks "Remove Queued Tracks?". Folkbox
   doesn't ask: it saves without the queued tracks and leaves them in the
   current playlist, which is what Rockbox does when you answer No.
 - **Playlist viewer.** A long press opens Rockbox's track menu (Playing
@@ -230,7 +230,7 @@ Anything new goes here in the same change that introduces it.
   Rockbox's seeded one.
 - **Opening a playlist file.** Rockbox's file browser plays a playlist file
   as soon as you pick it, while its Playlist Catalogue opens the same file in
-  the playlist viewer. Sockhop opens it in the viewer from both places, with
+  the playlist viewer. Folkbox opens it in the viewer from both places, with
   a Play row at the top that plays it from the start (checking for a
   bookmark, as Rockbox's file browser does, unless the list has unsaved
   edits). Why: a playlist is like a folder, and tapping a folder shows its
@@ -239,7 +239,7 @@ Anything new goes here in the same change that introduces it.
   apart rather than a design choice. Playing Next › Play, and a file
   shortcut, still play it straight away.
 - **Catalogue subfolders.** Rockbox's catalogue lists only the playlists in
-  the catalog folder itself; its filter hides folders. Sockhop lists
+  the catalog folder itself; its filter hides folders. Folkbox lists
   subfolders too (folders first, by name), and you can open them in the
   catalogue and Add to Existing Playlist.
   Why: grouping many playlists into folders is useful, and showing folders
@@ -247,7 +247,7 @@ Anything new goes here in the same change that introduces it.
   have no context menu; make, rename or delete them in the file browser.
 - **Catalogue and bookmarks.** Rockbox checks for a bookmark when you pick a
   playlist in the catalogue, before the viewer opens, and the next visit
-  reopens the playlist you last played from. Sockhop opens the viewer
+  reopens the playlist you last played from. Folkbox opens the viewer
   without checking (Play checks) and always starts at the catalogue list.
 - **Catalog folder from Set As.** "Set As... › Playlist Directory" works only
   for a folder inside the music folder.
@@ -263,9 +263,9 @@ Anything new goes here in the same change that introduces it.
   buffer.
 - **Queued tracks in the viewer.** They aren't drawn with Rockbox's separate
   queued icon.
-- **Sort Playlist.** A Sockhop addition, in the playlist viewer's track menu
+- **Sort Playlist.** A Folkbox addition, in the playlist viewer's track menu
   and in WPS context menu › Current Playlist. Rockbox can only put a
-  playlist back in its file order (unshuffle); Sockhop sorts it by Artist,
+  playlist back in its file order (unshuffle); Folkbox sorts it by Artist,
   Album Artist, Album, Title, Year or File Path, using the database's tags
   (or the file's, for tracks not in it). The playing track keeps playing
   where it lands, queued tracks still waiting stay right after it, shuffle
@@ -282,24 +282,24 @@ Anything new goes here in the same change that introduces it.
 - **WPS hotkey.** The first "context_wps" item is the WPS hotkey. Rockbox's
   touchscreen keymap fires it with a tap in the bottom-right cell of its 3x3
   grid, but cabbiev2's touch regions replace that grid and leave it unbound.
-  In Sockhop a long press on the "C" button of the playing screen's pop-up
+  In Folkbox a long press on the "C" button of the playing screen's pop-up
   runs it.
 - **Set Song Rating.** You pick 0 to 10 from a list rather than Rockbox's
   number spinner.
-- **Open With.** Rockbox lists its viewer plugins. Sockhop hands the file to
+- **Open With.** Rockbox lists its viewer plugins. Folkbox hands the file to
   another Android app through the system chooser.
 - **Open Plugin.** Choosing it for the WPS hotkey or a context item asks
-  which plugin, as Rockbox's open_plugin_browse does, but from Sockhop's
+  which plugin, as Rockbox's open_plugin_browse does, but from Folkbox's
   plugin list rather than a file browser over `.rock` files. The choice is
-  kept in Sockhop's preferences, not `open_plugin.dat`.
+  kept in Folkbox's preferences, not `open_plugin.dat`.
 - **Not offered.** PictureFlow, Set as Backdrop, and
   Set As › Database Directory or Recording Directory. Rockbox's Show in Files
   is offered from the playing screen and the database, as in Rockbox.
 - **Folder menu.** The menu button in the file browser's title bar is
-  Sockhop's own. It offers Playing Next on the folder, Paste, Create
+  Folkbox's own. It offers Playing Next on the folder, Paste, Create
   Directory and Change Music Folder, so an empty folder can still be pasted
   into. Rockbox shows Paste and Create Directory only in an item's context
-  menu (Sockhop does too).
+  menu (Folkbox does too).
 - **File operations.** They go through Android's storage framework. Moving
   tries a direct move first and then copy and delete, as Rockbox tries rename
   first. There's no "Copying..." or "Deleting..." progress and no way to
@@ -316,43 +316,43 @@ Anything new goes here in the same change that introduces it.
 - **Pitch screen.** It has the touchscreen layout of Rockbox's pitch screen
   plugin. A held cell repeats after 0.5 s and then every 0.1 s, which may
   differ from Rockbox's touchscreen timing. It has no voice. Pitch and speed
-  are kept like Rockbox's resume pitch and speed and restored when Sockhop
+  are kept like Rockbox's resume pitch and speed and restored when Folkbox
   starts.
 - **Start Directory.** "Set As... › Start Directory" takes effect the next
-  time Sockhop starts, which is Rockbox's equivalent of booting.
+  time Folkbox starts, which is Rockbox's equivalent of booting.
 
 ## Database and tags
 
-- **Database.** The database is Sockhop's own (`ui/db`), not Rockbox's
+- **Database.** The database is Folkbox's own (`ui/db`), not Rockbox's
   `tagcache`. Tags are read with Rockbox's metadata parser.
 - **Track numbers.** Rockbox reports "no track number" as -1; the database
   stores 0.
 - **Scans.** As in Rockbox, the old database stays in use until a scan
   finishes. A scan saves its progress every 250 newly read files; if
-  Sockhop is closed mid-scan, the scan carries on at the next start without
+  Folkbox is closed mid-scan, the scan carries on at the next start without
   reading those files again. "Auto Update" updates the database each time
-  Sockhop starts (Rockbox: at boot).
+  Folkbox starts (Rockbox: at boot).
 - **Runtime data.** Play count, rating, play time and last played follow
   Rockbox's rules (Gather Runtime Data, the 15 s rule, autoscore, the
   last-played serial, kept on Update Now and lost on Initialize Now). A file
-  that moved gets its statistics back as in Rockbox, but Sockhop compares the
+  that moved gets its statistics back as in Rockbox, but Folkbox compares the
   file name, artist, album and title themselves rather than their CRC32
   hashes. The playing screen doesn't show them, because there are no skins.
 - **Export and Import Modifications.** `database_changelog.txt` is written
   to and read from the top of the music folder, not Rockbox's database
   directory. Its file names are storage paths (`/Music/...`), so a changelog
   from a Rockbox player matches when the music sits at the same path.
-  `comment` and `grouping` are written empty because Sockhop's database
+  `comment` and `grouping` are written empty because Folkbox's database
   doesn't keep them, `lastoffset` is 0, and `lastelapsed` comes from
-  Sockhop's Automatic Resume points (and goes back into them on import).
+  Folkbox's Automatic Resume points (and goes back into them on import).
 
 ## Plugins
 
 - **Plugins are ports.** Rockbox plugins are C programs written against
-  Rockbox's plugin API and screen. Sockhop ports them one by one in Kotlin
+  Rockbox's plugin API and screen. Folkbox ports them one by one in Kotlin
   (Plugins › apps, …) and keeps their files and formats. Only music-related
   plugins are ported.
-- **Random Folder Advance.** `folder_advance_list.dat` is kept in Sockhop's
+- **Random Folder Advance.** `folder_advance_list.dat` is kept in Folkbox's
   own storage in Rockbox's binary format. The text files it exports and
   imports (`folder_advance_list.txt`) and the optional
   `folder_advance_dir.txt` sit at the top of the music folder, not in
@@ -370,7 +370,7 @@ Anything new goes here in the same change that introduces it.
   Inactive Colour.
 - **Last.fm Logger.** `.scrobbler.log` goes at the top of the music folder
   (Rockbox: the top of the player's disk), and the playback logs it reads
-  are Sockhop's own. Its `#CLIENT` line names Sockhop and its version. View
+  are Folkbox's own. Its `#CLIENT` line names Folkbox and its version. View
   log shows the playback log as a plain list rather than through the
   separate lastfm_scrobbler_viewer plugin.
 - **Alarm Clock.** It counts down only while its screen is showing, so it
@@ -380,7 +380,7 @@ Anything new goes here in the same change that introduces it.
 ## Interface
 
 - **Voice and TalkBack.** Rockbox speaks its own menus because a player
-  has no screen reader. On Android that's TalkBack's job, so Sockhop
+  has no screen reader. On Android that's TalkBack's job, so Folkbox
   describes its screens to TalkBack instead of voicing them. List lines
   are read with their state: a setting's value (which Rockbox lists don't
   show), "selected" for the current choice or track, "not used yet" for a
@@ -409,18 +409,18 @@ Anything new goes here in the same change that introduces it.
   Voice Directories, Voice Filenames and the .talk clip settings aren't
   used: TalkBack reads names.
 - **Spoken announcements.** Rockbox speaks with prerecorded `.voice` clips;
-  Sockhop uses Android's text-to-speech, saying Rockbox's `<voice>` words in
+  Folkbox uses Android's text-to-speech, saying Rockbox's `<voice>` words in
   the language in use (in English when the phone has no voice for it) and
   leaving numbers, times and dates to the speech engine. It is mixed over the
   music at Voice Prompt Volume without pausing it, as Rockbox's voice is.
   Announce Battery Level says the level as it falls past 50, 30, 15 and 5%,
-  none while charging, as Rockbox does, but only while Sockhop's player is
+  none while charging, as Rockbox does, but only while Folkbox's player is
   running, and again each time it starts. A "talk" shortcut says the time and
-  date (Voice Menus on): Rockbox says them when the line is voiced, Sockhop
+  date (Voice Menus on): Rockbox says them when the line is voiced, Folkbox
   when it's tapped, and TalkBack reads them as the line's state. The time is
-  12- or 24-hour as the phone is set (Sockhop has no Time Format setting).
+  12- or 24-hour as the phone is set (Folkbox has no Time Format setting).
 
-- **Theme engine.** There is none. Sockhop has a native cabbiev2-style
+- **Theme engine.** There is none. Folkbox has a native cabbiev2-style
   interface instead of Rockbox's skins.
 - **Theme colours.** Foreground, background, line selector start / end /
   text colour, list separator colour, Line Separator and Line Selector Type
@@ -428,7 +428,7 @@ Anything new goes here in the same change that introduces it.
   The defaults are cabbiev2's colours and its touchscreen Line Separator
   (Auto), the theme Rockbox installs by default, not the values compiled
   into Rockbox's settings table. With no
-  bitmaps to recolour, Sockhop derives the rest: the backdrop runs from a
+  bitmaps to recolour, Folkbox derives the rest: the backdrop runs from a
   lighter shade of the background at the top to the background, dim text
   and the greys of bars and panels are mixes of foreground and background,
   and the glossy controls and lit icons take the line selector colours.
@@ -442,35 +442,35 @@ Anything new goes here in the same change that introduces it.
   instead of the LCD's 5/6/5 bits. Touch: drag or tap a slider or step it
   with −/+ (repeat while held), then OK or Cancel. The picker shows a sample
   list in the new colour, and the Colours menu shows each colour's hex value.
-  Reset Colours returns to cabbiev2's colours, Sockhop's defaults, rather
+  Reset Colours returns to cabbiev2's colours, Folkbox's defaults, rather
   than the LCD defaults. When the chosen text and background are too close
   to read (under WCAG's 3:1), the screens on the way to the colours
   (Settings, Theme Settings, Colours, the picker, Browse Theme Files) draw
   in cabbiev2's colours so the choice can be undone; the picker warns
   before such a colour is saved.
 - **Playing screen popup.** cabbiev2 shows its Browse / Quick Screen /
-  Context Menu popup on any touch, over the track lines. Sockhop shows it
+  Context Menu popup on any touch, over the track lines. Folkbox shows it
   only for a tap on the track lines or the space around the art, so using
   the progress bar, the buttons or a gesture doesn't hide what's playing.
-- **Playing screen gestures.** Sockhop adds gestures over the art and
-  track lines, each switchable in Theme Settings › Sockhop › Now Playing
+- **Playing screen gestures.** Folkbox adds gestures over the art and
+  track lines, each switchable in Theme Settings › Folkbox › Now Playing
   Gestures (all on by default): swipe left / right for the next / previous
   track, swipe up for the playlist, double-tap to play or pause,
   long-press for the Context Menu, and a vertical drag along the right
   edge for the volume. With Double-Tap on, a single tap waits a moment to
   be sure it isn't a double one.
-- **Sockhop settings.** Settings Rockbox doesn't have sit in Theme Settings
-  › Sockhop and are saved in `config.cfg` under `sockhop ...` names, which
-  Rockbox ignores. `.cfg` files saved before the app was renamed from
-  SlopBox, with `slopbox ...` names, still load.
-- **Haptic feedback.** In place of a player's button clicks, Sockhop
+- **Folkbox settings.** Settings Rockbox doesn't have sit in Theme Settings
+  › Folkbox and are saved in `config.cfg` under `folkbox ...` names, which
+  Rockbox ignores. `.cfg` files saved under the app's earlier names,
+  SlopBox and Sockhop, with `slopbox ...` or `sockhop ...` names, still load.
+- **Haptic feedback.** In place of a player's button clicks, Folkbox
   vibrates briefly on long-presses, gestures, each step of a held seek or
   −/+ button, Quick Screen changes, edge volume steps and each new letter
-  while dragging the scroll bar (Theme Settings › Sockhop › Haptic
+  while dragging the scroll bar (Theme Settings › Folkbox › Haptic
   Feedback, on by default; Android's own touch vibration setting applies
   too).
-- **While Playing Screen layouts.** Sockhop doesn't read `.wps` skins.
-  Theme Settings › While Playing Screen picks one of Sockhop's own layouts,
+- **While Playing Screen layouts.** Folkbox doesn't read `.wps` skins.
+  Theme Settings › While Playing Screen picks one of Folkbox's own layouts,
   saved in the `wps` setting under a skin name: Cabbie (`cabbiev2`, the
   default), Big Art (`slop-bigart`: the art across the screen with the
   track over it, on a blurred copy of the art on Android 12 and later),
@@ -478,11 +478,11 @@ Anything new goes here in the same change that introduces it.
   (`slop-minimal`: no art, only skip and play/pause) and Rater
   (`slop-rater`, below). On every layout the time left can be tapped to show the track's length instead, the progress
   bar thickens while it's dragged, and the Cabbie layout shows the codec
-  line under the artist when there is art. Theme Settings › Sockhop ›
+  line under the artist when there is art. Theme Settings › Folkbox ›
   Album Art Colours on While Playing Screen (off by default) takes the
   line selector colours, and so the bars and buttons, from the art while
   that screen is showing.
-- **Rater layout** (`slop-rater`). Sockhop's own, for rating a big
+- **Rater layout** (`slop-rater`). Folkbox's own, for rating a big
   collection quickly; a Rockbox skin can show a rating (`%rr`) but has no
   way to set one. It is Minimal with the track's stars under it and one key
   per star (1 to 5), stored as the Rockbox rating stars × 2, the same value
@@ -491,7 +491,7 @@ Anything new goes here in the same change that introduces it.
   the ratings reach the card without a trip to the Database menu. Tracks
   must be in the database to be rated. While it's the While Playing Screen
   the context menu has two items Rockbox doesn't, also in Theme Settings ›
-  Sockhop, both on by default: Skip Rated Tracks (the player passes over
+  Folkbox, both on by default: Skip Rated Tracks (the player passes over
   rated tracks when it changes track, whether a track ends, Next is
   pressed or a hop runs past the end) and Next Track After Rating. On this
   layout a swipe across the track always changes track (to the next unrated one
@@ -500,24 +500,24 @@ Anything new goes here in the same change that introduces it.
   plugin of 1.1.0: its Play Playlist is the Playlist Catalogue or the file
   browser, and its Order is Shuffle or the database's views. Sorting the
   queue that's playing by artist, album, year or title went with it.
-- **Look.** Theme Settings › Sockhop › Flat Style (off by default) drops
+- **Look.** Theme Settings › Folkbox › Flat Style (off by default) drops
   the gloss from bars, buttons and icons. Text Size (Small, Normal, Large,
-  Huge) scales the type and line heights; it's Sockhop's own setting, and
+  Huge) scales the type and line heights; it's Folkbox's own setting, and
   Rockbox's Font setting is still unused.
-- **Navigation at Bottom.** Theme Settings › Sockhop › Navigation at Bottom
+- **Navigation at Bottom.** Theme Settings › Folkbox › Navigation at Bottom
   (off by default) moves each screen's title bar (back, title, buttons) to
   the bottom, above the mini-player, for one-handed use.
 - **Playlist viewer editing.** Besides Rockbox's context menu (Remove,
   Move), a line can be swiped left to remove it, with Undo for a few
   seconds, and dragged by its ≡ handle to move it.
-- **Rotation.** Rockbox's screens have one fixed size. Sockhop follows the
+- **Rotation.** Rockbox's screens have one fixed size. Folkbox follows the
   phone's rotation; in landscape the While Playing Screen puts the art and
   track on the left and the bar and controls on the right.
 - **File browser title.** With Show Path set to Full Path, each folder in
   the path can be tapped to go back up to it. With Current Directory Only,
   tapping the folder's name lists the folders above it to jump to.
 - **Status Bar.** Rockbox's status bar shows battery, volume and play
-  state icons. Sockhop has Android's for that, and uses the Status Bar
+  state icons. Folkbox has Android's for that, and uses the Status Bar
   setting to place a mini-player instead: a strip with a progress line,
   album art, title, artist and play/pause (hold: stop). Tapping it, or
   swiping from it into the screen, opens the While Playing Screen. It is
@@ -534,15 +534,15 @@ Anything new goes here in the same change that introduces it.
   number elsewhere. Rockbox's scroll bar only shows position.
 - **Main menu.** It has Rockbox's order and Settings > Main Menu
   customisation (a port of the main_menu_config plugin), but only the items
-  Sockhop has: no Recording or FM Radio. Sockhop doesn't use the Rockbox name
+  Folkbox has: no Recording or FM Radio. Folkbox doesn't use the Rockbox name
   or logo for itself.
 - **System menu.** Rockbox's Rockbox Info, Credits, Running Time and Legal
-  Notices, plus About Sockhop; no Debug (Keep Out) menu, since its screens
-  are about player hardware. Rockbox Info is "Sockhop Info": battery, the
+  Notices, plus About Folkbox; no Debug (Keep Out) menu, since its screens
+  are about player hardware. Rockbox Info is "Folkbox Info": battery, the
   music folder, version (with the Rockbox revision), date, time and free
-  space on internal storage and the SD card. It has no buffer line (Sockhop
+  space on internal storage and the SD card. It has no buffer line (Folkbox
   decodes as it plays rather than filling a big buffer) and no battery time
-  estimate. Running Time counts while Sockhop's playback service is running,
+  estimate. Running Time counts while Folkbox's playback service is running,
   not while the phone is on; it resets when the charger is unplugged, as in
   Rockbox.
 - **Quick Screen.** It shows Rockbox's four configurable items and uses
@@ -551,9 +551,9 @@ Anything new goes here in the same change that introduces it.
   Rockbox's arrows.
 - **Setting context menu.** A long press on a setting gives Rockbox's menu.
   A long press on a submenu just opens it.
-- **Shortcuts.** `shortcuts.txt` is kept in Sockhop's own storage, not
+- **Shortcuts.** `shortcuts.txt` is kept in Folkbox's own storage, not
   `/.rockbox/`. Its format is Rockbox's. "debug" shortcuts and "reboot" only
-  say they aren't available, "shutdown" closes Sockhop as Idle Poweroff does,
+  say they aren't available, "shutdown" closes Folkbox as Idle Poweroff does,
 "talk" time shortcuts say the time (see Spoken announcements), and the `icon:` number is kept
-  but Sockhop picks the icon by type. A "browse" shortcut to a file opens its
+  but Folkbox picks the icon by type. A "browse" shortcut to a file opens its
   folder with the file selected; a "file" shortcut plays it.

@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Título</string>
     <string name="playback_sort_year">Ano</string>
     <string name="playback_sort_file_path">Caminho do Ficheiro</string>
-    <string name="playback_no_debug_screens">O Sockhop não tem ecrãs de depuração.</string>
-    <string name="playback_cant_reboot">O Sockhop não pode reiniciar o telemóvel.</string>
+    <string name="playback_no_debug_screens">O Folkbox não tem ecrãs de depuração.</string>
+    <string name="playback_cant_reboot">O Folkbox não pode reiniciar o telemóvel.</string>
 </resources>

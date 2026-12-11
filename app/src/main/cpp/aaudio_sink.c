@@ -1,5 +1,5 @@
 /*
- * AAudio output for the Sockhop engine: a blocking stereo int16 stream.
+ * AAudio output for the Folkbox engine: a blocking stereo int16 stream.
  * Blocking writes pace the decoder, so no ring buffer is needed.
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -12,7 +12,7 @@
 
 #include "aaudio_sink.h"
 
-#define LOG(...) __android_log_print(ANDROID_LOG_INFO, "Sockhop", __VA_ARGS__)
+#define LOG(...) __android_log_print(ANDROID_LOG_INFO, "Folkbox", __VA_ARGS__)
 
 struct sb_aaudio {
     AAudioStream *stream;

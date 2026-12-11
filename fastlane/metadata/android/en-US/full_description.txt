@@ -1,6 +1,6 @@
-Sockhop is a music player for your own music files, built on the codecs, sound processing and settings of Rockbox, the open-source firmware for portable music players. Its idea is Rockbox's "more is more": every setting is there, nothing is hidden for your own good.
+Folkbox is a music player for your own music files, built on the codecs, sound processing and settings of Rockbox, the open-source firmware for portable music players. Its idea is Rockbox's "more is more": every setting is there, nothing is hidden for your own good.
 
-Sockhop is a derivative work (a fork) of Rockbox. It is not made, endorsed or supported by the Rockbox project; please report Sockhop problems on Sockhop's issue tracker, not to them.
+Folkbox is a derivative work (a fork) of Rockbox. It is not made, endorsed or supported by the Rockbox project; please report Folkbox problems on Folkbox's issue tracker, not to them.
 
 <b>Playback</b>
 <ul>
@@ -25,4 +25,4 @@ Sockhop is a derivative work (a fork) of Rockbox. It is not made, endorsed or su
 
 Playback runs as an Android media service: it keeps playing with the screen off, shows a notification and lock-screen controls, and answers headset and Bluetooth buttons (two presses for next, three for previous).
 
-Sockhop has no network access, no ads and no tracking. Much of it was written with AI help, hence the "slop" in its app ID. It is GPL-2.0-or-later, like Rockbox; Rockbox's full credits list is in the app (System › Credits).
+Folkbox has no network access, no ads and no tracking. Much of it was written with AI help, hence the "slop" in its app ID. It is GPL-2.0-or-later, like Rockbox; Rockbox's full credits list is in the app (System › Credits).

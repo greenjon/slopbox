@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Titel</string>
     <string name="playback_sort_year">Jaar</string>
     <string name="playback_sort_file_path">Bestandspad</string>
-    <string name="playback_no_debug_screens">Sockhop heeft geen debugschermen.</string>
-    <string name="playback_cant_reboot">Sockhop kan de telefoon niet opnieuw opstarten.</string>
+    <string name="playback_no_debug_screens">Folkbox heeft geen debugschermen.</string>
+    <string name="playback_cant_reboot">Folkbox kan de telefoon niet opnieuw opstarten.</string>
 </resources>

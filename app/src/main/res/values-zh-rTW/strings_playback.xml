@@ -25,6 +25,6 @@
     <string name="playback_sort_title">標題</string>
     <string name="playback_sort_year">年份</string>
     <string name="playback_sort_file_path">檔案路徑</string>
-    <string name="playback_no_debug_screens">Sockhop 沒有除錯畫面。</string>
-    <string name="playback_cant_reboot">Sockhop 無法重新啟動手機。</string>
+    <string name="playback_no_debug_screens">Folkbox 沒有除錯畫面。</string>
+    <string name="playback_cant_reboot">Folkbox 無法重新啟動手機。</string>
 </resources>

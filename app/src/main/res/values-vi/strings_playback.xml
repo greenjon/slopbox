@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Tiêu đề</string>
     <string name="playback_sort_year">Năm</string>
     <string name="playback_sort_file_path">Đường dẫn tệp</string>
-    <string name="playback_no_debug_screens">Sockhop không có màn hình gỡ lỗi.</string>
-    <string name="playback_cant_reboot">Sockhop không thể khởi động lại điện thoại.</string>
+    <string name="playback_no_debug_screens">Folkbox không có màn hình gỡ lỗi.</string>
+    <string name="playback_cant_reboot">Folkbox không thể khởi động lại điện thoại.</string>
 </resources>

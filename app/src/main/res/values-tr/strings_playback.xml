@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Başlık</string>
     <string name="playback_sort_year">Yıl</string>
     <string name="playback_sort_file_path">Dosya Yolu</string>
-    <string name="playback_no_debug_screens">Sockhop\'ın hata ayıklama ekranları yok.</string>
-    <string name="playback_cant_reboot">Sockhop telefonu yeniden başlatamaz.</string>
+    <string name="playback_no_debug_screens">Folkbox\'ın hata ayıklama ekranları yok.</string>
+    <string name="playback_cant_reboot">Folkbox telefonu yeniden başlatamaz.</string>
 </resources>

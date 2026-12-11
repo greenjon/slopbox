@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Titel</string>
     <string name="playback_sort_year">År</string>
     <string name="playback_sort_file_path">Filsökväg</string>
-    <string name="playback_no_debug_screens">Sockhop har inga felsökningsskärmar.</string>
-    <string name="playback_cant_reboot">Sockhop kan inte starta om telefonen.</string>
+    <string name="playback_no_debug_screens">Folkbox har inga felsökningsskärmar.</string>
+    <string name="playback_cant_reboot">Folkbox kan inte starta om telefonen.</string>
 </resources>

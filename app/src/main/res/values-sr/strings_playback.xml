@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Наслов</string>
     <string name="playback_sort_year">Година</string>
     <string name="playback_sort_file_path">Путања фајла</string>
-    <string name="playback_no_debug_screens">Sockhop нема екране за отклањање грешака.</string>
-    <string name="playback_cant_reboot">Sockhop не може да рестартује телефон.</string>
+    <string name="playback_no_debug_screens">Folkbox нема екране за отклањање грешака.</string>
+    <string name="playback_cant_reboot">Folkbox не може да рестартује телефон.</string>
 </resources>

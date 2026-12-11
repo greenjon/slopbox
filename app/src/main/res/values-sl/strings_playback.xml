@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Naslov</string>
     <string name="playback_sort_year">Leto</string>
     <string name="playback_sort_file_path">Pot datoteke</string>
-    <string name="playback_no_debug_screens">Sockhop nima razhroščevalnih zaslonov.</string>
-    <string name="playback_cant_reboot">Sockhop ne more znova zagnati telefona.</string>
+    <string name="playback_no_debug_screens">Folkbox nima razhroščevalnih zaslonov.</string>
+    <string name="playback_cant_reboot">Folkbox ne more znova zagnati telefona.</string>
 </resources>

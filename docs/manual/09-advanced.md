@@ -1,8 +1,8 @@
 # 9. Files and advanced topics
 
-## Where Sockhop keeps things
+## Where Folkbox keeps things
 
-Sockhop uses two places.
+Folkbox uses two places.
 
 **Your music folder**, the folder you chose, which you can reach from a
 computer or a file manager:
@@ -15,22 +15,22 @@ computer or a file manager:
 | `folder_advance_list.txt`, `folder_advance_dir.txt` | Random Folder Advance's text list and scan filter |
 | `.cfg` files | Wherever you saved them with *Manage Settings* |
 
-**Sockhop's own app storage**, which Android keeps private to the app:
+**Folkbox's own app storage**, which Android keeps private to the app:
 `config.cfg` (your settings), the database, the resume state, bookmarks
 (`bookmarks/`, `most-recent.bmark`), the playback log, `shortcuts.txt`,
 Random Folder Advance's `folder_advance_list.dat`, and each plugin's
 settings (`lastfm_scrobbler.cfg`, `lrcplayer.cfg`).
-Uninstalling Sockhop deletes these. To keep your settings, save them with
+Uninstalling Folkbox deletes these. To keep your settings, save them with
 *Manage Settings › Save .cfg File* first, and your ratings and play counts
 with *Export Modifications*.
 
 ## Settings files
 
-Sockhop saves settings in Rockbox's `.cfg` format: plain text, one setting
+Folkbox saves settings in Rockbox's `.cfg` format: plain text, one setting
 per line, written `name: value`, with lines starting with `#` ignored.
 
 ```
-# .cfg file created by Sockhop (settings from Rockbox 3a299f5dea)
+# .cfg file created by Folkbox (settings from Rockbox 3a299f5dea)
 bass: 2
 crossfeed: meier
 eq enabled: on
@@ -41,11 +41,11 @@ selector type: bar (gradient)
 
 - **Volume** isn't saved or loaded: it's the phone's media volume.
 - **Names and values** are Rockbox's, so a file from a Rockbox player loads
-  in Sockhop and the other way round. Settings one side doesn't know are
+  in Folkbox and the other way round. Settings one side doesn't know are
   skipped.
 - **Colours** are six hex digits, `rrggbb`, as Rockbox writes them.
-- **Sockhop's own settings** are written as `sockhop …` (for example
-  `sockhop flat style: on`), which Rockbox ignores.
+- **Folkbox's own settings** are written as `folkbox …` (for example
+  `folkbox flat style: on`), which Rockbox ignores.
 - `config.cfg` holds only the settings you've changed from their defaults.
   *Save .cfg File* writes every setting, and *Save Sound Settings* and *Save
   Theme Settings* only those.
@@ -69,25 +69,25 @@ selector type: bar (gradient)
 
 ## Defaults that differ from Rockbox
 
-Sockhop starts with a few defaults of its own:
+Folkbox starts with a few defaults of its own:
 
 - *Status Bar* is Bottom (the mini-player at the bottom), where Rockbox's
   is Top.
 - The colours are cabbiev2's, and *Line Separator* is Auto, as in the
   theme Rockbox installs by default.
 
-A `.cfg` file without these lines therefore gives Sockhop's defaults.
+A `.cfg` file without these lines therefore gives Folkbox's defaults.
 
 ## Custom database menus
 
 Rockbox's database menus come from `tagnavi.config`, which includes
-`tagnavi_custom.config` for your own menus. Sockhop reads that file from its
+`tagnavi_custom.config` for your own menus. Folkbox reads that file from its
 private storage, which release builds give no way to reach yet. Custom
 menus are planned.
 
 ## Codecs
 
-Sockhop plays what Rockbox plays: MP3 and the other MPEG audio layers,
+Folkbox plays what Rockbox plays: MP3 and the other MPEG audio layers,
 FLAC, Ogg Vorbis, Opus, Speex, AAC and HE-AAC, ALAC, WAV/AIFF/AU, WavPack,
 Monkey's Audio (APE), Musepack, TTA, Shorten, WMA and WMA Pro, AC3, ATRAC3,
 Cook/RealAudio, DSD, tracker modules (MOD), and game music formats (NSF,
@@ -96,8 +96,8 @@ supported.
 
 ## Getting help and reporting problems
 
-Report problems with Sockhop at
-https://github.com/greenjon/sockhop/issues, not to the Rockbox project.
+Report problems with Folkbox at
+https://github.com/greenjon/folkbox/issues, not to the Rockbox project.
 Every known difference from Rockbox's behaviour is listed in
 [DIFFERENCES.md](../DIFFERENCES.md); check it first when something behaves
 differently from a Rockbox player.

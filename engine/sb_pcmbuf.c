@@ -1,5 +1,5 @@
 /*
- * Sockhop PCM buffer: decoded (post-DSP) audio waiting to be played, and the
+ * Folkbox PCM buffer: decoded (post-DSP) audio waiting to be played, and the
  * place where tracks are joined -- gapless, or crossfaded the way Rockbox's
  * apps/pcmbuf.c does it (pcmbuf_start_track(), crossfade_start(),
  * crossfade_find_buftail(), write_to_crossfade()).

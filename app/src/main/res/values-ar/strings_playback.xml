@@ -25,6 +25,6 @@
     <string name="playback_sort_title">العنوان</string>
     <string name="playback_sort_year">السنة</string>
     <string name="playback_sort_file_path">مسار الملف</string>
-    <string name="playback_no_debug_screens">لا يحتوي Sockhop على شاشات تصحيح.</string>
-    <string name="playback_cant_reboot">لا يستطيع Sockhop إعادة تشغيل الهاتف.</string>
+    <string name="playback_no_debug_screens">لا يحتوي Folkbox على شاشات تصحيح.</string>
+    <string name="playback_cant_reboot">لا يستطيع Folkbox إعادة تشغيل الهاتف.</string>
 </resources>

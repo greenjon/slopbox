@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds, signs (local key, key.properties) and publishes a Sockhop release on GitHub.
+# Builds, signs (local key, key.properties) and publishes a Folkbox release on GitHub.
 #   scripts/release.sh 1.0.0 [notes-file]
 # Sets versionName (and bumps versionCode) in app/build.gradle.kts and commits that, rebuilds
 # Rockbox's codecs from scratch, runs the tests, builds the signed APK from the committed tree,
@@ -42,14 +42,14 @@ got=$("$apksigner" verify --print-certs "$apk" | grep -m1 'SHA-256 digest' | awk
 [ "$want" = "$got" ] || { echo "APK is not signed with the release key ($got)" >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "the build changed tracked files; F-Droid's build would differ" >&2; exit 1; }
 
-out="sockhop-v$ver.apk"
+out="folkbox-v$ver.apk"
 cp "$apk" "/tmp/$out"
-git tag -a "v$ver" -m "Sockhop $ver"
+git tag -a "v$ver" -m "Folkbox $ver"
 git push -q origin HEAD "v$ver"
 pre=""; [[ "$ver" == 0.* ]] && pre="--prerelease"
 if [ -n "$notes" ]; then
-  gh release create "v$ver" "/tmp/$out" --title "Sockhop $ver" --notes-file "$notes" --verify-tag $pre
+  gh release create "v$ver" "/tmp/$out" --title "Folkbox $ver" --notes-file "$notes" --verify-tag $pre
 else
-  gh release create "v$ver" "/tmp/$out" --title "Sockhop $ver" --generate-notes --verify-tag $pre
+  gh release create "v$ver" "/tmp/$out" --title "Folkbox $ver" --generate-notes --verify-tag $pre
 fi
 echo "released v$ver (versionCode $code): $(gh release view "v$ver" --json url -q .url)"

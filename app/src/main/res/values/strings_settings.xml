@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Settings Sockhop adds (RockboxSettings.kt SockhopSettings), in Theme Settings and Playback Settings. -->
+    <!-- Settings Folkbox adds (RockboxSettings.kt FolkboxSettings), in Theme Settings and Playback Settings. -->
     <string name="settings_off">Off</string>
     <string name="settings_on">On</string>
     <string name="settings_swipe_tracks">Swipe Art to Change Track</string>
@@ -38,27 +38,27 @@
     <string name="settings_choose_music_folder">Choose the music folder first.</string>
     <string name="settings_choose_music_folder_scan">Choose the music folder first (%1$s).</string>
     <!-- %1$s is a menu or setting title -->
-    <string name="settings_not_available">%1$s: not available in Sockhop yet.</string>
-    <string name="settings_not_editable">%1$s: this kind of setting isn\'t editable in Sockhop yet.</string>
-    <string name="settings_not_used_yet">Not used by Sockhop yet; saved with your settings.</string>
+    <string name="settings_not_available">%1$s: not available in Folkbox yet.</string>
+    <string name="settings_not_editable">%1$s: this kind of setting isn\'t editable in Folkbox yet.</string>
+    <string name="settings_not_used_yet">Not used by Folkbox yet; saved with your settings.</string>
     <string name="settings_phone_language">Phone\'s language</string>
     <string name="settings_language_not_in_rockbox">Not one Rockbox has: English</string>
     <string name="settings_other_theme_file">Other theme file…</string>
 
-    <!-- System menu: Sockhop Info and About screens (ui/SystemMenu.kt). -->
-    <string name="settings_info_title">Sockhop Info</string>
-    <string name="settings_about_title">About Sockhop</string>
+    <!-- System menu: Folkbox Info and About screens (ui/SystemMenu.kt). -->
+    <string name="settings_info_title">Folkbox Info</string>
+    <string name="settings_about_title">About Folkbox</string>
     <!-- %1$s is the version number -->
-    <string name="settings_about_version">Sockhop %1$s</string>
+    <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">An Android music player built on Rockbox\'s own codecs, sound processing and settings.</string>
-    <string name="settings_about_derivative">Sockhop is a derivative work (a fork) of Rockbox, the open source firmware for digital audio players (www.rockbox.org). It is not made, endorsed or supported by the Rockbox project; please don\'t report Sockhop problems to them.</string>
+    <string name="settings_about_derivative">Folkbox is a derivative work (a fork) of Rockbox, the open source firmware for digital audio players (www.rockbox.org). It is not made, endorsed or supported by the Rockbox project; please don\'t report Folkbox problems to them.</string>
     <!-- %1$s is the maintainer name, %2$s the source code URL; keep the line break -->
     <string name="settings_about_maintainer">Maintainer: %1$s\nSource code: %2$s</string>
     <!-- %1$s is the Rockbox source revision, %2$s Rockbox's "Credits" menu item -->
     <string name="settings_about_built_on">Built on Rockbox source revision %1$s. Rockbox is copyright its many contributors (see %2$s); their copyright notices are kept in the source code.</string>
     <string name="settings_about_look">Look: after the cabbiev2 theme by Johannes Voggenthaler, Apoo Maha, Marc Guay, Alex Vanderpol, Jerry Lange, Keith Perri, Mark Fawcus and Marianne Arnold, based on Cabbie by Yohann Misquitta; icons after the Tango icon set.</string>
     <!-- The licence notice: not translated (an unofficial translation of a licence notice can mislead) -->
-    <string name="settings_about_licence" translatable="false">Sockhop is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY. See Legal Notices.</string>
+    <string name="settings_about_licence" translatable="false">Folkbox is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY. See Legal Notices.</string>
     <!-- %1$s is an asset file name -->
     <string name="settings_file_missing">(%1$s is missing)</string>
     <!-- %1$d is a percentage; the %% is a literal percent sign -->

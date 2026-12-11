@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Kappale</string>
     <string name="playback_sort_year">Vuosi</string>
     <string name="playback_sort_file_path">Tiedostopolku</string>
-    <string name="playback_no_debug_screens">Sockhopissa ei ole vianetsintänäyttöjä.</string>
-    <string name="playback_cant_reboot">Sockhop ei voi käynnistää puhelinta uudelleen.</string>
+    <string name="playback_no_debug_screens">Folkboxissa ei ole vianetsintänäyttöjä.</string>
+    <string name="playback_cant_reboot">Folkbox ei voi käynnistää puhelinta uudelleen.</string>
 </resources>

@@ -1,5 +1,5 @@
 /*
- * JNI bridge between llm.slop.sockhop.Engine and the engine.
+ * JNI bridge between llm.slop.folkbox.Engine and the engine.
  *
  * A decode thread runs Rockbox codecs into the PCM buffer (sb_pcmbuf), file
  * after file: a queued next file follows as an automatic track change
@@ -23,7 +23,7 @@
 #include "sb_pcmbuf.h"
 #include "aaudio_sink.h"
 
-#define LOG(...) __android_log_print(ANDROID_LOG_INFO, "Sockhop", __VA_ARGS__)
+#define LOG(...) __android_log_print(ANDROID_LOG_INFO, "Folkbox", __VA_ARGS__)
 
 static pthread_mutex_t player_lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_t decode_thread, output_thread;
@@ -198,14 +198,14 @@ static jstring jstr(JNIEnv *env, const char *s)
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeInit(JNIEnv *env, jobject thiz)
+Java_llm_slop_folkbox_Engine_nativeInit(JNIEnv *env, jobject thiz)
 {
     /* Codecs ship in the APK as lib/<abi>/libsb_<codec>.so. */
     sb_engine_init("libsb_%s.so");
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeSetRockboxDir(JNIEnv *env, jobject thiz, jstring jdir)
+Java_llm_slop_folkbox_Engine_nativeSetRockboxDir(JNIEnv *env, jobject thiz, jstring jdir)
 {
     const char *dir = (*env)->GetStringUTFChars(env, jdir, NULL);
     sb_set_rockbox_dir(dir);
@@ -213,14 +213,14 @@ Java_llm_slop_sockhop_Engine_nativeSetRockboxDir(JNIEnv *env, jobject thiz, jstr
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeSetCodepage(JNIEnv *env, jobject thiz, jint cp)
+Java_llm_slop_folkbox_Engine_nativeSetCodepage(JNIEnv *env, jobject thiz, jint cp)
 {
     sb_set_codepage(cp);
 }
 
 /* Start fresh with this file. Returns its serial, or -1. */
 JNIEXPORT jint JNICALL
-Java_llm_slop_sockhop_Engine_nativePlayFd(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativePlayFd(JNIEnv *env, jobject thiz,
                                           jint fd, jstring jname,
                                           jlong start_ms, jboolean start_paused)
 {
@@ -269,7 +269,7 @@ Java_llm_slop_sockhop_Engine_nativePlayFd(JNIEnv *env, jobject thiz,
  * buffer can crossfade (or cut) as the crossfade setting says. Returns the
  * serial, or -1 if nothing is decoding (then start fresh with play). */
 JNIEXPORT jint JNICALL
-Java_llm_slop_sockhop_Engine_nativeSkipTo(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeSkipTo(JNIEnv *env, jobject thiz,
                                           jint fd, jstring jname, jlong start_ms)
 {
     pthread_mutex_lock(&player_lock);
@@ -288,7 +288,7 @@ Java_llm_slop_sockhop_Engine_nativeSkipTo(JNIEnv *env, jobject thiz,
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeStop(JNIEnv *env, jobject thiz)
+Java_llm_slop_folkbox_Engine_nativeStop(JNIEnv *env, jobject thiz)
 {
     pthread_mutex_lock(&player_lock);
     stop_locked();
@@ -297,7 +297,7 @@ Java_llm_slop_sockhop_Engine_nativeStop(JNIEnv *env, jobject thiz)
 
 /* Pause or resume; with fade, like Rockbox's audio_on_pause() + pcmbuf_fade(). */
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeSetPaused(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeSetPaused(JNIEnv *env, jobject thiz,
                                              jboolean p, jboolean fade)
 {
     pthread_mutex_lock(&player_lock);
@@ -319,25 +319,25 @@ Java_llm_slop_sockhop_Engine_nativeSetPaused(JNIEnv *env, jobject thiz,
 }
 
 JNIEXPORT jboolean JNICALL
-Java_llm_slop_sockhop_Engine_nativeIsPlaying(JNIEnv *env, jobject thiz)
+Java_llm_slop_folkbox_Engine_nativeIsPlaying(JNIEnv *env, jobject thiz)
 {
     return atomic_load(&playing);
 }
 
 JNIEXPORT jint JNICALL
-Java_llm_slop_sockhop_Engine_nativeLastResult(JNIEnv *env, jobject thiz)
+Java_llm_slop_folkbox_Engine_nativeLastResult(JNIEnv *env, jobject thiz)
 {
     return atomic_load(&last_result);
 }
 
 JNIEXPORT jlong JNICALL
-Java_llm_slop_sockhop_Engine_nativeElapsedMs(JNIEnv *env, jobject thiz)
+Java_llm_slop_folkbox_Engine_nativeElapsedMs(JNIEnv *env, jobject thiz)
 {
     return sb_elapsed_ms();
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeSeekMs(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeSeekMs(JNIEnv *env, jobject thiz,
                                                   jlong ms)
 {
     sb_seek_ms((long)ms);
@@ -345,7 +345,7 @@ Java_llm_slop_sockhop_Engine_nativeSeekMs(JNIEnv *env, jobject thiz,
 
 /* [title, artist, album, codec, lengthMs, frequency, bitrate] of what's heard */
 JNIEXPORT jobjectArray JNICALL
-Java_llm_slop_sockhop_Engine_nativeTrackInfo(JNIEnv *env, jobject thiz)
+Java_llm_slop_folkbox_Engine_nativeTrackInfo(JNIEnv *env, jobject thiz)
 {
     struct sb_track_info info;
     memset(&info, 0, sizeof(info));
@@ -371,14 +371,14 @@ Java_llm_slop_sockhop_Engine_nativeTrackInfo(JNIEnv *env, jobject thiz)
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeSetSetting(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeSetSetting(JNIEnv *env, jobject thiz,
                                               jint id, jint value)
 {
     sb_setting_set(id, value);
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeSetEqBand(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeSetEqBand(JNIEnv *env, jobject thiz,
                                              jint band, jint type, jint hz,
                                              jint q, jint gain)
 {
@@ -386,28 +386,28 @@ Java_llm_slop_sockhop_Engine_nativeSetEqBand(JNIEnv *env, jobject thiz,
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeSetShuffle(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeSetShuffle(JNIEnv *env, jobject thiz,
                                               jboolean on)
 {
     sb_setting_set_shuffle(on);
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeSetTempo(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeSetTempo(JNIEnv *env, jobject thiz,
                                                     jdouble t)
 {
     sb_set_tempo(t);
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeSetPitch(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeSetPitch(JNIEnv *env, jobject thiz,
                                                     jdouble r)
 {
     sb_set_pitch(r);
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeSetDuckDb(JNIEnv *env, jobject thiz, jint db)
+Java_llm_slop_folkbox_Engine_nativeSetDuckDb(JNIEnv *env, jobject thiz, jint db)
 {
     sb_set_duck_db(db);
 }
@@ -416,7 +416,7 @@ Java_llm_slop_sockhop_Engine_nativeSetDuckDb(JNIEnv *env, jobject thiz, jint db)
  * Replaces an earlier queued file. Takes ownership of fd. Returns its serial,
  * or -1 if nothing is decoding to follow. */
 JNIEXPORT jint JNICALL
-Java_llm_slop_sockhop_Engine_nativeQueueNext(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeQueueNext(JNIEnv *env, jobject thiz,
                                              jint fd, jstring jname, jlong start_ms)
 {
     pthread_mutex_lock(&player_lock);
@@ -433,7 +433,7 @@ Java_llm_slop_sockhop_Engine_nativeQueueNext(JNIEnv *env, jobject thiz,
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeClearNext(JNIEnv *env, jobject thiz)
+Java_llm_slop_folkbox_Engine_nativeClearNext(JNIEnv *env, jobject thiz)
 {
     pthread_mutex_lock(&player_lock);
     if (!skip_requested) {
@@ -444,13 +444,13 @@ Java_llm_slop_sockhop_Engine_nativeClearNext(JNIEnv *env, jobject thiz)
 }
 
 JNIEXPORT jint JNICALL
-Java_llm_slop_sockhop_Engine_nativeDecodeSerial(JNIEnv *env, jobject thiz)
+Java_llm_slop_folkbox_Engine_nativeDecodeSerial(JNIEnv *env, jobject thiz)
 {
     return atomic_load(&decode_serial);
 }
 
 JNIEXPORT jint JNICALL
-Java_llm_slop_sockhop_Engine_nativeTrackSerial(JNIEnv *env, jobject thiz)
+Java_llm_slop_folkbox_Engine_nativeTrackSerial(JNIEnv *env, jobject thiz)
 {
     return sb_playing_serial();
 }
@@ -459,7 +459,7 @@ Java_llm_slop_sockhop_Engine_nativeTrackSerial(JNIEnv *env, jobject thiz)
  * Returns null if the file can't be parsed; otherwise strings in the order of
  * Engine.RockboxTags. */
 JNIEXPORT jobjectArray JNICALL
-Java_llm_slop_sockhop_Engine_nativeReadTags(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeReadTags(JNIEnv *env, jobject thiz,
                                             jint fd, jstring jname)
 {
     struct sb_tags t;
@@ -501,7 +501,7 @@ Java_llm_slop_sockhop_Engine_nativeReadTags(JNIEnv *env, jobject thiz,
 }
 
 JNIEXPORT void JNICALL
-Java_llm_slop_sockhop_Engine_nativeBeep(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeBeep(JNIEnv *env, jobject thiz,
                                         jint freq, jint ms, jint amplitude)
 {
     sb_beep((unsigned)freq, (unsigned)ms, (unsigned)amplitude);
@@ -510,7 +510,7 @@ Java_llm_slop_sockhop_Engine_nativeBeep(JNIEnv *env, jobject thiz,
 /* Embedded cuesheet: ["text", pos, size, encoding], ["chapters", ms, title, ...],
  * or null when there's none. Doesn't take ownership of fd. */
 JNIEXPORT jobjectArray JNICALL
-Java_llm_slop_sockhop_Engine_nativeReadEmbeddedCue(JNIEnv *env, jobject thiz,
+Java_llm_slop_folkbox_Engine_nativeReadEmbeddedCue(JNIEnv *env, jobject thiz,
                                                    jint fd, jstring jname)
 {
     static struct sb_embedded_cue cue;

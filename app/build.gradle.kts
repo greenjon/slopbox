@@ -16,7 +16,7 @@ val keyProps = Properties().apply {
 fun signingValue(env: String, prop: String): String? = System.getenv(env)?.takeIf { it.isNotEmpty() } ?: keyProps.getProperty(prop)
 
 android {
-    namespace = "llm.slop.sockhop"
+    namespace = "llm.slop.folkbox"
     compileSdk = 36
     ndkVersion = "29.0.14206865"
 
@@ -33,7 +33,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "llm.slop.sockhop"
+        applicationId = "llm.slop.folkbox"
         // 28: AAudio with usage/content type (Android 9).
         minSdk = 28
         targetSdk = 36
@@ -93,7 +93,7 @@ android {
 }
 
 // Rockbox's own database menus and its credits list, shipped as assets straight
-// from the submodule; and Sockhop's licence, for the About screen.
+// from the submodule; and Folkbox's licence, for the About screen.
 val rockboxAssets = layout.buildDirectory.dir("generated/rockboxAssets")
 val copyRockboxAssets by tasks.registering(Copy::class) {
     from(rootProject.file("third_party/rockbox/apps/tagnavi.config"))

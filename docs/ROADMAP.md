@@ -7,7 +7,7 @@
 - ~~Settings gaps: the graphical EQ, string and filename settings such as
   Automatic Resume's custom directories, and the remaining custom-type
   settings~~ (done).
-- ~~System menu: Sockhop Info, Credits, Running Time, Legal Notices~~ (done).
+- ~~System menu: Folkbox Info, Credits, Running Time, Legal Notices~~ (done).
 - ~~Database scans save their progress as they go~~ (done).
 - ~~A signed release build~~ (1.0.0).
 
@@ -20,7 +20,7 @@
 - ~~Voice (Rockbox's talk support): TalkBack for the screens, Android's
   text-to-speech for announcements~~ (1.3.0).
 - ~~Languages other than English (Rockbox's `.lang` files)~~ (1.3.0).
-- Reviewed translations of Sockhop's own text (1.3.0 has machine drafts).
+- Reviewed translations of Folkbox's own text (1.3.0 has machine drafts).
 - Faster database scans (5,648 tracks scan acceptably for 1.0).
 - More music plugins: metronome, VU meter / oscilloscope / FFT, pitch
   detector, cue_playlist, vbrfix.

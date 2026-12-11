@@ -25,6 +25,6 @@
     <string name="playback_sort_title">ชื่อ</string>
     <string name="playback_sort_year">ปี</string>
     <string name="playback_sort_file_path">ตำแหน่งไฟล์</string>
-    <string name="playback_no_debug_screens">Sockhop ไม่มีหน้าจอดีบัก</string>
-    <string name="playback_cant_reboot">Sockhop รีบูตโทรศัพท์ไม่ได้</string>
+    <string name="playback_no_debug_screens">Folkbox ไม่มีหน้าจอดีบัก</string>
+    <string name="playback_cant_reboot">Folkbox รีบูตโทรศัพท์ไม่ได้</string>
 </resources>

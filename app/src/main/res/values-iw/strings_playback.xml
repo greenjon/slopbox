@@ -25,6 +25,6 @@
     <string name="playback_sort_title">כותרת</string>
     <string name="playback_sort_year">שנה</string>
     <string name="playback_sort_file_path">נתיב קובץ</string>
-    <string name="playback_no_debug_screens">ל-Sockhop אין מסכי ניפוי שגיאות.</string>
-    <string name="playback_cant_reboot">Sockhop לא יכול לאתחל את הטלפון.</string>
+    <string name="playback_no_debug_screens">ל-Folkbox אין מסכי ניפוי שגיאות.</string>
+    <string name="playback_cant_reboot">Folkbox לא יכול לאתחל את הטלפון.</string>
 </resources>

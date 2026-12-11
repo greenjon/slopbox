@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Titel</string>
     <string name="playback_sort_year">År</string>
     <string name="playback_sort_file_path">Filsti</string>
-    <string name="playback_no_debug_screens">Sockhop har ingen fejlsøgningsskærme.</string>
-    <string name="playback_cant_reboot">Sockhop kan ikke genstarte telefonen.</string>
+    <string name="playback_no_debug_screens">Folkbox har ingen fejlsøgningsskærme.</string>
+    <string name="playback_cant_reboot">Folkbox kan ikke genstarte telefonen.</string>
 </resources>

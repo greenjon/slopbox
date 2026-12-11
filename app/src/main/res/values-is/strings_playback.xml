@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Heiti</string>
     <string name="playback_sort_year">Ár</string>
     <string name="playback_sort_file_path">Skráarslóð</string>
-    <string name="playback_no_debug_screens">Sockhop er ekki með villuleitarskjái.</string>
-    <string name="playback_cant_reboot">Sockhop getur ekki endurræst símann.</string>
+    <string name="playback_no_debug_screens">Folkbox er ekki með villuleitarskjái.</string>
+    <string name="playback_cant_reboot">Folkbox getur ekki endurræst símann.</string>
 </resources>

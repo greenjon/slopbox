@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Заглавие</string>
     <string name="playback_sort_year">Година</string>
     <string name="playback_sort_file_path">Път до файла</string>
-    <string name="playback_no_debug_screens">Sockhop няма екрани за отстраняване на грешки.</string>
-    <string name="playback_cant_reboot">Sockhop не може да рестартира телефона.</string>
+    <string name="playback_no_debug_screens">Folkbox няма екрани за отстраняване на грешки.</string>
+    <string name="playback_cant_reboot">Folkbox не може да рестартира телефона.</string>
 </resources>

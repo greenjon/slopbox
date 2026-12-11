@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Titolo</string>
     <string name="playback_sort_year">Anno</string>
     <string name="playback_sort_file_path">Percorso del file</string>
-    <string name="playback_no_debug_screens">Sockhop non ha schermate di debug.</string>
-    <string name="playback_cant_reboot">Sockhop non può riavviare il telefono.</string>
+    <string name="playback_no_debug_screens">Folkbox non ha schermate di debug.</string>
+    <string name="playback_cant_reboot">Folkbox non può riavviare il telefono.</string>
 </resources>

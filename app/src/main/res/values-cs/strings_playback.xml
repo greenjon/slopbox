@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Název</string>
     <string name="playback_sort_year">Rok</string>
     <string name="playback_sort_file_path">Cesta k souboru</string>
-    <string name="playback_no_debug_screens">Sockhop nemá žádné ladicí obrazovky.</string>
-    <string name="playback_cant_reboot">Sockhop nemůže restartovat telefon.</string>
+    <string name="playback_no_debug_screens">Folkbox nemá žádné ladicí obrazovky.</string>
+    <string name="playback_cant_reboot">Folkbox nemůže restartovat telefon.</string>
 </resources>

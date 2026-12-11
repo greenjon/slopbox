@@ -57,7 +57,7 @@ for ABI in "$@"; do
             "$RB/tools/configure" --target=sdlapp --type=w \
             --lcdwidth=320 --lcdheight=240 >configure.log
         # lld has no --no-warn-rwx-segments; Android also wants 16 KB pages,
-        # and the static libraries end up inside libsockhop.so, so -fPIC.
+        # and the static libraries end up inside libfolkbox.so, so -fPIC.
         # -ffile-prefix-map keeps the checkout path out of __FILE__, so a build
         # in another directory (F-Droid's) gives the same bytes.
         sed -i -e 's/ -Wl,--no-warn-rwx-segments//g' \

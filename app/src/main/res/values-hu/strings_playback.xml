@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Cím</string>
     <string name="playback_sort_year">Év</string>
     <string name="playback_sort_file_path">Fájl elérési útja</string>
-    <string name="playback_no_debug_screens">A Sockhopnak nincsenek hibakereső képernyői.</string>
-    <string name="playback_cant_reboot">A Sockhop nem tudja újraindítani a telefont.</string>
+    <string name="playback_no_debug_screens">A Folkboxnak nincsenek hibakereső képernyői.</string>
+    <string name="playback_cant_reboot">A Folkbox nem tudja újraindítani a telefont.</string>
 </resources>

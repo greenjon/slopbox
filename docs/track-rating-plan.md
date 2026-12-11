@@ -1,7 +1,7 @@
-# Rating tracks in Sockhop
+# Rating tracks in Folkbox
 
 Status: built 2026-11-20. Steps 1-3 (runtime data, Set Song Rating, Export/Import Modifications, rating in
-tagnavi) were already in Sockhop; step 4 is the `track_rater` plugin (`ui/TrackRaterScreen.kt`), opened from
+tagnavi) were already in Folkbox; step 4 is the `track_rater` plugin (`ui/TrackRaterScreen.kt`), opened from
 Plugins › apps or the WPS hotkey set to Open Plugin. `music-catalog` reads `<card>/Music/database_changelog.txt`
 and writes its passes to `<card>/Music/Playlists/` (the Playlist Catalogue). The standalone Track Rater app is
 retired. Update 2026-11-22: the plugin became the Rater layout of the While Playing Screen (`slop-rater`,
@@ -10,7 +10,7 @@ Jump were dropped for the Playlist Catalogue, Shuffle and Skip Length. The rest 
 
 ## Goal
 
-Fold the Track Rater app (`~/AndroidStudioProjects/track-rater`) into Sockhop without pulling Sockhop away from
+Fold the Track Rater app (`~/AndroidStudioProjects/track-rater`) into Folkbox without pulling Folkbox away from
 Rockbox. Updating the `third_party/rockbox` submodule should stay what it is now: regenerate the settings JSON, review
 the diff.
 
@@ -21,7 +21,7 @@ later deletes the 1-star files. It reads a `queue.json` the laptop writes to the
 
 ## Most of it is already Rockbox
 
-| Track Rater feature | Rockbox equivalent | Work in Sockhop |
+| Track Rater feature | Rockbox equivalent | Work in Folkbox |
 |---|---|---|
 | Star ratings | The database keeps a `rating` (0–10) per track. With **Gather Runtime Data** on, the While Playing Screen context menu has **Set Song Rating** (`apps/onplay.c`, `set_rating_inline`) | Core feature, upstream behaviour. Stars map to rating × 2: 1★ = 2, 3★ = 6, 5★ = 10 |
 | Ratings file on the card | **Export Modifications** writes `database_changelog.txt`: a `## Changelog version 1` line, then one line per track of `tag="value"` pairs (`filename`, `rating`, `playcount`, `lastplayed`, …). **Import Modifications** reads it back (`tagcache_create_changelog`, `parse_changelog_line` in `apps/tagcache.c`) | Core feature. Replaces `ratings.tsv` as the file the laptop reads |
@@ -32,7 +32,7 @@ later deletes the 1-star files. It reads a `queue.json` the laptop writes to the
 
 ## The new piece: a rater plugin
 
-Rockbox puts features that are not part of the player under **Plugins** in the main menu. Sockhop does the same:
+Rockbox puts features that are not part of the player under **Plugins** in the main menu. Folkbox does the same:
 
 - A `plugins/rater` package the core never imports, opened from a Plugins entry in the main menu.
 - It also opens from the While Playing Screen the Rockbox way: the **Hotkey** setting has an **Open Plugin** choice
@@ -53,7 +53,7 @@ Rockbox puts features that are not part of the player under **Plugins** in the m
    `tagnavi`. Same names, same behaviour, so a Rockbox user recognises them.
 3. Anything about the purge itself (passes, 1 = remove, the laptop scripts) lives in the plugin or in
    `music-catalog`.
-4. The card is a one-way handoff: the laptop writes playlists, Sockhop writes the export. Sockhop never deletes
+4. The card is a one-way handoff: the laptop writes playlists, Folkbox writes the export. Folkbox never deletes
    files; deleting stays with `catalog.py reject`.
 
 ## Order
@@ -72,10 +72,10 @@ step 4 may not be needed.
 
 ## Open questions
 
-- Where on the card the export goes. Rockbox writes it next to its database; Sockhop keeps its database in
+- Where on the card the export goes. Rockbox writes it next to its database; Folkbox keeps its database in
   `filesDir`, which the laptop can't see. Probably a fixed card path such as `<card>/catalog/`, chosen once.
 - How the changelog's `filename` (an absolute path) is matched on the laptop. `catalog.py` already matches by the
   path below `140/`, which should work unchanged.
-- Whether the Mixxx write-back in `catalog.py` should also write the merged ratings into a changelog for Sockhop to
+- Whether the Mixxx write-back in `catalog.py` should also write the merged ratings into a changelog for Folkbox to
   import, so all three places agree. Rockbox's import skips tracks already changed on the device, which is the
   right conflict rule for that direction.

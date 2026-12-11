@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Название</string>
     <string name="playback_sort_year">Год</string>
     <string name="playback_sort_file_path">Путь к файлу</string>
-    <string name="playback_no_debug_screens">В Sockhop нет экранов отладки.</string>
-    <string name="playback_cant_reboot">Sockhop не может перезагрузить телефон.</string>
+    <string name="playback_no_debug_screens">В Folkbox нет экранов отладки.</string>
+    <string name="playback_cant_reboot">Folkbox не может перезагрузить телефон.</string>
 </resources>

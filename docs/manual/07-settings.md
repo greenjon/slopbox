@@ -9,8 +9,8 @@ effect at once and is saved. Hold a setting for *Reset Setting* and to put
 it on the Quick Screen or in Shortcuts (see [The
 interface](03-interface.md#context-menus)).
 
-**Dimmed settings** are ones Sockhop doesn't act on yet, mostly for screens
-and hardware Sockhop doesn't have (scrolling, peak meter, keyclick, voice,
+**Dimmed settings** are ones Folkbox doesn't act on yet, mostly for screens
+and hardware Folkbox doesn't have (scrolling, peak meter, keyclick, voice,
 fonts). They can still be changed and are saved, so a `.cfg` file keeps
 them for a Rockbox player.
 
@@ -98,16 +98,16 @@ played: about a quarter of a second, or longer with crossfade on.
 - **Album Art**: Off, Prefer Embedded, or Prefer Image File (a picture in
   the folder such as `cover.jpg` or `folder.jpg`).
 - **Logging**: writes a playback log (used by the Last.fm Logger plugin).
-- **Minimum Stars** (Sockhop): Off, or ★1 to ★5. Next, previous and the
+- **Minimum Stars** (Folkbox): Off, or ★1 to ★5. Next, previous and the
   move to the next track pass over tracks rated below this. The playlist
   isn't changed, so set it back to Off to hear everything again. A track
   you pick from a list always plays. The While Playing Screen shows the
   setting (for example "★4+") under the track number while it's on, and
   the *Next:* line shows the track that will really play next.
-- **Play Unrated Tracks** (Sockhop): with Minimum Stars on, whether tracks
+- **Play Unrated Tracks** (Folkbox): with Minimum Stars on, whether tracks
   without a rating play too. On by default, so ★4 plays your four- and
   five-star tracks mixed with ones you haven't rated yet.
-- **Headset Multi-Press Time** (Sockhop): Off, or 300 to 800 ms (450 ms
+- **Headset Multi-Press Time** (Folkbox): Off, or 300 to 800 ms (450 ms
   by default). The button on a wired or Bluetooth headset plays or pauses
   with one press, goes to the next track with two and the previous track
   with three. Presses count together while each comes within this time of
@@ -137,29 +137,29 @@ played: about a quarter of a second, or longer with crossfade on.
 - **System**: *Limits* (*Max Entries in File Browser*, *Max Playlist Size*)
   and *Use Shortcuts Menu Instead of Quick Screen*.
 - **Startup/Shutdown**:
-  - *Start Screen*: what Sockhop opens on: Previous Screen, Main Menu,
+  - *Start Screen*: what Folkbox opens on: Previous Screen, Main Menu,
     Files, Database, Resume Playback or Settings. Recent Bookmarks and Open
-    Plugin open the main menu. If music is already playing, Sockhop opens
+    Plugin open the main menu. If music is already playing, Folkbox opens
     the playing screen.
   - *Idle Poweroff*: stops playback and closes the playback service after
     this long paused or stopped (not while charging).
   - *Sleep Timer*: starts or cancels the sleep timer, which stops playback
     after *Default Sleep Timer Duration*. *Start Sleep Timer on Boot* and
     *Restart Sleep Timer on Keypress* work as in Rockbox; a touch on
-    Sockhop or any player control counts as a key press.
+    Folkbox or any player control counts as a key press.
   - *Show Shutdown Message*.
 - **Bookmarking**: see [Bookmarks](05-playlists-and-bookmarks.md#bookmarks).
 - **Automatic Resume**: see
   [Automatic Resume](05-playlists-and-bookmarks.md#automatic-resume).
 - **Language**: the languages Rockbox has, listed by file name with each
-  language's own name. Sockhop starts in your phone's language when Rockbox
+  language's own name. Folkbox starts in your phone's language when Rockbox
   has it, and in English otherwise; *Phone's language* at the top of the
-  list goes back to that after you pick one. Sockhop's own words (the ones
+  list goes back to that after you pick one. Folkbox's own words (the ones
   Rockbox doesn't have) are machine-translated drafts, not yet checked by
   speakers of each language.
-- **Voice**: Sockhop works with TalkBack, Android's screen reader, rather
+- **Voice**: Folkbox works with TalkBack, Android's screen reader, rather
   than speaking its own menus. *Say File Type* has TalkBack say "folder",
-  "playlist" or "audio" after each name in the file browser. Sockhop's
+  "playlist" or "audio" after each name in the file browser. Folkbox's
   own announcements use Android's text-to-speech: *Announce Battery Level*
   says the battery level as it falls past 50, 30, 15 and 5% while music is
   playing, a "talk" shortcut says the time and date when tapped (with
@@ -171,10 +171,10 @@ played: about a quarter of a second, or longer with crossfade on.
 
 ## Theme Settings
 
-Rockbox's themes are skins and fonts drawn for a player's screen. Sockhop
+Rockbox's themes are skins and fonts drawn for a player's screen. Folkbox
 draws its own screens, so here Theme Settings set its colours and layout.
 
-- **Browse Theme Files**: Sockhop's bundled themes. Tap one to load it;
+- **Browse Theme Files**: Folkbox's bundled themes. Tap one to load it;
   the one in use is highlighted, and the list stays open so you can try
   several.
 
@@ -213,7 +213,7 @@ buttons (hold to repeat), the hex value, and a sample list drawn in the new
 colour. **OK** keeps it and **Cancel** leaves the colour as it was. As in
 Rockbox, the foreground and background can't be set to the same colour.
 
-The rest of Sockhop's look follows these colours: the background gradient,
+The rest of Folkbox's look follows these colours: the background gradient,
 dim text, bars and panels come from the foreground and background, and the
 progress bar, buttons and lit icons take the line selector colours.
 
@@ -224,9 +224,9 @@ screens on the way back (Settings, Theme Settings, Colours, the picker and
 the theme list) are drawn in the Cabbie colours so you can fix it. The
 picker warns before you save such a colour.
 
-### Sockhop
+### Folkbox
 
-The last item in Theme Settings holds Sockhop's own settings, which Rockbox
+The last item in Theme Settings holds Folkbox's own settings, which Rockbox
 doesn't have:
 
 - **Now Playing Gestures**: each gesture on the playing screen can be
@@ -257,7 +257,7 @@ menu](03-interface.md#the-main-menu).
 
 ## Manage Settings
 
-Sockhop saves your settings as you change them, in Rockbox's `config.cfg`
+Folkbox saves your settings as you change them, in Rockbox's `config.cfg`
 format. *Manage Settings* works with `.cfg` files you keep yourself:
 
 - **Browse .cfg Files**: load a `.cfg` file. Only the settings it contains
@@ -267,6 +267,6 @@ format. *Manage Settings* works with `.cfg` files you keep yourself:
 - **Reset Settings**: every setting back to its default (asks first).
 
 Files saved here can be loaded by a Rockbox player, and Rockbox's `.cfg`
-files load in Sockhop. Settings one side doesn't have are ignored. Android's
+files load in Folkbox. Settings one side doesn't have are ignored. Android's
 file picker chooses where to save and what to load. See [Advanced
 topics](09-advanced.md#settings-files) for the format.

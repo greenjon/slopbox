@@ -2,13 +2,13 @@
 
 ## The current playlist
 
-Whatever Sockhop is playing is the *current playlist*, also called the
-dynamic playlist. It's saved when Sockhop closes and restored when it
+Whatever Folkbox is playing is the *current playlist*, also called the
+dynamic playlist. It's saved when Folkbox closes and restored when it
 starts, so playback resumes where it was.
 
 ### Creating it
 
-- **By playing a track** from the file browser or the database: Sockhop
+- **By playing a track** from the file browser or the database: Folkbox
   builds a playlist of everything listed there and starts at the track you
   tapped. This replaces the current playlist.
 - **By playing a playlist file** (`.m3u`, `.m3u8`). Tapping one in the file
@@ -17,7 +17,7 @@ starts, so playback resumes where it was.
 - **With *Playing Next…*** (below).
 
 If you've changed the current playlist (added, moved or removed tracks),
-Sockhop asks before replacing it, unless *General Settings › Playlists ›
+Folkbox asks before replacing it, unless *General Settings › Playlists ›
 Current Playlist › Warn When Erasing Dynamic Playlist* is off.
 
 ### Choosing what's playing next
@@ -111,7 +111,7 @@ button in the catalogue's title bar has *Create Playlist* (every track in
 the music folder), *Save Current Playlist* and *View Current Playlist*.
 
 Saving a playlist needs permission to write to your music folder. If you
-chose the folder in an old version of Sockhop and saving fails, choose it
+chose the folder in an old version of Folkbox and saving fails, choose it
 again in *General Settings › Database › Select directories to scan*.
 
 ### Saving the current playlist
@@ -128,7 +128,7 @@ without touching what's playing.
 
 ### Playlist files
 
-Sockhop reads `.m3u` and `.m3u8` files as Rockbox does: one track per line,
+Folkbox reads `.m3u` and `.m3u8` files as Rockbox does: one track per line,
 lines starting with `#` ignored, paths relative to the playlist's folder or
 absolute storage paths such as `/Music/Artist/track.flac`. Windows-style
 paths with backslashes and drive letters work. `.m3u8` files (and files
@@ -155,7 +155,7 @@ back to an audiobook or a long mix later.
   play a folder or playlist that has one. Choosing *Play* in a playlist's
   track list checks for a bookmark; tapping a track plays that track.
 
-Sockhop keeps its bookmarks in its own storage, in Rockbox's `.bmark`
+Folkbox keeps its bookmarks in its own storage, in Rockbox's `.bmark`
 format, rather than beside the music.
 
 ## Automatic Resume

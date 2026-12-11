@@ -25,6 +25,6 @@
     <string name="playback_sort_title">Títol</string>
     <string name="playback_sort_year">Any</string>
     <string name="playback_sort_file_path">Camí del fitxer</string>
-    <string name="playback_no_debug_screens">Sockhop no té pantalles de depuració.</string>
-    <string name="playback_cant_reboot">Sockhop no pot reiniciar el telèfon.</string>
+    <string name="playback_no_debug_screens">Folkbox no té pantalles de depuració.</string>
+    <string name="playback_cant_reboot">Folkbox no pot reiniciar el telèfon.</string>
 </resources>

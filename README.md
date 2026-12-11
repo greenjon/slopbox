@@ -1,17 +1,17 @@
-# Sockhop
+# Folkbox
 
 An Android music player with Rockbox's "more is more" approach: every
 setting exposed, nothing hidden for your own good.
 
-**Sockhop is a derivative work (a fork) of [Rockbox](https://www.rockbox.org/),
+**Folkbox is a derivative work (a fork) of [Rockbox](https://www.rockbox.org/),
 the open source firmware for digital audio players. It is not made, endorsed
-or supported by the Rockbox project; please report Sockhop problems here, not
+or supported by the Rockbox project; please report Folkbox problems here, not
 to them.** It is maintained by [greenjon](https://github.com/greenjon).
 
-Sockhop is a Kotlin app built on Rockbox's own codec and DSP library
+Folkbox is a Kotlin app built on Rockbox's own codec and DSP library
 (`lib/rbcodec`), compiled with the Android NDK. The Rockbox source is a git
 submodule in `third_party/rockbox` and is used unmodified, with all its
-copyright files and notices. Sockhop source files that port or derive from
+copyright files and notices. Folkbox source files that port or derive from
 Rockbox code name the Rockbox files and their copyright holders in their
 headers; Rockbox's full contributor list is `third_party/rockbox/docs/CREDITS`
 and is shown in the app (System › Credits). The interface follows
@@ -31,8 +31,8 @@ Much of it is written with AI help, hence the "slop" in its app ID.
 
 ## Status
 
-Get it on [F-Droid](https://f-droid.org/packages/llm.slop.sockhop/) or download
-the APK from [Releases](https://github.com/greenjon/sockhop/releases) (Android 9
+Get it on [F-Droid](https://f-droid.org/packages/llm.slop.folkbox/) or download
+the APK from [Releases](https://github.com/greenjon/folkbox/releases) (Android 9
 or later, arm64 or x86_64). Both are the same APK signed with the same key, so
 either one updates the other.
 
@@ -55,12 +55,12 @@ Tested on a Unihertz Jelly Star (Android 13, arm64) with a library of about
 TalkBack. Plans (more music plugins, faster scans) are in
 [docs/ROADMAP.md](docs/ROADMAP.md).
 
-The [Sockhop Manual](docs/manual/README.md) explains how to use it.
+The [Folkbox Manual](docs/manual/README.md) explains how to use it.
 Known differences from Rockbox are listed in [docs/DIFFERENCES.md](docs/DIFFERENCES.md).
 
 ## Settings, straight from Rockbox
 
-Sockhop's Settings menu is Rockbox's. `settings-gen/` compiles Rockbox's own
+Folkbox's Settings menu is Rockbox's. `settings-gen/` compiles Rockbox's own
 `apps/settings_list.c`, the Settings menus in `apps/menus/` and the value
 formatter (`option_get_valuestring()`) for Rockbox's hosted app target, walks
 the real tables and writes `app/src/main/assets/rockbox_settings.json`: every
@@ -75,7 +75,7 @@ Settings are stored as a Rockbox-format `config.cfg`, and Manage Settings can
 save and load `.cfg` files that Rockbox itself reads. Sound settings reach the
 DSP the way Rockbox's `settings_apply()` does; bass, treble, balance, channels
 and stereo width go through Rockbox's unmodified `firmware/sound.c`. Settings
-Sockhop doesn't act on yet are shown dimmed and still saved. Playback
+Folkbox doesn't act on yet are shown dimmed and still saved. Playback
 Settings follow Rockbox's rules too: shuffle and Play Selected First reorder
 the playlist like `playlist_randomise()`, Repeat (All/One/Shuffle) steers
 gapless playback, Next/Previous go through `play_hop()` (Skip Length, Skip to
@@ -152,7 +152,7 @@ Codecs ship in the APK as `lib/<abi>/libsb_<codec>.so` and are loaded with
 
 ## License
 
-GPL-2.0-or-later, the same as Rockbox. Sockhop is not and will never be
+GPL-2.0-or-later, the same as Rockbox. Folkbox is not and will never be
 sold.
 
 **To the Rockbox project:** if you ever want to adopt, fork, rename or merge

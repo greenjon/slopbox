@@ -1,8 +1,8 @@
 /* Minimal SDL stand-in so Rockbox's warble test player builds without SDL.
  * Only file output (-o) works; live playback reports an error.
  * SPDX-License-Identifier: GPL-2.0-or-later */
-#ifndef SOCKHOP_SDL_STUB_H
-#define SOCKHOP_SDL_STUB_H
+#ifndef FOLKBOX_SDL_STUB_H
+#define FOLKBOX_SDL_STUB_H
 #include <stdint.h>
 #include <stddef.h>
 typedef uint8_t Uint8;
@@ -17,7 +17,7 @@ typedef struct SDL_AudioSpec {
 #define SDL_INIT_AUDIO 0x10
 #define AUDIO_S16SYS 0x8010
 static inline int SDL_Init(uint32_t f) { (void)f; return -1; }
-static inline const char *SDL_GetError(void) { return "Sockhop host build has no SDL; use -o out.wav"; }
+static inline const char *SDL_GetError(void) { return "Folkbox host build has no SDL; use -o out.wav"; }
 static inline SDL_sem *SDL_CreateSemaphore(uint32_t v) { (void)v; static SDL_sem s; return &s; }
 static inline int SDL_SemPost(SDL_sem *s) { (void)s; return 0; }
 static inline int SDL_SemWait(SDL_sem *s) { (void)s; return 0; }

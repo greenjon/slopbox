@@ -1,4 +1,4 @@
-# Folkbox
+<h1><img src="docs/logo/folkbox-logo.png" alt="Folkbox: open source jukebox software" width="600"></h1>
 
 An Android music player with Rockbox's "more is more" approach: every
 setting exposed, nothing hidden for your own good.

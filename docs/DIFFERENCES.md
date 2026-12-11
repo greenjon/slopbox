@@ -536,8 +536,8 @@ Anything new goes here in the same change that introduces it.
   customisation (a port of the main_menu_config plugin), but only the items
   Folkbox has: no Recording or FM Radio. Folkbox doesn't use the Rockbox name
   or logo for itself.
-- **System menu.** Rockbox's Rockbox Info, Credits, Running Time and Legal
-  Notices, plus About Folkbox; no Debug (Keep Out) menu, since its screens
+- **System menu.** Folkbox's logo as a banner at the top, then Rockbox's
+  Rockbox Info, Credits, Running Time and Legal Notices, plus About Folkbox; no Debug (Keep Out) menu, since its screens
   are about player hardware. Rockbox Info is "Folkbox Info": battery, the
   music folder, version (with the Rockbox revision), date, time and free
   space on internal storage and the SD card. It has no buffer line (Folkbox

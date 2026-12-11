@@ -18,6 +18,7 @@ package llm.slop.folkbox.ui
 import llm.slop.folkbox.tr
 import llm.slop.folkbox.R
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,7 +32,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import llm.slop.folkbox.SettingsStore
 
@@ -55,9 +58,17 @@ fun SystemMenu(nav: Nav) {
         "legal" -> { TextFileScreen(cat.str("LANG_LEGAL_NOTICES"), listOf("rockbox/LICENSE", "rockbox/LICENSES")) { page = null }; return }
     }
     // Rockbox's info_menu: Rockbox Info (here Folkbox Info), Credits, Running
-    // Time, Legal Notices; plus About Folkbox. No debug screens.
+    // Time, Legal Notices; plus About Folkbox. No debug screens. Folkbox adds
+    // its logo above them.
     Column(Modifier.fillMaxSize()) {
         TitleBar(cat.str("LANG_SYSTEM"), onBack = { nav.pop() })
+        // Folkbox's logo, as a banner above the System entries. Decorative:
+        // the title bar already names the screen.
+        Image(
+            painterResource(R.drawable.folkbox_logo), contentDescription = null,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            contentScale = ContentScale.FillWidth,
+        )
         RockRow(tr(R.string.settings_info_title), icon = G.Cursor) { page = "info" }
         RockRow(cat.str("LANG_CREDITS"), icon = G.Cursor) { page = "credits" }
         RockRow(cat.str("LANG_RUNNING_TIME"), icon = G.Cursor) { page = "runtime" }

@@ -1,6 +1,7 @@
 # Folkbox click wheel
 
-Status: planned 2026-12-11, not started.
+Status: planned 2026-12-11, not started. Rockbox themes follow in `docs/skin-plan.md`; the steps marked
+"(themes)" below leave room for them.
 
 ## Goal
 
@@ -50,6 +51,9 @@ New `ui/ClickWheel.kt`:
 The top screen in `App.kt`'s nav stack registers a wheel handler; a screen without one gets the standard list
 context (`button_context_standard`).
 
+(themes) Each context's actions live in one table that the wheel, touch gestures and, later, a skin's `%T` touch
+regions all call, so the skinned and native Now Playing screens share `button_context_wps`.
+
 ### 3. List cursor
 
 The core of the work. `RockList` / `RockRow` get a list-level cursor, drawn with the existing selector bar or
@@ -57,6 +61,9 @@ pointer (`Lists.kt`), shown only when the wheel is on.
 
 - Scroll moves the cursor and keeps it visible; SELECT = tap; SELECT held = long-press (context menu).
 - Touching a row moves the cursor there.
+- (themes) The cursor belongs to the list, not to the composable that draws the line. `RockRow` reads "selected"
+  from it, so S3's themed line drawing in `RockRow` gets the cursor, touch and TalkBack for free. Moving the cursor
+  scrolls by whole lines.
 - Choice lists start on the current value, as in Rockbox.
 - With Rockbox voice menus on, `Talk.kt` speaks the row under the cursor on each move.
 - MENU / LEFT behave as in the standard and tree contexts (back, Quick Screen on MENU held, PLAY returns to Now
@@ -77,7 +84,12 @@ These call the engine directly, not through `HeadsetButton.kt` (which only accep
 
 ### 5. Layout and settings
 
-One container in `App.kt`: wheel below the screen in portrait; on the right, left or hidden in landscape. Rotation
+One container in `App.kt`: wheel below the screen in portrait; on the right, left or hidden in landscape.
+
+(themes) The container is "screen area + wheel". The screen area can be given an aspect ratio and an
+integer-scaled virtual LCD: a skin theme asks for its LCD's size, while native screens fill whatever is there.
+Phase 1 builds only the plain case, but keeps the screen area one composable with its own size, so the skin can
+take it over later. Rotation
 already works (no orientation lock; Now Playing has a landscape layout at `NowPlaying.kt:244`).
 
 New Folkbox settings under Theme Settings › Folkbox:
@@ -109,6 +121,6 @@ Each follows its keymap context; until done, they work by touch only.
 
 ## Not doing
 
-Haptic style / intensity menus and custom waveforms; click routing to the phone speaker; user-loaded skin images;
+Haptic style / intensity menus and custom waveforms; click routing to the phone speaker; user-loaded images for the wheel itself (Rockbox themes skin the screen above it: `docs/skin-plan.md`);
 a wheel in the home-screen widget; centre-press scrubber or rating modes on Now Playing (not Rockbox behaviour);
 fold-phone cover screens. Maybe later: a Hold lock, and wheel control for PictureFlow if it runs in Folkbox.

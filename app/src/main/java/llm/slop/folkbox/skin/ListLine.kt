@@ -47,10 +47,11 @@ class ListLook(
      * One line, [w] x [h], as ARGB (transparent where the viewport shows through):
      * [icon] an enum themable_icons value or -1, [selected] drawn with the selector,
      * [lines] one under another, centred together as put_line() centres one, [right]
-     * at the right edge, [dim] in a colour between the text's and the background's.
+     * at the right edge, [dim] in a colour between the text's and the background's, [title]
+     * the list's title line.
      */
     fun draw(w: Int, h: Int, lines: List<String>, icon: Int, showIcons: Boolean, selected: Boolean,
-             right: String? = null, dim: Boolean = false): IntArray {
+             right: String? = null, dim: Boolean = false, title: Boolean = false): IntArray {
         val px = IntArray(w * h)
         fun fill(x: Int, y: Int, fw: Int, fh: Int, c: Int) {
             for (yy in maxOf(y, 0) until minOf(y + fh, h)) for (xx in maxOf(x, 0) until minOf(x + fw, w))
@@ -68,7 +69,8 @@ class ListLook(
         // "$*s$<pad>I$*t": the cursor icon (pointer selector), the item's icon, then the text.
         var x = 0
         val iconY = (h - iconHeight) / 2
-        if (selector == 0 && icons != null) {
+        // The title line has no cursor slot ("$1I$t").
+        if (selector == 0 && icons != null && !title) {
             if (selected) icon(px, w, h, x + pad, iconY, Icons.CURSOR, text)
             x += iconWidth + 2 * pad
         }

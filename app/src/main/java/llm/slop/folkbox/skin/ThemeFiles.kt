@@ -59,10 +59,18 @@ object ThemeFiles {
 
     /** Unpacks the bundled files when this install hasn't yet (they change only with the app). */
     @Synchronized
+    private fun stamp(ctx: Context) =
+        runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).lastUpdateTime.toString() }.getOrDefault("0")
+
+    /** Whether this version's bundled files are unpacked already ([ensureBundled] would do nothing). */
+    fun isBundled(ctx: Context): Boolean {
+        val marker = File(root(ctx), BUNDLE_STAMP)
+        return marker.isFile && marker.bufferedReader().use { it.readLine() } == stamp(ctx)
+    }
+
     fun ensureBundled(ctx: Context) {
         val root = root(ctx)
-        val stamp = runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).lastUpdateTime.toString() }
-            .getOrDefault("0")
+        val stamp = stamp(ctx)
         val marker = File(root, BUNDLE_STAMP)
         if (marker.isFile && marker.readLines().firstOrNull() == stamp) return
         val list = ArrayList<String>()

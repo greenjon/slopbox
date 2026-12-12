@@ -23,7 +23,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -91,12 +90,19 @@ internal fun rememberTheme(): Theme? {
         store.addListener(l)
         onDispose { store.removeListener(l) }
     }
-    // The first load before the first frame, so the app doesn't open without its theme and then change.
-    val first = remember { key to loadTheme(ctx) }
-    val theme by produceState(first.second, key) {
-        if (key != first.first) value = withContext(Dispatchers.IO) { loadTheme(ctx) }
+    // The theme and the settings it was loaded with. The first load is before the first frame, so the
+    // app doesn't open without its theme and then change; unless the bundled files need unpacking first.
+    val loaded = remember {
+        mutableStateOf(if (ThemeFiles.isBundled(ctx)) key to loadTheme(ctx) else null)
     }
-    return theme
+    androidx.compose.runtime.LaunchedEffect(key) {
+        if (loaded.value?.first != key) {
+            val k = key
+            val t = withContext(Dispatchers.IO) { loadTheme(ctx) }
+            loaded.value = k to t
+        }
+    }
+    return loaded.value?.second
 }
 
 /** The settings a theme's look comes from. */
@@ -133,8 +139,8 @@ internal fun inbuiltSbs(store: SettingsStore, lcdHeight: Int): String {
     // "x,y,w,h,font" and, in a theme's config, ",fg,bg" after.
     val ui = store.catalog.byCfg["ui viewport"]?.let { store.text(it) }.orEmpty().trim().split(',')
     when {
+        // Rockbox takes the setting only with its colours; without them it's "-".
         ui.size >= 7 -> sb.append("%ax%Vi(-,${ui.take(5).joinToString(",")}) %Vf(${ui[5]}) %Vb(${ui[6]})\n")
-        ui.size == 5 -> sb.append("%ax%Vi(-,${ui.joinToString(",")})\n")
         else -> {
             val y = if (bar == 1) h else 0
             sb.append("%ax%Vi(-,0,$y,-,${if (bar == 0) lcdHeight else lcdHeight - h},1)\n")
@@ -145,7 +151,7 @@ internal fun inbuiltSbs(store: SettingsStore, lcdHeight: Int): String {
 
 /** The list look for the UI viewport [vp] (null: the whole LCD) at scale [k]. */
 @Composable
-private fun themeLists(theme: Theme, vp: Viewport?, k: Float): ThemeLists {
+private fun themeLists(theme: Theme, vp: Viewport?, k: Float): ThemeLists? {
     val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
     val density = LocalDensity.current.density
@@ -153,11 +159,13 @@ private fun themeLists(theme: Theme, vp: Viewport?, k: Float): ThemeLists {
     val (fg, bg) = theme.uiColours
     val font = vp?.font ?: theme.sbs.uiFont
     val padding = store.int("list padding")
+    if (k <= 0f) return null // no room at all (a zero-sized window)
     return remember(theme, vp, k, p, fg, bg, padding, density) {
         fun rgb(c: androidx.compose.ui.graphics.Color) = c.toArgb() and 0xFFFFFF
         // list_init_item_height(): on a touchscreen, Auto is a third of an inch (4/12 of the dpi).
         val lcdDpi = density * 160f / k
-        val line = if (padding < 0) maxOf((lcdDpi * 4 / 12).toInt(), font.height) else font.height + padding
+        val line = (if (padding < 0) maxOf((lcdDpi * 4 / 12).toInt(), font.height) else font.height + padding)
+            .coerceAtMost(1024)
         val sep = when { p.separatorPx < 0 -> 1; else -> p.separatorPx }
         ThemeLists(ListLook(font, fg, bg, p.selectorType, rgb(p.selStart), rgb(p.selEnd), rgb(p.selText),
             theme.icons, theme.iconsMono, line, sep, rgb(p.separator)), k)
@@ -213,7 +221,7 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
     theme.titleIcon = titleIconOf(nav.top)
     val state = pb.skinState(ctx).copy(activity = activityOf(nav.top), listTitle = theme.title, titleIcon = theme.titleIcon)
     val wpsShown = nav.top == Screen.NowPlaying && pb.s.count > 0
-    CompositionLocalProvider(LocalTheme provides theme) {
+    CompositionLocalProvider(LocalTheme provides theme, LocalPlayback provides pb) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             SkinView(theme.renderer, state, pb.tags.art, Modifier.fillMaxSize(), Modifier,
                 afterRender = {

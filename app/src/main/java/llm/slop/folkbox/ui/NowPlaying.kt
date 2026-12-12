@@ -185,7 +185,7 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
     val ctx = LocalContext.current
     val haptics = rememberHaptics()
     val say = rememberSay()
-    val pb = rememberPlayback(controller)
+    val pb = LocalPlayback.current ?: rememberPlayback(controller)
     val s by pb::s
     var now by pb::now
     var lastTouch by remember { mutableLongStateOf(0L) }
@@ -854,11 +854,18 @@ internal class Playback {
     val nextArtist get() = nextTags.artist.ifEmpty { nextTags.albumArtist }
     val nextTitle get() = nextTags.title.ifEmpty { s.next?.mediaMetadata?.title?.toString().orEmpty() }
 
+    private var volMax = 0
+    private var infoFor: Pair<String?, Long>? = null
+    private var info: Engine.TrackInfo? = null
+
     /** What a skin reads; [preview] a seek being dragged, shown instead of the position. */
     fun skinState(ctx: Context, preview: Long? = null): llm.slop.folkbox.skin.SkinState {
         val store = llm.slop.folkbox.SettingsStore.get(ctx)
-        val volMax = ctx.getSystemService(AudioManager::class.java).getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
-        val info = Engine.trackInfo()
+        if (volMax == 0) volMax = ctx.getSystemService(AudioManager::class.java)
+            .getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        // The engine's track info changes with the track (and its length once it opens).
+        val key = s.item?.mediaId to s.durationMs
+        val info = this.info.takeIf { infoFor == key } ?: Engine.trackInfo().also { this.info = it; infoFor = key }
         val stats = s.item?.mediaId?.let { llm.slop.folkbox.ui.db.TagDb.statsOf(it) }
         return llm.slop.folkbox.skin.SkinState(
             track = skinTrack(s.item, tags, title, artist, album, s.durationMs, info.codec, info.bitrate, info.frequency,
@@ -877,6 +884,9 @@ internal class Playback {
         )
     }
 }
+
+/** A theme's [Playback], for the screens inside it to share rather than poll again. */
+internal val LocalPlayback = androidx.compose.runtime.staticCompositionLocalOf<Playback?> { null }
 
 /** Polls [controller] every 200 ms and reads the current and next tracks' tags as they change. */
 @Composable

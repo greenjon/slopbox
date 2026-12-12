@@ -209,18 +209,18 @@ object SkinLoader {
             return RbBmp.read(f.readBytes()) ?: throw SkinError(line, "Unsupported image: $name")
         }
 
-        // The backdrop, which also gives the LCD size.
+        // The skin's own backdrop, which also gives the LCD size.
         var backdropName: String? = null
         walk(vps) { n -> if (n.tag == "X" && n.params.isNotEmpty() && !n.params[0].isDefault) backdropName = n.params[0].str }
-        val backdrop = when (backdropName) {
-            "-" -> null
-            null, "d" -> defaultBackdrop?.trim()?.takeIf { it.isNotEmpty() && it != "-" }
-                ?.let { files.resolve(it) }?.takeIf { it.isFile }?.let { RbBmp.read(it.readBytes()) }
-            else -> readBmp(backdropName!!, 0)
-        }
-        val (lw, lh) = lcd ?: backdrop?.let { it.width to it.height }
+        val own = backdropName?.takeIf { it != "-" && it != "d" }?.let { readBmp(it, 0) }
+        val (lw, lh) = lcd ?: own?.let { it.width to it.height }
             ?: SIZE_IN_NAME.find(file.name)?.let { it.groupValues[1].toInt() to it.groupValues[2].toInt() }
             ?: extent(vps)
+        // Without one (or with %X(d)), the "backdrop" setting's, when it fits the screen.
+        val backdrop = own ?: if (backdropName == "-") null else defaultBackdrop?.trim()
+            ?.takeIf { it.isNotEmpty() && it != "-" }?.let { files.resolve(it) }?.takeIf { it.isFile }
+            ?.let { runCatching { RbBmp.read(it.readBytes()) }.getOrNull() }
+            ?.takeIf { it.width == lw && it.height == lh }
 
         val sysFont = files.font(SYSFONT) ?: throw SkinError(0, "Couldn't load font: $SYSFONT")
         val uiFont = files.font(uiFontName) ?: sysFont
@@ -298,8 +298,8 @@ object SkinLoader {
             if (t !in SUPPORTED) { unsupported += n.line to t; return }
             val p = n.params
             when (t) {
-                // Only in the default viewport, before any other (skin_parser.c parse_statusbar_tags()).
-                "we", "wd" -> if (cur.isDefault && viewports.size == 1) sbOnWps = t == "we"
+                // Only when the skin starts in the default viewport (skin_parser.c parse_statusbar_tags()).
+                "we", "wd" -> if (viewports.first().isDefault) sbOnWps = t == "we"
                 "Lt" -> hasTitle = true
                 "xl", "x" -> {
                     val label = p[0].str ?: ""

@@ -150,12 +150,12 @@ internal fun SkinWps(
     // With a theme's status bar showing on this screen, the WPS draws over it (skin_has_sbs()).
     val theme = LocalTheme.current
     val under = theme?.takeIf { it.wps === skin || it.wpsFile == file }?.takeIf { it.showsOnWps(ctx) }
-    SkinView(renderer, state, art, modifier, fallback, base = under?.let { t -> { t.renderer.lcd } }, onTouch = onTouch)
+    SkinView(renderer, state, art, modifier, fallback, under = under?.renderer, onTouch = onTouch)
 }
 
 /**
  * [renderer]'s skin on its virtual LCD, redrawn every frame from [state]: see [SkinWps].
- * [base]: what's under the skin instead of its backdrop. [afterRender]: after each frame.
+ * [under]: a status bar drawn with it (see [SkinRenderer.under]). [afterRender]: after each frame.
  */
 @Composable
 internal fun SkinView(
@@ -164,7 +164,7 @@ internal fun SkinView(
     art: ImageBitmap?,
     modifier: Modifier,
     fallback: Modifier,
-    base: (() -> IntArray)? = null,
+    under: SkinRenderer? = null,
     afterRender: () -> Unit = {},
     onTouch: (action: String, region: TouchRegion, touch: SkinTouch, fraction: Float) -> Unit,
 ) {
@@ -175,7 +175,7 @@ internal fun SkinView(
     val image = remember(bitmap) { bitmap.asImageBitmap() }
     var frame by remember { mutableIntStateOf(0) }
     val current by rememberUpdatedState(state)
-    val under by rememberUpdatedState(base)
+    val sbs by rememberUpdatedState(under)
     val after by rememberUpdatedState(afterRender)
 
     // The art, scaled to fit %Cl's box as Rockbox does when it loads it.
@@ -211,7 +211,7 @@ internal fun SkinView(
             renderer.tokens.state = current.copy(now = now, battery = battery.first, plugged = battery.second,
                 charging = battery.third, hasArt = artNow != null)
             renderer.art = artNow
-            renderer.base = under?.invoke()
+            renderer.under = sbs
             renderer.render(now)
             after()
             val lcd = renderer.lcd

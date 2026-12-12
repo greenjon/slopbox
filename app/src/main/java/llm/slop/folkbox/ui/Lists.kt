@@ -82,7 +82,7 @@ fun TitleBar(
         val showIcons = llm.slop.folkbox.SettingsStore.get(ctx).int("show icons") != 0
         val back = rememberSay().back
         Box(Modifier.fillMaxWidth()
-            .themedLine(lists, listOf(title), theme.titleIcon, showIcons, false, null, false)
+            .themedLine(lists, listOf(title), theme.titleIcon, showIcons, false, null, false, title = true)
             .then(if (onBack != null) Modifier.clickable(onClickLabel = back, onClick = onBack) else Modifier)
             .semantics { heading(); contentDescription = title })
         return
@@ -238,14 +238,15 @@ fun RockRow(
                     if (icon != null && showIcons) icon.rbIcon() else -1, showIcons, hit, trailing, !enabled || dim)
                 else Modifier.heightIn(min = 56.dp * Cabbie.scale.coerceAtLeast(1f))
                     .then(if (bar) Modifier.background(selBrush!!) else Modifier))
-                .combinedClickable(
+                // A line only read (passive) isn't a button: TalkBack reads it as text, not "disabled".
+                .then(if (passive) Modifier.semantics(mergeDescendants = true) {} else Modifier.combinedClickable(
                     interactionSource = source,
                     indication = null,
-                    enabled = enabled && !passive,
+                    enabled = enabled,
                     onLongClick = onLongClick?.let { l -> { haptics.press(); l() } },
                     onLongClickLabel = if (onLongClick != null) longClickLabel ?: say.contextMenu else null,
                     onClick = onClick,
-                )
+                ))
                 .semantics {
                     if (selected) this.selected = true
                     val states = listOfNotNull(state, if (dim) say.notUsed else null)
@@ -315,14 +316,14 @@ internal fun G.rbIcon(): Int = when (this) {
  * [lines] one per line height, [icon] -1 for none, [selected] with the theme's selector.
  */
 internal fun Modifier.themedLine(lists: ThemeLists, lines: List<String>, icon: Int, showIcons: Boolean,
-                                 selected: Boolean, right: String?, dim: Boolean): Modifier = composed {
+                                 selected: Boolean, right: String?, dim: Boolean, title: Boolean = false): Modifier = composed {
     val look = lists.look
     val k = lists.scale
     val h = look.height(lines.size.coerceAtLeast(1))
     val density = androidx.compose.ui.platform.LocalDensity.current
     height(with(density) { (h * k).toDp() }).drawWithCache {
         val w = (size.width / k).toInt().coerceAtLeast(1)
-        val px = look.draw(w, h, lines, icon, showIcons, selected, right, dim)
+        val px = look.draw(w, h, lines, icon, showIcons, selected, right, dim, title)
         val image = android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888)
             .asImageBitmap()
         onDrawBehind {

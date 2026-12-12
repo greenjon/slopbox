@@ -169,7 +169,8 @@ fun SlopApp(
       androidx.compose.runtime.CompositionLocalProvider(LocalWheelHost provides wheel) {
       Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
       WheelFrame(wheel) {
-        val screen = @Composable {
+        // Movable: turning a theme on or off moves the screen without losing where it was.
+        val screen = androidx.compose.runtime.remember(controller) { androidx.compose.runtime.movableContentOf {
            ProvideWheel(wheel, nav.stack.size, nav.top) {
             when (nav.top) {
                 Screen.MainMenu -> MainMenu(controller, nav)
@@ -200,7 +201,7 @@ fun SlopApp(
                 Screen.System -> SystemMenu(nav)
             }
            }
-        }
+        } }
         // With a theme on, its status bar and UI viewport take the place of the mini-player.
         val theme = rememberTheme()
         if (theme != null) ThemeFrame(theme, controller, nav, screen)

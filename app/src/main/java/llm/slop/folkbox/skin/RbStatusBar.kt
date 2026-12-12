@@ -181,7 +181,7 @@ internal object RbStatusBar {
             } else {
                 val db = minVol + vol * (maxVol - minVol) / max
                 if (s.volumeChangedAt > 0 && s.now - s.volumeChangedAt < 1000) {
-                    val str = "%2d".format(db)
+                    val str = String.format(java.util.Locale.ROOT, "%2d", db)
                     text(VOLUME_X + VOLUME_WIDTH / 2 - font.stringWidth(str) / 2, str)
                 } else {
                     val bars = (db - minVol) * 14 / (maxVol - minVol)
@@ -206,7 +206,7 @@ internal object RbStatusBar {
         val c = Calendar.getInstance().apply { timeInMillis = s.now }
         var hour = c.get(Calendar.HOUR_OF_DAY)
         if (!s.clock24) { hour %= 12; if (hour == 0) hour += 12 }
-        val t = "%02d:%02d".format(hour, c.get(Calendar.MINUTE))
+        val t = String.format(java.util.Locale.ROOT, "%02d:%02d", hour, c.get(Calendar.MINUTE))
         text(w - 1 - font.stringWidth(t), t)
     }
 }

@@ -71,10 +71,15 @@ class SkinRenderer(
     fun colours(vp: Viewport): Pair<Int, Int> = vps.indexOf(vp).let { i -> if (i < 0) vp.baseFg to vp.baseBg else fg[i] to bg[i] }
 
     /**
-     * What's under the skin, instead of its backdrop: the status bar's frame when this
-     * is a While Playing Screen that shows it (skin_has_sbs()). Same size as [lcd].
+     * The status bar this While Playing Screen shows (skin_has_sbs()): its drawn viewports
+     * go over this skin's backdrop before this skin's own viewports, as in Rockbox.
      */
-    var base: IntArray? = null
+    var under: SkinRenderer? = null
+
+    /** The viewports drawn on the last frame, as x, y, width, height. */
+    fun shownRects(): List<IntArray> = vps.withIndex().filter { (i, vp) ->
+        !vp.neverVisible && !hidden[i] && !(i == 0 && vp.isDefault && vps.size > 1)
+    }.map { (_, vp) -> intArrayOf(vp.x, vp.y, vp.width, vp.height) }
 
     /** The viewports as shown, for touch regions. */
     fun isHidden(vp: Viewport) = hidden[vps.indexOf(vp)]
@@ -208,11 +213,13 @@ class SkinRenderer(
         // skin_render(): the screen is cleared, in the default viewport's colours.
         cv = vps[0]; cvi = 0
         val bd = skin.backdrop
-        val under = base
-        if (under != null && under.size == lcd.size) System.arraycopy(under, 0, lcd, 0, lcd.size)
-        else if (bd != null && bd.width >= width && bd.height >= height) {
+        if (bd != null && bd.width >= width && bd.height >= height) {
             for (y in 0 until height) System.arraycopy(bd.pixels, y * bd.width, lcd, y * width, width)
         } else lcd.fill(vps[0].baseBg)
+        under?.takeIf { it.width == width && it.height == height }?.let { sb ->
+            for (r in sb.shownRects()) for (y in r[1] until minOf(r[1] + r[3], height))
+                System.arraycopy(sb.lcd, y * width + r[0], lcd, y * width + r[0], minOf(r[2], width - r[0]))
+        }
         for ((i, vp) in vps.withIndex()) {
             // The implicit default viewport draws no text when there are others.
             var refresh = !(i == 0 && vp.isDefault && vps.size > 1)

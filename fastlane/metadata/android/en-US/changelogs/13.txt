@@ -1,0 +1,1 @@
+A click wheel (Theme Settings › Folkbox › Click Wheel) with Rockbox's iPod keys on every screen. Rockbox themes: the While Playing Screen can draw a theme's .wps skin, cabbiev2 comes in five sizes, and Install Theme Package takes theme .zip files. Fixes: a paused track's length shows before it plays, and a playlist whose tracks all fail to open no longer hangs the app.

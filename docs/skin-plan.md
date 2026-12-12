@@ -165,7 +165,7 @@ look instead of every screen being rewritten.
 
 ## Order and size (S3, agreed 2026-12-12)
 
-After S1 and S2 ship (1.5), S3 goes in four parts, each able to ship alone:
+After S1 and S2 ship (1.6), S3 goes in four parts, each able to ship alone:
 
 1. **Before starting.** The list-row audit (2026-12-12) found every list line uses `RockRow` except Track Info's and
    Properties' label/value lines (`ContextMenus.kt`), which move onto it with a label-above option and a passive

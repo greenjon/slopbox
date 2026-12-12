@@ -1,6 +1,6 @@
 # Folkbox Manual
 
-For Folkbox 1.5. Folkbox is a music player for Android built on Rockbox's
+For Folkbox 1.6. Folkbox is a music player for Android built on Rockbox's
 own code: its codecs, sound processing, settings, database menus and
 playlists. This manual describes how to use it on a phone.
 

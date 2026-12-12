@@ -170,7 +170,10 @@ fun SlopApp(
       Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
       WheelFrame(wheel) {
         // Movable: turning a theme on or off moves the screen without losing where it was.
-        val screen = androidx.compose.runtime.remember(controller) { androidx.compose.runtime.movableContentOf {
+        // The controller is read through state: it's replaced when the app comes back to the front.
+        val currentController = androidx.compose.runtime.rememberUpdatedState(controller)
+        val screen = androidx.compose.runtime.remember { androidx.compose.runtime.movableContentOf {
+           val controller = currentController.value
            ProvideWheel(wheel, nav.stack.size, nav.top) {
             when (nav.top) {
                 Screen.MainMenu -> MainMenu(controller, nav)

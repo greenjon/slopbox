@@ -85,6 +85,7 @@ class SkinRenderer(
         now = nowMs
         tokens.item = item
         itemMode = true
+        partial.clear()
         lcd.fill(SEE_THROUGH)
         for ((i, vp) in vps.withIndex()) {
             if (vp.label != cfg.label || vp.lines.isEmpty()) continue
@@ -97,7 +98,7 @@ class SkinRenderer(
         val out = IntArray(w * h)
         for (y in 0 until minOf(h, height)) for (x in 0 until minOf(w, width)) {
             val c = lcd[y * width + x]
-            if (c != SEE_THROUGH) out[y * w + x] = c or -0x1000000
+            if (c != SEE_THROUGH) out[y * w + x] = c or ((partial[y * width + x] ?: 255) shl 24)
         }
         return out
     }
@@ -128,14 +129,32 @@ class SkinRenderer(
         val ax = cv.x + x; val ay = cv.y + y
         if (x < 0 || y < 0 || x >= cv.width || y >= cv.height || ax >= width || ay >= height) return
         lcd[ay * width + ax] = c
+        if (itemMode && partial.isNotEmpty()) partial.remove(ay * width + ax)
     }
 
     /** [put] with [a] (0-255) of [c] over what's there: a 32-bit image's alpha. */
     private fun putBlend(x: Int, y: Int, c: Int, a: Int) {
         val ax = cv.x + x; val ay = cv.y + y
         if (x < 0 || y < 0 || x >= cv.width || y >= cv.height || ax >= width || ay >= height) return
-        lcd[ay * width + ax] = blend(lcd[ay * width + ax], c, a)
+        blendAt(ay * width + ax, c, a)
     }
+
+    /**
+     * [c] at [a] over pixel [i]. Over a %Lb item's see-through, the colour itself with [a] as its
+     * alpha ([partial]), so the list's background shows through the edges, not the marker colour.
+     */
+    private fun blendAt(i: Int, c: Int, a: Int) {
+        if (itemMode && lcd[i] == SEE_THROUGH) {
+            if (a <= 0) return
+            lcd[i] = c
+            if (a < 255) partial[i] = a else partial.remove(i)
+            return
+        }
+        lcd[i] = blend(lcd[i], c, a)
+    }
+
+    /** An item's pixels drawn partly over its see-through, and how much (see [blendAt]). */
+    private val partial = HashMap<Int, Int>()
 
     private fun fill(x: Int, y: Int, w: Int, h: Int, c: Int) {
         val x0 = maxOf(0, x); val y0 = maxOf(0, y)
@@ -144,7 +163,10 @@ class SkinRenderer(
             val ay = cv.y + yy
             if (ay >= height) break
             val row = ay * width
-            for (xx in x0 until x1) { val ax = cv.x + xx; if (ax < width) lcd[row + ax] = c }
+            for (xx in x0 until x1) {
+                val ax = cv.x + xx
+                if (ax < width) { lcd[row + ax] = c; if (itemMode && partial.isNotEmpty()) partial.remove(row + ax) }
+            }
         }
     }
 
@@ -218,7 +240,7 @@ class SkinRenderer(
                     val ax = cv.x + xx; val ay = cv.y + y + py
                     if (xx >= 0 && y + py >= 0 && xx < cv.width && y + py < cv.height && ax < width && ay < height) {
                         val i = ay * width + ax
-                        lcd[i] = blend(lcd[i], colour, a)
+                        blendAt(i, colour, a)
                     }
                 }
             }

@@ -43,6 +43,8 @@ class ListItemsTest {
         assertTrue("text drawn", inked(plain) > 10)
         assertTrue("the selected item has its marker", inked(picked) > inked(plain))
         assertFalse(plain.contentEquals(picked))
+        // No trace of the see-through marker: anti-aliased edges carry alpha, not magenta.
+        assertTrue(plain.none { it ushr 24 != 0 && (it and 0xFFFFFF) == 0xFF00FF })
         // The bar's own frame is unchanged by drawing items.
         assertEquals(null, r.tokens.item)
     }

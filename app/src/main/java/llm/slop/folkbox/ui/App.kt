@@ -169,11 +169,7 @@ fun SlopApp(
       androidx.compose.runtime.CompositionLocalProvider(LocalWheelHost provides wheel) {
       Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
       WheelFrame(wheel) {
-        // Rockbox's Status Bar setting places the mini-player: Off, Top or Bottom.
-        val bar = statusBarPlace()
-        Column(Modifier.fillMaxSize()) {
-          if (bar == 1) MiniPlayer(controller, nav, atTop = true)
-          Box(Modifier.weight(1f).fillMaxWidth()) {
+        val screen = @Composable {
            ProvideWheel(wheel, nav.stack.size, nav.top) {
             when (nav.top) {
                 Screen.MainMenu -> MainMenu(controller, nav)
@@ -204,9 +200,19 @@ fun SlopApp(
                 Screen.System -> SystemMenu(nav)
             }
            }
+        }
+        // With a theme on, its status bar and UI viewport take the place of the mini-player.
+        val theme = rememberTheme()
+        if (theme != null) ThemeFrame(theme, controller, nav, screen)
+        else {
+          // Rockbox's Status Bar setting places the mini-player: Off, Top or Bottom.
+          val bar = statusBarPlace()
+          Column(Modifier.fillMaxSize()) {
+            if (bar == 1) MiniPlayer(controller, nav, atTop = true)
+            Box(Modifier.weight(1f).fillMaxWidth()) { screen() }
+            BottomNav.bar?.let { if (Cabbie.palette.bottomNav) it() }
+            if (bar == 2) MiniPlayer(controller, nav, atTop = false)
           }
-          BottomNav.bar?.let { if (Cabbie.palette.bottomNav) it() }
-          if (bar == 2) MiniPlayer(controller, nav, atTop = false)
         }
       }
       }

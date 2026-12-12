@@ -100,7 +100,7 @@ import llm.slop.folkbox.R
 import llm.slop.folkbox.tr
 
 /** What the WPS shows, polled from the controller (the session has no push for position). */
-private data class Snap(
+internal data class Snap(
     val count: Int = 0,
     val index: Int = 0,
     val item: MediaItem? = null,
@@ -128,7 +128,7 @@ private data class Snap(
     val filter: String? = null,
 )
 
-private fun snap(c: MediaController, ctx: Context): Snap {
+internal fun snap(c: MediaController, ctx: Context): Snap {
     val count = c.mediaItemCount
     val index = c.currentMediaItemIndex
     val md = c.mediaMetadata
@@ -185,41 +185,22 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
     val ctx = LocalContext.current
     val haptics = rememberHaptics()
     val say = rememberSay()
-    var s by remember { mutableStateOf(Snap()) }
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val pb = rememberPlayback(controller)
+    val s by pb::s
+    var now by pb::now
     var lastTouch by remember { mutableLongStateOf(0L) }
-    var volumeAt by remember { mutableLongStateOf(0L) }
+    var volumeAt by pb::volumeAt
     /** Position being dragged or fast-forwarded to; sought on release. */
     var preview by remember { mutableStateOf<Long?>(null) }
-
-    LaunchedEffect(controller) {
-        var lastVol = -1f
-        while (controller != null) {
-            val n = snap(controller, ctx)
-            if (lastVol >= 0f && n.volume != lastVol) volumeAt = System.currentTimeMillis()
-            lastVol = n.volume
-            s = n
-            now = System.currentTimeMillis()
-            delay(200)
-        }
-    }
-
-    var tags by remember { mutableStateOf(Tags()) }
-    var nextTags by remember { mutableStateOf(Tags()) }
     val curUri = s.item?.requestMetadata?.mediaUri
-    val nextUri = s.next?.requestMetadata?.mediaUri
-    LaunchedEffect(curUri) {
-        Rater.message = null
-        tags = s.item?.let { TagReader.read(ctx, it, withArt = true) } ?: Tags()
-    }
-    LaunchedEffect(nextUri) { nextTags = s.next?.let { TagReader.read(ctx, it, withArt = false) } ?: Tags() }
-
-    val dirName = s.item?.requestMetadata?.extras?.getString(MusicTree.EXTRA_DIR_NAME).orEmpty()
-    val album = s.album.ifEmpty { tags.album }.ifEmpty { dirName }
-    val title = tags.title.ifEmpty { s.title }
-    val artist = s.artist.ifEmpty { tags.artist }.ifEmpty { tags.albumArtist }
-    val nextArtist = nextTags.artist.ifEmpty { nextTags.albumArtist }
-    val nextTitle = nextTags.title.ifEmpty { s.next?.mediaMetadata?.title?.toString().orEmpty() }
+    LaunchedEffect(curUri) { Rater.message = null }
+    val tags = pb.tags
+    val nextTags = pb.nextTags
+    val album = pb.album
+    val title = pb.title
+    val artist = pb.artist
+    val nextArtist = pb.nextArtist
+    val nextTitle = pb.nextTitle
     val art = tags.art
 
     val showVolume = now - volumeAt < VOLUME_MS
@@ -299,23 +280,7 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
     if (skinFile != null && s.count > 0) {
         val am = remember { ctx.getSystemService(AudioManager::class.java) }
         val volMax = remember { am.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1) }
-        val info = remember(s.item?.mediaId, s.durationMs) { Engine.trackInfo() }
-        val stats = s.item?.mediaId?.let { llm.slop.folkbox.ui.db.TagDb.statsOf(it) }
-        val state = llm.slop.folkbox.skin.SkinState(
-            track = skinTrack(s.item, tags, title, artist, album, s.durationMs, info.codec, info.bitrate, info.frequency,
-                stats?.playcount ?: 0, stats?.rating ?: 0),
-            next = s.next?.let { skinTrack(it, nextTags, nextTitle, nextArtist, nextTags.album, 0L, "", 0, 0L, 0, 0) },
-            elapsedMs = preview ?: s.positionMs,
-            status = when { s.ended -> 0; s.playing -> 1; else -> 2 },
-            position = s.index + 1,
-            count = s.count,
-            shuffle = s.shuffle,
-            repeat = s.rbRepeat,
-            volume = Math.round(s.volume * volMax),
-            volumeMax = volMax,
-            volumeChangedAt = volumeAt,
-            clock24 = store.int("time format") == 0,
-        )
+        val state = pb.skinState(ctx, preview)
         val skinSemantics = Modifier.fillMaxSize().semantics(mergeDescendants = true) {
             contentDescription = listOf(title, artist, album).filter { it.isNotEmpty() }.joinToString(", ")
             liveRegion = LiveRegionMode.Polite
@@ -839,7 +804,7 @@ private fun popupActions(ctx: Context, nav: Nav, say: Say) = listOf(
 )
 
 /** What a %T region does on the While Playing Screen, beyond what the screen handles itself. */
-private fun skinAction(action: String, region: llm.slop.folkbox.skin.TouchRegion, controller: MediaController?, nav: Nav, ctx: Context) {
+internal fun skinAction(action: String, region: llm.slop.folkbox.skin.TouchRegion, controller: MediaController?, nav: Nav, ctx: Context) {
     val store = llm.slop.folkbox.SettingsStore.get(ctx)
     when (action) {
         "play", "resumeplayback" -> controller?.let { if (it.isPlaying || it.playWhenReady) it.pause() else it.play() }
@@ -871,6 +836,69 @@ private fun skinAction(action: String, region: llm.slop.folkbox.skin.TouchRegion
             if (st.isText) store.setText(st, v) else st.fromCfg(v)?.let { store.set(st, it) }
         }
     }
+}
+
+/** The player as the While Playing Screen and a theme's status bar read it: polled, with the tracks' tags. */
+internal class Playback {
+    var s by mutableStateOf(Snap())
+    var now by mutableLongStateOf(System.currentTimeMillis())
+    /** When the volume last changed, here or by the keys. */
+    var volumeAt by mutableLongStateOf(0L)
+    var tags by mutableStateOf(Tags())
+    var nextTags by mutableStateOf(Tags())
+
+    val album get() = s.album.ifEmpty { tags.album }
+        .ifEmpty { s.item?.requestMetadata?.extras?.getString(MusicTree.EXTRA_DIR_NAME).orEmpty() }
+    val title get() = tags.title.ifEmpty { s.title }
+    val artist get() = s.artist.ifEmpty { tags.artist }.ifEmpty { tags.albumArtist }
+    val nextArtist get() = nextTags.artist.ifEmpty { nextTags.albumArtist }
+    val nextTitle get() = nextTags.title.ifEmpty { s.next?.mediaMetadata?.title?.toString().orEmpty() }
+
+    /** What a skin reads; [preview] a seek being dragged, shown instead of the position. */
+    fun skinState(ctx: Context, preview: Long? = null): llm.slop.folkbox.skin.SkinState {
+        val store = llm.slop.folkbox.SettingsStore.get(ctx)
+        val volMax = ctx.getSystemService(AudioManager::class.java).getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        val info = Engine.trackInfo()
+        val stats = s.item?.mediaId?.let { llm.slop.folkbox.ui.db.TagDb.statsOf(it) }
+        return llm.slop.folkbox.skin.SkinState(
+            track = skinTrack(s.item, tags, title, artist, album, s.durationMs, info.codec, info.bitrate, info.frequency,
+                stats?.playcount ?: 0, stats?.rating ?: 0),
+            next = s.next?.let { skinTrack(it, nextTags, nextTitle, nextArtist, nextTags.album, 0L, "", 0, 0L, 0, 0) },
+            elapsedMs = preview ?: s.positionMs,
+            status = when { s.ended -> 0; s.playing -> 1; else -> 2 },
+            position = s.index + 1,
+            count = s.count,
+            shuffle = s.shuffle,
+            repeat = s.rbRepeat,
+            volume = Math.round(s.volume * volMax),
+            volumeMax = volMax,
+            volumeChangedAt = volumeAt,
+            clock24 = store.int("time format") == 0,
+        )
+    }
+}
+
+/** Polls [controller] every 200 ms and reads the current and next tracks' tags as they change. */
+@Composable
+internal fun rememberPlayback(controller: MediaController?): Playback {
+    val ctx = LocalContext.current
+    val pb = remember { Playback() }
+    LaunchedEffect(controller) {
+        var lastVol = -1f
+        while (controller != null) {
+            val n = snap(controller, ctx)
+            if (lastVol >= 0f && n.volume != lastVol) pb.volumeAt = System.currentTimeMillis()
+            lastVol = n.volume
+            pb.s = n
+            pb.now = System.currentTimeMillis()
+            delay(200)
+        }
+    }
+    val curUri = pb.s.item?.requestMetadata?.mediaUri
+    val nextUri = pb.s.next?.requestMetadata?.mediaUri
+    LaunchedEffect(curUri) { pb.tags = pb.s.item?.let { TagReader.read(ctx, it, withArt = true) } ?: Tags() }
+    LaunchedEffect(nextUri) { pb.nextTags = pb.s.next?.let { TagReader.read(ctx, it, withArt = false) } ?: Tags() }
+    return pb
 }
 
 /** A track as Rockbox's mp3entry gives it to a skin. */

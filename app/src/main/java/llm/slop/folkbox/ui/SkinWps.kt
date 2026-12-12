@@ -57,6 +57,7 @@ import llm.slop.folkbox.skin.ScrollSettings
 import llm.slop.folkbox.skin.Skin
 import llm.slop.folkbox.skin.SkinError
 import llm.slop.folkbox.skin.SkinLoader
+import llm.slop.folkbox.skin.SkinParser
 import llm.slop.folkbox.skin.SkinRenderer
 import llm.slop.folkbox.skin.SkinState
 import llm.slop.folkbox.skin.SkinTokens
@@ -86,18 +87,25 @@ object Skins {
         return ThemeFiles.skinFile(ThemeFiles.files(ctx), wps)?.takeIf { it.isFile }
     }
 
-    fun load(ctx: Context, file: File): Skin {
+    /** [lcd]: the screen's size when it's known (a status bar takes its .wps's); [doc]: the skin's text, instead of [file]'s. */
+    fun load(ctx: Context, file: File, lcd: Pair<Int, Int>? = null, doc: String? = null): Skin {
         ThemeFiles.ensureBundled(ctx)
         val store = SettingsStore.get(ctx)
-        val font = store.catalog.byCfg["font"]?.let { store.text(it) }.orEmpty()
+        fun text(cfg: String) = store.catalog.byCfg[cfg]?.let { store.text(it) }.orEmpty()
         val en = english(ctx)
-        return SkinLoader.load(file, ThemeFiles.files(ctx), font, store.int("foreground color"), store.int("background color"),
-            { text -> en[text]?.let { store.catalog.str(it) } })
+        return SkinLoader.load(file, ThemeFiles.files(ctx), text("font"), store.int("foreground color"), store.int("background color"),
+            { t -> en[t]?.let { store.catalog.str(it) } }, doc?.let { SkinParser.parse(it.toByteArray()) }, lcd, text("backdrop"))
+    }
+
+    fun renderer(ctx: Context, skin: Skin): SkinRenderer {
+        val store = SettingsStore.get(ctx)
+        return SkinRenderer(skin, SkinTokens(skin, { store.catalog.str(it) }, { name, limit -> settingValue(store, name, limit) },
+            store.catalog.rtl))
     }
 
     /** What install reports for one skin: null when it loads with nothing to say. */
-    fun check(ctx: Context, file: File): List<String>? = try {
-        val skin = load(ctx, file)
+    fun check(ctx: Context, file: File, lcd: Pair<Int, Int>? = null): List<String>? = try {
+        val skin = load(ctx, file, lcd)
         skin.unsupported.distinctBy { it.second }.map { (line, tag) -> "line $line: %$tag isn't supported here and draws nothing" }
             .takeIf { it.isNotEmpty() }
     } catch (e: SkinError) {
@@ -138,16 +146,37 @@ internal fun SkinWps(
         }
         return
     }
+    val renderer = remember(skin) { Skins.renderer(ctx, skin) }
+    // With a theme's status bar showing on this screen, the WPS draws over it (skin_has_sbs()).
+    val theme = LocalTheme.current
+    val under = theme?.takeIf { it.wps === skin || it.wpsFile == file }?.takeIf { it.showsOnWps(ctx) }
+    SkinView(renderer, state, art, modifier, fallback, base = under?.let { t -> { t.renderer.lcd } }, onTouch = onTouch)
+}
+
+/**
+ * [renderer]'s skin on its virtual LCD, redrawn every frame from [state]: see [SkinWps].
+ * [base]: what's under the skin instead of its backdrop. [afterRender]: after each frame.
+ */
+@Composable
+internal fun SkinView(
+    renderer: SkinRenderer,
+    state: SkinState,
+    art: ImageBitmap?,
+    modifier: Modifier,
+    fallback: Modifier,
+    base: (() -> IntArray)? = null,
+    afterRender: () -> Unit = {},
+    onTouch: (action: String, region: TouchRegion, touch: SkinTouch, fraction: Float) -> Unit,
+) {
+    val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
-    val renderer = remember(skin) {
-        val tokens = SkinTokens(skin, { store.catalog.str(it) }, { name, limit -> settingValue(store, name, limit) },
-            store.catalog.rtl)
-        SkinRenderer(skin, tokens)
-    }
+    val skin = renderer.skin
     val bitmap = remember(skin) { Bitmap.createBitmap(skin.width, skin.height, Bitmap.Config.ARGB_8888) }
     val image = remember(bitmap) { bitmap.asImageBitmap() }
     var frame by remember { mutableIntStateOf(0) }
     val current by rememberUpdatedState(state)
+    val under by rememberUpdatedState(base)
+    val after by rememberUpdatedState(afterRender)
 
     // The art, scaled to fit %Cl's box as Rockbox does when it loads it.
     val scaledArt = remember(art, skin) {
@@ -165,6 +194,7 @@ internal fun SkinWps(
             RbBmp(w, h, px)
         }
     }
+    val artNow by rememberUpdatedState(scaledArt)
     var battery by remember { mutableStateOf(Triple(-1, false, false)) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -179,9 +209,11 @@ internal fun SkinWps(
             renderer.scroll = ScrollSettings(store.int("scroll speed"), store.int("scroll delay"),
                 store.int("scroll step").coerceAtLeast(1), store.int("bidir limit"))
             renderer.tokens.state = current.copy(now = now, battery = battery.first, plugged = battery.second,
-                charging = battery.third, hasArt = scaledArt != null)
-            renderer.art = scaledArt
+                charging = battery.third, hasArt = artNow != null)
+            renderer.art = artNow
+            renderer.base = under?.invoke()
             renderer.render(now)
+            after()
             val lcd = renderer.lcd
             for (i in px.indices) px[i] = lcd[i] or -0x1000000
             bitmap.setPixels(px, 0, skin.width, 0, 0, skin.width, skin.height)
@@ -271,10 +303,13 @@ internal fun SkinWps(
 }
 
 /** The scale (a whole number when the LCD fits at least once) and the top-left corner. */
-private fun fit(skin: Skin, w: Float, h: Float): Pair<Float, Offset> {
-    val f = min(w / skin.width, h / skin.height)
+private fun fit(skin: Skin, w: Float, h: Float): Pair<Float, Offset> = fit(skin.width, skin.height, w, h)
+
+/** An LCD of [lw] x [lh] in [w] x [h] pixels: the scale and the top-left corner. */
+internal fun fit(lw: Int, lh: Int, w: Float, h: Float): Pair<Float, Offset> {
+    val f = min(w / lw, h / lh)
     val k = if (f >= 1f) floor(f) else f
-    return k to Offset((w - skin.width * k) / 2f, (h - skin.height * k) / 2f)
+    return k to Offset((w - lw * k) / 2f, (h - lh * k) / 2f)
 }
 
 /** Inside the region (and, for a bar, its padding), in LCD pixels. */

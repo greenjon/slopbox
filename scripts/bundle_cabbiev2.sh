@@ -2,7 +2,8 @@
 # Builds the cabbiev2 theme files Folkbox bundles (app/src/main/assets/rockbox/) from Rockbox's own
 # sources in third_party/rockbox, as wps/wpsbuild.pl lays them out on a player: the .wps for each
 # screen size, its image folder (the backdrops' Rockbox logo replaced by scripts/debrand_cabbiev2.py),
-# and a theme .cfg for each size with WPSLIST's settings. Fonts aren't copied: the build converts
+# the menus' backdrop (its gradient without the logo), and a theme .cfg for each size with WPSLIST's
+# settings. Fonts aren't copied: the build converts
 # Rockbox's whole font pack (android-native/make_fonts.sh), which the app reads them from.
 #   scripts/bundle_cabbiev2.sh
 # Run it again after updating third_party/rockbox; the output is committed.
@@ -25,7 +26,7 @@ sizes=(
 )
 
 rm -rf "$out"
-mkdir -p "$out/wps" "$out/themes"
+mkdir -p "$out/wps" "$out/themes" "$out/backdrops"
 
 for entry in "${sizes[@]}"; do
   read -r size main <<<"$entry"
@@ -40,16 +41,38 @@ for entry in "${sizes[@]}"; do
   for f in "$main" $(grep -o 'Fl([0-9]*,[^,)]*\.fnt' "$rb/wps/$name.wps" | sed 's/.*,//; s/\.fnt$//'); do
     [ -f "$rb/fonts/$f.bdf" ] || { echo "font $f isn't in $rb/fonts" >&2; exit 1; }
   done
+  # The menus' backdrop is a top-to-bottom gradient with the logo at the right: each row in its own colour.
+  python3 -I - "$rb/backdrops/$name.bmp" "$out/backdrops/$name.bmp" <<'PY'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB")
+w, h = im.size
+px = im.load()
+for y in range(h):
+    row = sorted(px[x, y] for x in range(w * 6 // 10))
+    c = row[len(row) // 2]
+    for x in range(w):
+        px[x, y] = c
+im.save(sys.argv[2])
+PY
   w=${size%x*}; h=${size#*x}
+  # As wpsbuild.pl writes it: "sbs: -" (cabbiev2 has none) puts back the inbuilt status bar.
   cat > "$out/themes/cabbiev2 ${w}x${h}.cfg" <<EOF
 # cabbiev2 for a ${w}x${h} screen, as Rockbox's wps/WPSLIST makes it.
 wps: /.rockbox/wps/$name.wps
+sbs: -
 font: /.rockbox/fonts/$main.fnt
+backdrop: /.rockbox/backdrops/$name.bmp
 foreground color: CCCCCC
 background color: 000000
 line selector start color: fde89e
 line selector end color: b58c00
 line selector text color: 000000
+filetype colours: -
+selector type: bar (gradient)
+show icons: on
+statusbar: top
+ui viewport: -
 EOF
 done
 

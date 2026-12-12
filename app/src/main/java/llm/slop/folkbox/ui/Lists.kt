@@ -64,8 +64,15 @@ fun TitleBar(
     titleContent: (@Composable RowScope.() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
+    // A theme's status bar with %Lt draws the title itself (sb_skin_has_title()); otherwise the
+    // bar stays at the top of its UI viewport.
+    val theme = LocalTheme.current
+    if (theme != null && theme.sbs.hasTitle) {
+        androidx.compose.runtime.SideEffect { theme.title = title }
+        return
+    }
     // Folkbox Navigation at Bottom: hand the bar to the app, which draws it at the bottom.
-    if (Cabbie.palette.bottomNav) {
+    if (theme == null && Cabbie.palette.bottomNav) {
         val token = remember { Any() }
         val bar by androidx.compose.runtime.rememberUpdatedState<@Composable () -> Unit>({
             Column {

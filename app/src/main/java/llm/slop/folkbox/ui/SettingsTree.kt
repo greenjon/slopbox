@@ -137,7 +137,8 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                     ?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
             }.getOrNull() ?: "theme.zip"
             val r = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                llm.slop.folkbox.skin.ThemeFiles.install(ctx, uri, name) { Skins.check(ctx, it) }
+                llm.slop.folkbox.skin.ThemeFiles.install(ctx, uri, name, { f, lcd -> Skins.check(ctx, f, lcd) },
+                    { f -> runCatching { Skins.load(ctx, f) }.getOrNull()?.let { it.width to it.height } })
             }
             themeFiles++
             val head = tr(if (r.failed) R.string.settings_theme_install_failed else R.string.settings_theme_installed, r.packageName)

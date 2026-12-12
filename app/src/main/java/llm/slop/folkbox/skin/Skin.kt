@@ -114,7 +114,18 @@ class Skin(
     val unsupported: List<Pair<Int, String>>,
     val uiFont: RbFont,
     val sysFont: RbFont,
-)
+    /** %Vi viewports by label, the unlabelled one under [UI_DEFAULT]: where a status bar skin puts menus. */
+    val uiViewports: Map<String, Viewport> = emptyMap(),
+    /** %we (true) or %wd (false) in the default viewport: whether the status bar shows on this WPS; null, neither. */
+    val sbOnWps: Boolean? = null,
+    /** %Lt: the status bar draws the list title, so the screens don't (sb_skin_has_title()). */
+    val hasTitle: Boolean = false,
+) {
+    companion object {
+        /** Rockbox VP_DEFAULT_LABEL_STRING. */
+        const val UI_DEFAULT = "|"
+    }
+}
 
 /** Where a theme's files are: Rockbox's /.rockbox, here filesDir/rockbox. */
 /**
@@ -161,7 +172,7 @@ object SkinLoader {
         "lh", "mh", "mr", "mm", "mp", "mv", "pb", "pv", "px", "pc", "pr", "pt", "Pt", "pp", "pe", "ps", "pS", "pE",
         "rp", "rr", "s", "t", "we", "wd", "Tp", "Tl", "T", "cs", "ss", "St", "Sx", "Sr", "Sp", "Ss",
         "V", "Vl", "Vi", "Vd", "Vf", "Vb", "Vs", "Vg", "Fl", "Cl", "Cd", "C", "xf", "rg", "vs", "vg", "vl",
-        "pn", "bs", "ra", "dr", "VB",
+        "pn", "bs", "ra", "dr", "VB", "VI", "Lt", "Li", "wi",
         // A phone has no radio and Folkbox doesn't record: these are Rockbox's on a player without them.
         "tp", "Rp", "tt", "tm", "ts", "tf", "tr", "Ti", "Tn", "ty", "tz",
     )
@@ -183,6 +194,8 @@ object SkinLoader {
          * as on the player, since it often has no backdrop or size in its name to give one.
          */
         lcd: Pair<Int, Int>? = null,
+        /** The "backdrop" setting: what a skin without %X, or with %X(d), shows (skin_backdrop_show(-1)). */
+        defaultBackdrop: String? = null,
     ): Skin {
         val vps = when (val r = parsed ?: SkinParser.parse(file.readBytes())) {
             is SkinParser.Result.Error -> throw SkinError(r.line, r.message)
@@ -199,7 +212,12 @@ object SkinLoader {
         // The backdrop, which also gives the LCD size.
         var backdropName: String? = null
         walk(vps) { n -> if (n.tag == "X" && n.params.isNotEmpty() && !n.params[0].isDefault) backdropName = n.params[0].str }
-        val backdrop = backdropName?.takeIf { it != "-" && it != "d" }?.let { readBmp(it, 0) }
+        val backdrop = when (backdropName) {
+            "-" -> null
+            null, "d" -> defaultBackdrop?.trim()?.takeIf { it.isNotEmpty() && it != "-" }
+                ?.let { files.resolve(it) }?.takeIf { it.isFile }?.let { RbBmp.read(it.readBytes()) }
+            else -> readBmp(backdropName!!, 0)
+        }
         val (lw, lh) = lcd ?: backdrop?.let { it.width to it.height }
             ?: SIZE_IN_NAME.find(file.name)?.let { it.groupValues[1].toInt() to it.groupValues[2].toInt() }
             ?: extent(vps)
@@ -214,6 +232,8 @@ object SkinLoader {
         val unsupported = ArrayList<Pair<Int, String>>()
         val fontNames = HashMap<Int, String>()
         var art: AlbumArt? = null
+        var sbOnWps: Boolean? = null
+        var hasTitle = false
         lateinit var cur: Viewport
 
         fun findImage(label: String) = images.firstOrNull { it.label == label }
@@ -278,6 +298,9 @@ object SkinLoader {
             if (t !in SUPPORTED) { unsupported += n.line to t; return }
             val p = n.params
             when (t) {
+                // Only in the default viewport, before any other (skin_parser.c parse_statusbar_tags()).
+                "we", "wd" -> if (cur.isDefault && viewports.size == 1) sbOnWps = t == "we"
+                "Lt" -> hasTitle = true
                 "xl", "x" -> {
                     val label = p[0].str ?: ""
                     if (findImage(label) != null) throw SkinError(n.line, "Image label used twice: $label")
@@ -438,7 +461,8 @@ object SkinLoader {
                 }
             }
         }
-        return Skin(lw, lh, viewports, images, backdrop, art, touch, data, unsupported, uiFont, sysFont)
+        val ui = viewports.filter { it.neverVisible }.associateBy { it.label ?: Skin.UI_DEFAULT }
+        return Skin(lw, lh, viewports, images, backdrop, art, touch, data, unsupported, uiFont, sysFont, ui, sbOnWps, hasTitle)
     }
 
     val TOUCH_ACTIONS = setOf("none", "lock", "prev", "next", "hotkey", "select", "menu", "cancel", "contextmenu",
@@ -455,7 +479,7 @@ object SkinLoader {
         var never = false
         var hideable = false
         if (n.params.size == 6) {
-            label = n.params[0].str
+            label = n.params[0].takeUnless { it.isDefault }?.str
             if (n.tag == "Vi") never = true else hideable = true
             k = 1
         }

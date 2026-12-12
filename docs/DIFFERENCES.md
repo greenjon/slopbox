@@ -421,9 +421,17 @@ Anything new goes here in the same change that introduces it.
   when it's tapped, and TalkBack reads them as the line's state. The time is
   12- or 24-hour as the phone is set (Folkbox has no Time Format setting).
 
-- **Theme engine.** Folkbox draws its own cabbiev2-style menus and lists;
-  Rockbox themes reach only the While Playing Screen (below). Status bar
-  skins (`.sbs`), the UI viewport and `iconset:` aren't drawn yet.
+- **Theme engine.** Folkbox draws its own cabbiev2-style menus and lists.
+  With a Rockbox skin as the While Playing Screen (below), the space above
+  the click wheel is that theme's virtual screen: its status bar (`.sbs`,
+  or Rockbox's inbuilt bar from the Status Bar and UI viewport settings)
+  is drawn there, and the menus and lists go in its UI viewport, still
+  drawn Folkbox's way at the phone's resolution rather than in the theme's
+  font, selector and `iconset:`, which aren't drawn yet. When the status
+  bar shows the screen's title (`%Lt`), the screen's own title bar, with
+  its back and other buttons, is hidden; Back, the wheel's Menu key and the
+  theme's touch regions remain. `%Li` gives the icon Rockbox's matching
+  menu has, by screen. `%cs` gives the screen as Rockbox's nearest one.
 - **Theme packages.** Theme Settings › Browse Theme Files › Install Theme
   Package… takes a Rockbox theme `.zip` and unpacks its `.rockbox/` folder
   into the app's own storage, keeping Rockbox's paths (`/.rockbox/wps/…`).
@@ -541,8 +549,16 @@ Anything new goes here in the same change that introduces it.
   backdrop, its file name or its viewports), scaled up by a whole number
   to fill the space above the click wheel, or the screen without it.
   Rockbox's own skin parser reads the file. Differences:
-  - There's no status bar: `%wd` / `%we` are accepted, and the default
-    viewport is the whole virtual screen.
+  - With the status bar showing on the While Playing Screen (`%we`, or the
+    Status Bar setting when the skin has neither `%we` nor `%wd`), the skin
+    draws over it, and its default viewport is the whole virtual screen,
+    where Rockbox makes it the UI viewport.
+  - A skin without `%X`, or with `%X(d)`, shows the theme's `backdrop:`,
+    as Rockbox does.
+  - Rockbox's inbuilt status bar (`%wi`) shows battery, plug, volume, play
+    state, repeat, shuffle, the skin's touch lock and the clock; the
+    volume is the phone's, put on Rockbox's -74…+6 dB scale, and a
+    charging battery doesn't animate.
   - `%Sx` gives the English text for strings outside Rockbox's settings
     table.
   - A skin saved with Windows line ends (CR LF) draws its lines without
@@ -621,8 +637,9 @@ Anything new goes here in the same change that introduces it.
   the path can be tapped to go back up to it. With Current Directory Only,
   tapping the folder's name lists the folders above it to jump to.
 - **Status Bar.** Rockbox's status bar shows battery, volume and play
-  state icons. Folkbox has Android's for that, and uses the Status Bar
-  setting to place a mini-player instead: a strip with a progress line,
+  state icons. With a Rockbox theme on, the setting places that bar, as in
+  Rockbox (see Theme engine). Otherwise Folkbox has Android's for that, and
+  uses the Status Bar setting to place a mini-player instead: a strip with a progress line,
   album art, title, artist and play/pause (hold: stop). Tapping it, or
   swiping from it into the screen, opens the While Playing Screen. It is
   hidden on screens that already show the track (While Playing Screen,

@@ -1,0 +1,202 @@
+/*
+ * Folkbox - https://github.com/greenjon/folkbox
+ * Copyright (C) 2026 greenjon and the Folkbox contributors
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+package llm.slop.folkbox.ui
+
+import android.content.Context
+import android.media.AudioManager
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
+import androidx.media3.session.MediaController
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import llm.slop.folkbox.SettingsStore
+import llm.slop.folkbox.skin.Skin
+import llm.slop.folkbox.skin.SkinRenderer
+import llm.slop.folkbox.skin.ThemeFiles
+import llm.slop.folkbox.skin.Viewport
+import java.io.File
+import kotlin.math.roundToInt
+
+/**
+ * A theme in use: a .wps skin as the While Playing Screen, with its status bar
+ * (the "sbs" setting, or the one Rockbox makes from the Status Bar and UI
+ * viewport settings). Together they're one virtual LCD above the click wheel:
+ * the status bar draws it, menus go in its UI viewport, and the WPS draws over
+ * it (docs/skin-plan.md, S3-a).
+ */
+internal class Theme(val wpsFile: File, val wps: Skin, val sbs: Skin, val renderer: SkinRenderer) {
+    /** Where menus go, as of the status bar's last frame (%Vi / %VI); null, the whole LCD. */
+    var ui by mutableStateOf<Viewport?>(null)
+    /** The screen's title, for the status bar's %Lt. */
+    var title by mutableStateOf("")
+
+    /** skin_has_sbs(): %we / %wd, else the Status Bar setting. */
+    fun showsOnWps(ctx: Context): Boolean = wps.sbOnWps ?: (SettingsStore.get(ctx).int("statusbar") != 0)
+}
+
+internal val LocalTheme = staticCompositionLocalOf<Theme?> { null }
+
+/** The theme in use, or null when the While Playing Screen is one of Folkbox's own layouts. */
+@Composable
+internal fun rememberTheme(): Theme? {
+    val ctx = LocalContext.current
+    val store = remember { SettingsStore.get(ctx) }
+    fun key() = THEME_SETTINGS.joinToString("\u0000") { cfg ->
+        store.catalog.byCfg[cfg]?.let { if (it.isText) store.text(it) else store.int(it).toString() }.orEmpty()
+    }
+    var key by remember { mutableStateOf(key()) }
+    DisposableEffect(store) {
+        val l: () -> Unit = { key = key() }
+        store.addListener(l)
+        onDispose { store.removeListener(l) }
+    }
+    // The first load before the first frame, so the app doesn't open without its theme and then change.
+    val first = remember { key to loadTheme(ctx) }
+    val theme by produceState(first.second, key) {
+        if (key != first.first) value = withContext(Dispatchers.IO) { loadTheme(ctx) }
+    }
+    return theme
+}
+
+/** The settings a theme's look comes from. */
+private val THEME_SETTINGS = listOf("wps", "sbs", "statusbar", "ui viewport", "font", "backdrop",
+    "foreground color", "background color")
+
+private fun loadTheme(ctx: Context): Theme? {
+    val store = SettingsStore.get(ctx)
+    if (WpsLayout.of(store) != WpsLayout.SKIN) return null
+    val wpsFile = Skins.file(ctx, WpsLayout.value(store)) ?: return null
+    val wps = runCatching { Skins.load(ctx, wpsFile) }.getOrNull() ?: return null
+    val lcd = wps.width to wps.height
+    val files = ThemeFiles.files(ctx)
+    val name = store.catalog.byCfg["sbs"]?.let { store.text(it) }.orEmpty().trim()
+    // A custom .sbs, else (or when it won't load) the one sb_create_from_settings() writes.
+    val custom = name.takeIf { it.isNotEmpty() && it != "-" }?.let { ThemeFiles.skinFile(files, it, "sbs") }?.takeIf { it.isFile }
+    val sbs = custom?.let { runCatching { Skins.load(ctx, it, lcd) }.getOrNull() }
+        ?: runCatching { Skins.load(ctx, File(files.root, "wps/statusbar.sbs"), lcd, inbuiltSbs(store, lcd.second)) }.getOrNull()
+        ?: return null
+    return Theme(wpsFile, wps, sbs, Skins.renderer(ctx, sbs))
+}
+
+/** Rockbox sb_create_from_settings(): the inbuilt bar where the Status Bar setting puts it, and the UI viewport. */
+internal fun inbuiltSbs(store: SettingsStore, lcdHeight: Int): String {
+    val bar = store.int("statusbar") // 0 off, 1 top, 2 bottom
+    val h = llm.slop.folkbox.skin.RbStatusBar.HEIGHT
+    val sb = StringBuilder()
+    if (bar != 0) sb.append("%V(0,${if (bar == 2) lcdHeight - h else 0},-,$h,0)\n%wi\n")
+    // "x,y,w,h,font" and, in a theme's config, ",fg,bg" after.
+    val ui = store.catalog.byCfg["ui viewport"]?.let { store.text(it) }.orEmpty().trim().split(',')
+    when {
+        ui.size >= 7 -> sb.append("%ax%Vi(-,${ui.take(5).joinToString(",")}) %Vf(${ui[5]}) %Vb(${ui[6]})\n")
+        ui.size == 5 -> sb.append("%ax%Vi(-,${ui.joinToString(",")})\n")
+        else -> {
+            val y = if (bar == 1) h else 0
+            sb.append("%ax%Vi(-,0,$y,-,${if (bar == 0) lcdHeight else lcdHeight - h},1)\n")
+        }
+    }
+    return sb.toString()
+}
+
+/** Rockbox's enum current_activity (apps/misc.h) for a screen, as %cs reads it. */
+private fun activityOf(screen: Screen): Int = when (screen) {
+    Screen.MainMenu -> 1
+    Screen.NowPlaying, Screen.AlbumArt -> 2
+    Screen.Playlist, Screen.Cuesheet -> 5
+    Screen.Settings, Screen.Sound, Screen.SettingsAt -> 6
+    Screen.Browser -> 7
+    Screen.Database -> 8
+    Screen.Plugins -> 9
+    Screen.QuickScreen -> 10
+    Screen.Pitch -> 11
+    Screen.Playlists, Screen.AddToPlaylist -> 13
+    Screen.PluginRfa, Screen.PluginLrc, Screen.PluginScrobbler, Screen.PluginAlarm -> 14
+    Screen.ContextMenu, Screen.CurrentPlaylist -> 15
+    Screen.System -> 16
+    Screen.Bookmarks, Screen.BookmarkList -> 18
+    Screen.Shortcuts -> 19
+    Screen.TrackInfo -> 20
+}
+
+/**
+ * The icon Rockbox gives a screen's title (enum themable_icons in apps/gui/icon.h), as %Li reads it:
+ * the menu's own icon, Icon_Rockbox for the main menu.
+ */
+private fun titleIconOf(screen: Screen): Int = when (screen) {
+    Screen.MainMenu -> 31                                   // Icon_Rockbox
+    Screen.Browser -> 1                                     // Icon_Folder
+    Screen.Database, Screen.Sound -> 0                      // Icon_Audio
+    Screen.Settings, Screen.SettingsAt -> 23                // Icon_General_settings_menu
+    Screen.Playlist, Screen.Playlists, Screen.CurrentPlaylist, Screen.AddToPlaylist -> 2 // Icon_Playlist
+    Screen.Plugins, Screen.PluginRfa, Screen.PluginLrc, Screen.PluginScrobbler, Screen.PluginAlarm -> 9 // Icon_Plugin
+    Screen.Bookmarks, Screen.BookmarkList -> 10             // Icon_Bookmark
+    Screen.System -> 24                                     // Icon_System_menu
+    Screen.NowPlaying, Screen.AlbumArt -> 4                 // Icon_Wps
+    else -> 19                                              // Icon_Submenu
+}
+
+/**
+ * The theme's LCD: the status bar drawn whole, scaled as the WPS is, and
+ * [content] (the screen) in its UI viewport. The While Playing Screen gets the
+ * whole LCD and draws the status bar under itself when it shows there.
+ */
+@Composable
+internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, content: @Composable () -> Unit) {
+    val ctx = LocalContext.current
+    val pb = rememberPlayback(controller)
+    val state = pb.skinState(ctx).copy(activity = activityOf(nav.top), listTitle = theme.title, titleIcon = titleIconOf(nav.top))
+    val wpsShown = nav.top == Screen.NowPlaying && pb.s.count > 0
+    CompositionLocalProvider(LocalTheme provides theme) {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            SkinView(theme.renderer, state, pb.tags.art, Modifier.fillMaxSize(), Modifier,
+                afterRender = { theme.ui = theme.renderer.uiViewport() }) { action, region, touch, f ->
+                when (action) {
+                    "progressbar" -> if (touch == SkinTouch.RELEASE && pb.s.durationMs > 0)
+                        controller?.seekTo((f * pb.s.durationMs).toLong())
+                    "volume" -> {
+                        val am = ctx.getSystemService(AudioManager::class.java)
+                        am.setStreamVolume(AudioManager.STREAM_MUSIC,
+                            (f * am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)).roundToInt(), 0)
+                        pb.volumeAt = System.currentTimeMillis()
+                    }
+                    else -> if (touch == SkinTouch.TAP || touch == SkinTouch.LONG) skinAction(action, region, controller, nav, ctx)
+                }
+            }
+            val density = LocalDensity.current
+            val w = constraints.maxWidth.toFloat()
+            val h = constraints.maxHeight.toFloat()
+            val (k, at) = fit(theme.sbs.width, theme.sbs.height, w, h)
+            val vp = if (wpsShown) null else theme.ui
+            val x = if (vp == null) 0f else at.x + vp.x * k
+            val y = if (vp == null) 0f else at.y + vp.y * k
+            val vw = if (vp == null) w else vp.width * k
+            val vh = if (vp == null) h else vp.height * k
+            Box(Modifier.offset { IntOffset(x.roundToInt(), y.roundToInt()) }
+                .size(with(density) { vw.toDp() }, with(density) { vh.toDp() })) { content() }
+        }
+    }
+}

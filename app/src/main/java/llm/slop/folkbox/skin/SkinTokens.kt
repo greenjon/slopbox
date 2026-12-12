@@ -65,6 +65,12 @@ data class SkinState(
     val sleepTimerMs: Long = 0,
     val playlistName: String = "",
     val clock24: Boolean = true,
+    /** Rockbox's current activity (%cs): enum current_activity in apps/misc.h. */
+    val activity: Int = 2,
+    /** The screen's title, for a status bar's %Lt. */
+    val listTitle: String = "",
+    /** Its icon (%Li): Rockbox's enum themable_icons, -1 for none. */
+    val titleIcon: Int = -1,
     val now: Long = System.currentTimeMillis(),
 )
 
@@ -216,7 +222,10 @@ class SkinTokens(
                 return if (t == "pS") TokenValue(if (s.elapsedMs < ms) "starting" else null, -1)
                 else TokenValue(if (tr.lengthMs - s.elapsedMs < ms) "ending" else null, -1)
             }
-            "cs" -> return num("2", 2, limit) // ACTIVITY_WPS
+            "cs" -> return num(s.activity.toString(), s.activity, limit)
+            "Lt" -> return TokenValue(s.listTitle.ifEmpty { null }, -1)
+            // sb_set_title_text(): Icon_NOICON (-1) at 1, so the icon + 2.
+            "Li" -> return num((s.titleIcon + 2).toString(), s.titleIcon + 2, limit)
             "xf" -> return num("0", 0, limit)
             "rg" -> return TokenValue(null, -1)
             "Sp", "Ss" -> {

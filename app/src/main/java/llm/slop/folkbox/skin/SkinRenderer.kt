@@ -62,6 +62,17 @@ class SkinRenderer(
     var animating = false
         private set
 
+    /** The %Vi menus go in, as the last %VI picked it (sb_skin_get_info_vp()); null, the whole screen. */
+    var uiLabel = Skin.UI_DEFAULT
+        private set
+    fun uiViewport(): Viewport? = skin.uiViewports[uiLabel]
+
+    /**
+     * What's under the skin, instead of its backdrop: the status bar's frame when this
+     * is a While Playing Screen that shows it (skin_has_sbs()). Same size as [lcd].
+     */
+    var base: IntArray? = null
+
     /** The viewports as shown, for touch regions. */
     fun isHidden(vp: Viewport) = hidden[vps.indexOf(vp)]
 
@@ -192,7 +203,9 @@ class SkinRenderer(
         // skin_render(): the screen is cleared, in the default viewport's colours.
         cv = vps[0]; cvi = 0
         val bd = skin.backdrop
-        if (bd != null && bd.width >= width && bd.height >= height) {
+        val under = base
+        if (under != null && under.size == lcd.size) System.arraycopy(under, 0, lcd, 0, lcd.size)
+        else if (bd != null && bd.width >= width && bd.height >= height) {
             for (y in 0 until height) System.arraycopy(bd.pixels, y * bd.width, lcd, y * width, width)
         } else lcd.fill(vps[0].baseBg)
         for ((i, vp) in vps.withIndex()) {
@@ -442,9 +455,14 @@ class SkinRenderer(
                 else for (yy in 0 until r.h) fill(r.x, r.y + yy, r.w, 1, blend(r.start, r.end, yy * 255 / r.h.coerceAtLeast(1)))
             }
             "tr" -> {}
+            // gui_statusbar_draw() over the viewport.
+            "wi" -> if (l.refresh) RbStatusBar.draw(lcd, width, cv.x, cv.y, cv.width, cv.height, fg[cvi], bg[cvi],
+                skin.sysFont, tokens.state, tokens.touchLocked)
+            // sb_set_info_vp(): menus go in this %Vi from now on.
+            "VI" -> uiLabel = c.params.firstOrNull()?.takeUnless { it.isDefault }?.str ?: Skin.UI_DEFAULT
             "vs" -> tokens.setVar(c)
             // %VB draws the viewport on the backdrop layer; redrawn whole each frame, that looks the same.
-            "X", "xl", "Fl", "Cl", "T", "we", "wd", "wi", "ax", "VB" -> return true
+            "X", "xl", "Fl", "Cl", "T", "we", "wd", "ax", "VB" -> return true
             else -> return false
         }
         return true

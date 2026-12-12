@@ -171,9 +171,14 @@ After S1 and S2 ship (1.6), S3 goes in four parts, each able to ship alone:
    Properties' label/value lines (`ContextMenus.kt`), which move onto it with a label-above option and a passive
    (not clickable) mode. The colour picker's preview list, the Graphical EQ cells, About text and lyrics aren't
    list lines and stay as they are. A survey of popular themes (unsupported tags, `.sbs` / `%Lb` / iconset use)
-   needs theme zips downloaded by hand: themes.rockbox.org refuses scripts.
+   needs theme zips downloaded by hand: themes.rockbox.org refuses scripts. *Done: 32 themes surveyed
+   (`CorpusSurveyTest` re-renders a local copy); the loading fixes went out in 1.6.1.*
 2. **S3-a, status bar.** With a theme on, everything above the click wheel (the whole screen without it) is one
-   virtual LCD: `.sbs`, menus and the While Playing Screen.
+   virtual LCD: `.sbs`, menus and the While Playing Screen. *Done (`ui/ThemeFrame.kt`): the `.sbs` or Rockbox's
+   inbuilt one (`sb_create_from_settings()`, `%wi` in `skin/RbStatusBar.kt`), `%Vi` / `%VI`, `%Lt` / `%Li`, `%cs`
+   by screen, the WPS over the status bar when `skin_has_sbs()`, the theme's `backdrop:`. The bundled cabbiev2
+   configs now carry WPSLIST's `sbs: -`, `statusbar: top` and menu backdrop (its logo flattened out). Menus are
+   still Folkbox's lists placed in the UI viewport until S3-b.*
 3. **S3-b, themed lists** (UI viewport, font, selector, iconset). Reviewed for correctness when done.
 4. **S3-c, `%Lb`.**
 5. **S3-d, other screens** in the UI viewport.

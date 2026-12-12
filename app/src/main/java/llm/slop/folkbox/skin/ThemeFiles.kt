@@ -109,10 +109,12 @@ object ThemeFiles {
 
     /**
      * Installs a Rockbox theme package: the .zip's ".rockbox/" tree goes into
-     * [root], paths kept. Then each .wps and .sbs is loaded as Rockbox would,
-     * and what fails or isn't supported is reported.
+     * [root], paths kept. Then each .wps and .sbs is loaded as Rockbox would
+     * ([check], given the screen size when it's known: a status bar takes its
+     * theme's .wps's, from [size]), and what fails or isn't supported is reported.
      */
-    fun install(ctx: Context, uri: Uri, displayName: String, check: (File) -> List<String>?): Report {
+    fun install(ctx: Context, uri: Uri, displayName: String, check: (File, Pair<Int, Int>?) -> List<String>?,
+                size: (File) -> Pair<Int, Int>?): Report {
         ensureBundled(ctx)
         val root = root(ctx)
         val canon = root.canonicalFile
@@ -169,19 +171,28 @@ object ThemeFiles {
         if (written.isEmpty()) return Report(name, listOf("No .rockbox folder in this package."), emptyList(), true)
 
         // Check each skin, and each theme's skin.
+        val cfgs = written.filter { it.startsWith("themes/") && it.endsWith(".cfg") }
+        fun setting(cfg: String, key: String) = File(root, cfg).readLines().map { it.trim() }
+            .firstOrNull { it.startsWith("$key:") }?.substringAfter(':')?.trim()?.takeIf { it.isNotEmpty() && it != "-" }
+        fun skinRel(value: String?, ext: String) = value?.let { skinFile(files(ctx), it, ext)?.relativeToOrNull(root)?.path }
+        val lcdOf = HashMap<String, Pair<Int, Int>>()
+        for (cfg in cfgs) {
+            val sbs = skinRel(setting(cfg, "sbs"), "sbs") ?: continue
+            val wps = skinRel(setting(cfg, "wps"), "wps")?.let { File(root, it) }?.takeIf { it.isFile } ?: continue
+            size(wps)?.let { lcdOf[sbs] = it }
+        }
         val bad = HashSet<String>()
         for (rel in written.filter { it.endsWith(".wps") || it.endsWith(".sbs") }) {
-            val problems = check(File(root, rel))
+            val problems = check(File(root, rel), lcdOf[rel])
             if (problems == null) { lines += "$rel: OK"; continue }
             lines += problems.map { "$rel: $it" }
             if (problems.any { it.startsWith("Error") }) bad += rel
         }
         val themes = ArrayList<String>()
         val broken = ArrayList<String>()
-        for (rel in written.filter { it.startsWith("themes/") && it.endsWith(".cfg") }) {
-            val wps = File(root, rel).readLines().map { it.trim() }.firstOrNull { it.startsWith("wps:") }
-                ?.substringAfter(':')?.trim()
-            val wpsRel = wps?.let { skinFile(files(ctx), it)?.relativeToOrNull(root)?.path }
+        for (rel in cfgs) {
+            val wps = setting(rel, "wps")
+            val wpsRel = skinRel(wps, "wps")
             if (wpsRel != null && (wpsRel in bad || !File(root, wpsRel).isFile)) {
                 broken += rel
                 lines += "${rel.removePrefix("themes/")}: not listed, its skin ${wps} doesn't load."

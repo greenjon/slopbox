@@ -86,6 +86,8 @@ class MainActivity : ComponentActivity() {
         store.applyLanguage() // the phone's language may have changed
         browser.open(this, MusicTree.root(this))
         TagDb.load(this)
+        // Rockbox theme files Folkbox bundles (cabbiev2's sizes), unpacked once per install.
+        Thread { runCatching { llm.slop.folkbox.skin.ThemeFiles.ensureBundled(applicationContext) } }.start()
         if (savedInstanceState == null) {
             resumeToWps = true
             handleIntent(intent)

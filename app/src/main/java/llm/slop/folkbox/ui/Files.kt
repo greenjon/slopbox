@@ -157,6 +157,8 @@ data class Tags(
     val genre: String = "",
     val trackNo: String = "",
     val art: ImageBitmap? = null,
+    /** From the file's header, for when the player hasn't opened the track yet. */
+    val lengthMs: Long = 0,
 )
 
 object TagReader {
@@ -183,6 +185,7 @@ object TagReader {
             genre = t.genre.trim(),
             trackNo = t.track.trim().ifEmpty { if (t.trackNum > 0) t.trackNum.toString() else "" },
             art = art,
+            lengthMs = t.lengthMs,
         )
     }
 

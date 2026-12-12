@@ -21,6 +21,7 @@ import llm.slop.folkbox.tr
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import kotlinx.coroutines.launch
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -122,6 +123,27 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
         val text = runCatching { ctx.contentResolver.openInputStream(uri)!!.bufferedReader().readText() }.getOrNull()
         if (text == null) toast(tr(R.string.settings_cant_read))
         else { store.loadCfg(text); toast(cat.str("LANG_SETTINGS_LOADED")) }
+    }
+
+    // Install Theme Package…: a Rockbox theme .zip, unpacked into Folkbox's /.rockbox.
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var themeFiles by remember { mutableIntStateOf(0) }
+    val installer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        toast(tr(R.string.settings_installing_theme))
+        scope.launch {
+            val name = runCatching {
+                ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                    ?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+            }.getOrNull() ?: "theme.zip"
+            val r = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                llm.slop.folkbox.skin.ThemeFiles.install(ctx, uri, name) { Skins.check(ctx, it) }
+            }
+            themeFiles++
+            val head = tr(if (r.failed) R.string.settings_theme_install_failed else R.string.settings_theme_installed, r.packageName)
+            val body = r.lines.take(24) + if (r.lines.size > 24) listOf("…") else emptyList()
+            message = (listOf(head) + r.themes.map { "• $it" } + listOf("") + body).joinToString("\n").trim()
+        }
     }
 
     fun exportChangelog() {
@@ -360,13 +382,22 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
             is Page.GraphicalEq -> GraphicalEq(store) { back() }
             is Page.Colour -> ColorPicker(store, page.which) { back() }
             is Page.Layouts -> {
-                // Rockbox lists .wps files; Folkbox has built-in layouts under skin names.
+                // Rockbox lists the .wps files in /.rockbox/wps; Folkbox's own layouts come first.
                 @Suppress("UNUSED_EXPRESSION") revision
                 val cur = WpsLayout.of(store)
+                val value = WpsLayout.value(store)
+                val skins = remember { llm.slop.folkbox.skin.ThemeFiles.skins(ctx) }
+                val curFile = remember(value) { Skins.file(ctx, value) }
                 RockList(Modifier.fillMaxSize()) {
-                    items(WpsLayout.entries) { l ->
+                    items(WpsLayout.entries.filter { it != WpsLayout.SKIN }) { l ->
                         RockRow(l.title, icon = G.Config, sub = l.about, selected = l == cur) {
                             cat.byCfg["wps"]?.let { store.setText(it, l.skin) }
+                        }
+                    }
+                    items(skins) { f ->
+                        RockRow(f.name.removeSuffix(".wps"), icon = G.Config, sub = tr(R.string.playback_layout_skin_about),
+                            selected = cur == WpsLayout.SKIN && curFile == f) {
+                            cat.byCfg["wps"]?.let { store.setText(it, "/.rockbox/wps/${f.name}") }
                         }
                     }
                 }
@@ -395,7 +426,14 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
             }
             is Page.Themes -> {
                 val themes = remember { BundledThemes.list(ctx) }
-                val current = remember(revision) { themes.map { it.matches(store) } }
+                // Rockbox's /.rockbox/themes: bundled cabbiev2 sizes and installed packages.
+                val files = remember(themeFiles) { llm.slop.folkbox.skin.ThemeFiles.themes(ctx) }
+                val filesCurrent = remember(revision, files) { files.map { f -> themeMatches(store, f.values) } }
+                // A Rockbox theme names more settings (its skin and font) than Folkbox's colour themes, so when
+                // one matches it's the one in use, even if its colours are also a colour theme's.
+                val current = remember(revision, filesCurrent) {
+                    themes.map { it.matches(store) && true !in filesCurrent }
+                }
                 RockList(Modifier.fillMaxSize()) {
                     itemsIndexed(themes) { i, t ->
                         RockRow(t.name, icon = G.Config, selected = current[i]) {
@@ -403,6 +441,22 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                             toast(cat.str("LANG_SETTINGS_LOADED"))
                         }
                     }
+                    itemsIndexed(files) { i, t ->
+                        RockRow(t.name, icon = G.Config, selected = filesCurrent[i],
+                            onLongClick = if (t.bundled) null else ({
+                                confirm = tr(R.string.settings_delete_theme) + ": " + t.name + "?" to {
+                                    if (llm.slop.folkbox.skin.ThemeFiles.delete(ctx, t)) toast(tr(R.string.settings_theme_deleted, t.name))
+                                    themeFiles++
+                                }
+                            }),
+                            longClickLabel = if (t.bundled) null else tr(R.string.settings_delete_theme)) {
+                            store.loadCfg(t.text)
+                            toast(cat.str("LANG_SETTINGS_LOADED"))
+                        }
+                    }
+                    item { RockRow(tr(R.string.settings_install_theme), icon = G.TangoFolder) {
+                        installer.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream"))
+                    } }
                     // Theme files of your own, as saved by Save Theme Settings.
                     item { RockRow(tr(R.string.settings_other_theme_file), icon = G.TangoFolder) { loader.launch(arrayOf("*/*")) } }
                 }
@@ -474,6 +528,13 @@ private fun sleepTimerLabel(cat: llm.slop.folkbox.RbCatalog, store: SettingsStor
 }
 
 private val COLOUR_FUNCTIONS = setOf("set_color_func", "reset_color")
+
+/** Whether the settings hold every value a theme .cfg sets, text settings included. */
+private fun themeMatches(store: SettingsStore, values: List<Pair<String, String>>): Boolean = values.all { (cfg, v) ->
+    val s = store.catalog.byCfg[cfg] ?: return@all true
+    if (s.isText) store.text(s).trim() == v.trim()
+    else s.fromCfg(v)?.let { store.int(s) == it } ?: false
+}
 
 private sealed interface Page {
     val title: String

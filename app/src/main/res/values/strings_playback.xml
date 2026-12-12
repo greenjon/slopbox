@@ -25,6 +25,10 @@
     <string name="playback_layout_minimal_about">No art; the track, the bar, skip and play</string>
     <string name="playback_layout_rater">Rater</string>
     <string name="playback_layout_rater_about">Minimal, with keys to give the track 1 to 5 stars</string>
+    <string name="playback_layout_skin_about">Rockbox skin, drawn as on a player</string>
+    <!-- A Rockbox .wps skin that won't load: its file, the line and Rockbox's message. -->
+    <string name="playback_skin_error">Couldn\'t load %1$s (line %2$d): %3$s</string>
+    <string name="playback_skin">While Playing Screen skin</string>
 
     <!-- Sort Playlist orders -->
     <string name="playback_sort_artist">Artist</string>

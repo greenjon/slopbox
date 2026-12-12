@@ -53,6 +53,13 @@
     <string name="settings_phone_language">Phone\'s language</string>
     <string name="settings_language_not_in_rockbox">Not one Rockbox has: English</string>
     <string name="settings_other_theme_file">Other theme file…</string>
+    <string name="settings_install_theme">Install Theme Package…</string>
+    <string name="settings_installing_theme">Installing…</string>
+    <!-- After installing a Rockbox theme .zip: its name. -->
+    <string name="settings_theme_installed">Installed %1$s</string>
+    <string name="settings_theme_install_failed">%1$s wasn\'t installed</string>
+    <string name="settings_delete_theme">Delete Theme</string>
+    <string name="settings_theme_deleted">Deleted %1$s</string>
 
     <!-- System menu: Folkbox Info and About screens (ui/SystemMenu.kt). -->
     <string name="settings_info_title">Folkbox Info</string>

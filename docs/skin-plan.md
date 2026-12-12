@@ -1,6 +1,6 @@
 # Folkbox: Rockbox themes with the click wheel
 
-Status: planned 2026-12-11, not started. Goes with `docs/wheel-plan.md`, which comes first and is written to leave
+Status: S1 and S2 done 2026-12-12 (see the notes under each); S3 not started. Goes with `docs/wheel-plan.md`, which comes first and is written to leave
 room for this.
 
 ## Goal
@@ -114,6 +114,17 @@ as in Rockbox. A 320×240 theme fills a 1080-pixel-wide phone at 3× above the w
   - An instrumented test parses every bundled cabbiev2 `.wps` / `.sbs`.
   - It also renders the 320×240, 240×320 and 480×800 versions with a fixed `SkinState` and compares them with golden
     images, checked by hand once against Rockbox's simulator or a player.
+
+- **As built (2026-12-12).** Where it differs from the above:
+  - The code is in `llm.slop.folkbox.skin` (parser glue, readers, loader, tokens, renderer, theme files) and
+    `ui/SkinWps.kt` (the Compose screen). The JNI call returns one serialized buffer (`skin_jni.c`), not flat arrays.
+  - Install checks `.sbs` files too and reports their problems, but only the `.wps` decides whether a theme is
+    listed. Nothing draws `.sbs`, `iconset:` or `ui viewport:` until S3; their `.cfg` lines load but do nothing.
+  - Tests are JVM only (`SkinRenderTest`): the parser output for each bundled cabbiev2 comes from host fixtures
+    (`scripts/skin_fixtures.sh`), every size loads and renders to `app/build/skin-test/*.ppm`, and those frames
+    were checked by eye against Rockbox's cabbiev2. No golden-image comparison yet.
+  - The bundled sizes are 320×240, 400×240, 480×272, 240×320 and 320×480 (`scripts/bundle_cabbiev2.sh`), with the
+    backdrops' Rockbox logo swapped for a wordmark (`scripts/debrand_cabbiev2.py`).
 
 ### S3. Status bar and themed menus
 

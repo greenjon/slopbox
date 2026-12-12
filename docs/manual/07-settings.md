@@ -172,10 +172,13 @@ played: about a quarter of a second, or longer with crossfade on.
 ## Theme Settings
 
 Rockbox's themes are skins and fonts drawn for a player's screen. Folkbox
-draws its own screens, so here Theme Settings set its colours and layout.
+draws its own menus, and can draw a Rockbox theme's While Playing Screen
+(see [Rockbox themes](04-while-playing-screen.md#rockbox-themes)). Theme
+Settings set the colours and layout.
 
-- **Browse Theme Files**: Folkbox's bundled themes. Tap one to load it;
-  the one in use is highlighted, and the list stays open so you can try
+- **Browse Theme Files**: Folkbox's bundled themes, then the Rockbox themes:
+  cabbiev2 at five screen sizes and any you've installed. Tap one to load
+  it; the one in use is highlighted, and the list stays open so you can try
   several.
 
   | Theme | Look |
@@ -186,10 +189,12 @@ draws its own screens, so here Theme Settings set its colours and layout.
   | Light | dark text on off-white, gold bar |
   | High Contrast | white on black, solid yellow bar, thicker separators |
 
-  *Other theme file…* loads a theme `.cfg` of your own, such as one saved
-  with *Manage Settings › Save Theme Settings*.
+  *Install Theme Package…* installs a Rockbox theme `.zip`; long press an
+  installed theme to delete it. *Other theme file…* loads a theme `.cfg` of
+  your own, such as one saved with *Manage Settings › Save Theme Settings*.
 - **While Playing Screen**: the playing screen's layout: Cabbie, Big Art,
-  Large, Minimal or Rater. See [Layouts](04-while-playing-screen.md#layouts).
+  Large, Minimal or Rater, then the Rockbox skins installed. See
+  [Layouts](04-while-playing-screen.md#layouts).
 - **Show Icons**: icons in front of list lines.
 - **Status-/Scrollbar**: *Scroll Bar* (Off, Left, Right), *Scroll Bar
   Width*, and *Status Bar*, which places the mini-player (Off, Top, Bottom).
@@ -199,7 +204,8 @@ draws its own screens, so here Theme Settings set its colours and layout.
 - **Line Separator**: the lines between list rows: Auto, Off, or a
   thickness.
 - **Colours**: the colour picker for each colour (below).
-- *Font*, *Base Skin* and *Clear Backdrop* aren't available.
+- *Font*, *Base Skin* and *Clear Backdrop* aren't available; a theme's
+  `.cfg` sets the font its skin uses.
 
 ### Colours
 

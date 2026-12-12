@@ -65,7 +65,8 @@ Anything new goes here in the same change that introduces it.
 - **Automatic Resume custom folders.** "In custom directories only" opens a
   port of Rockbox's db_folder_select plugin over the music folder, and the
   list is matched as Rockbox's autoresumable() does.
-- **Browse actions.** Fonts and skins aren't available.
+- **Browse actions.** Fonts and skins can't be picked from Browse Theme
+  Files' file list: a theme's `.cfg` sets them.
 - **Language.** Rockbox's 48 languages are built in, made from its own
   `.lang` files the way Rockbox builds `.lng` files, so strings a language
   doesn't translate stay English as in Rockbox. General Settings ›
@@ -420,8 +421,23 @@ Anything new goes here in the same change that introduces it.
   when it's tapped, and TalkBack reads them as the line's state. The time is
   12- or 24-hour as the phone is set (Folkbox has no Time Format setting).
 
-- **Theme engine.** There is none. Folkbox has a native cabbiev2-style
-  interface instead of Rockbox's skins.
+- **Theme engine.** Folkbox draws its own cabbiev2-style menus and lists;
+  Rockbox themes reach only the While Playing Screen (below). Status bar
+  skins (`.sbs`), the UI viewport and `iconset:` aren't drawn yet.
+- **Theme packages.** Theme Settings › Browse Theme Files › Install Theme
+  Package… takes a Rockbox theme `.zip` and unpacks its `.rockbox/` folder
+  into the app's own storage, keeping Rockbox's paths (`/.rockbox/wps/…`).
+  Rockbox has no installer: themes are copied to the player by hand. A
+  package may not be over 64 MB or 4,000 files, may not write outside
+  `.rockbox/`, and may not replace a bundled file. Every `.wps` is checked as
+  checkwps does; the report lists parse errors and tags Folkbox doesn't
+  draw, and a theme whose skin doesn't load isn't listed. Long press an
+  installed theme to delete the package it came in (Rockbox has no delete);
+  files another package also brought stay.
+- **Bundled cabbiev2.** cabbiev2 comes at 320×240, 400×240 and 480×272
+  (landscape, sized to sit above the click wheel) and 240×320 and 320×480,
+  with the fonts it names. The Rockbox logo in its backdrops is replaced by
+  a "folkbox" wordmark.
 - **Theme colours.** Foreground, background, line selector start / end /
   text colour, list separator colour, Line Separator and Line Selector Type
   work and are read from `.cfg` files as Rockbox writes them (`rrggbb`).
@@ -521,7 +537,30 @@ Anything new goes here in the same change that introduces it.
   - The Rater's star keys are touch only: the While Playing Screen keeps
     its Rockbox keys.
   - The wheel is hidden while TalkBack is on.
-- **While Playing Screen layouts.** Folkbox doesn't read `.wps` skins.
+- **Rockbox skins (`.wps`).** A `wps:` setting naming a skin file draws
+  it as Rockbox does, into a virtual screen of the skin's size (from its
+  backdrop, its file name or its viewports), scaled up by a whole number
+  to fill the space above the click wheel, or the screen without it.
+  Rockbox's own skin parser reads the file. Differences:
+  - There's no status bar: `%wd` / `%we` are accepted, and the default
+    viewport is the whole virtual screen.
+  - `%Sx` gives the English text for strings outside Rockbox's settings
+    table.
+  - A-B and cue markers aren't drawn on `%pb` bars.
+  - `%bv` (battery voltage) and `%bt` (battery time) show "?"; `%lh` (disk
+    LED) and `%mr` (remote hold) are always off.
+  - `%St` gives a setting's value as Rockbox's settings table words it;
+    settings Folkbox doesn't have give nothing.
+  - `%T` regions: `hotkey` runs WPS Hotkey through the context menu, as
+    the C key's long press does; `createbookmark` does nothing; `lock`
+    locks the skin's other regions until it's pressed again (`%mh` shows
+    it), as Rockbox's touch lock does.
+  - When the theme's `font:` isn't installed, the skin's UI font is
+    Rockbox's system font. A missing `%Fl` font or image stops the skin
+    loading, as in Rockbox; the screen then says which line failed.
+  - TalkBack reads the skin area as one item (title, artist, album) with
+    play/pause, previous, next and the pop-up's actions.
+- **While Playing Screen layouts.** Besides Rockbox skins,
   Theme Settings › While Playing Screen picks one of Folkbox's own layouts,
   saved in the `wps` setting under a skin name: Cabbie (`cabbiev2`, the
   default), Big Art (`slop-bigart`: the art across the screen with the
@@ -555,7 +594,7 @@ Anything new goes here in the same change that introduces it.
 - **Look.** Theme Settings › Folkbox › Flat Style (off by default) drops
   the gloss from bars, buttons and icons. Text Size (Small, Normal, Large,
   Huge) scales the type and line heights; it's Folkbox's own setting, and
-  Rockbox's Font setting is still unused.
+  Rockbox's Font setting is used only by Rockbox skins.
 - **Navigation at Bottom.** Theme Settings › Folkbox › Navigation at Bottom
   (off by default) moves each screen's title bar (back, title, buttons) to
   the bottom, above the mini-player, for one-handed use.

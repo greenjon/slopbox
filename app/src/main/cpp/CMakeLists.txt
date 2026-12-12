@@ -53,7 +53,22 @@ target_include_directories(folkbox PRIVATE
     ${RB}/lib/tlsf/src ${RB}/lib/rbcodec ${RB}/lib/rbcodec/codecs
     ${RB}/lib/rbcodec/dsp ${RB}/lib/rbcodec/metadata
 )
+# Rockbox's skin parser as the standalone library checkwps uses (no ROCKBOX:
+# plain malloc'd trees), for themes. Built apart from the engine's defines.
+add_library(skinparser STATIC
+    skin_jni.c
+    ${RB}/lib/skin_parser/skin_parser.c
+    ${RB}/lib/skin_parser/skin_scan.c
+    ${RB}/lib/skin_parser/skin_buffer.c
+    ${RB}/lib/skin_parser/skin_debug.c
+    ${RB}/lib/skin_parser/tag_table.c
+)
+target_include_directories(skinparser PRIVATE ${RB}/lib/skin_parser)
+target_compile_definitions(skinparser PRIVATE __PCTOOL__)
+target_compile_options(skinparser PRIVATE -std=gnu11 -O2 -ffile-prefix-map=${ROOT}/= -Wno-unknown-warning-option)
+
 target_link_libraries(folkbox
+    -Wl,--whole-archive skinparser -Wl,--no-whole-archive
     ${RBBUILD}/lib/librbcodec.a
     ${RBBUILD}/lib/libfixedpoint.a
     ${RBBUILD}/lib/libtlsf.a

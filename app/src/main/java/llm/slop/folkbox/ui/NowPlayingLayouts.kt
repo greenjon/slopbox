@@ -48,8 +48,8 @@ import llm.slop.folkbox.SettingsStore
 
 /**
  * The While Playing Screen layouts, chosen by Rockbox's "wps" setting
- * (Theme Settings › While Playing Screen). Folkbox draws them itself rather
- * than reading .wps skins; [skin] is the name saved in config.cfg.
+ * (Theme Settings › While Playing Screen). Folkbox draws these itself; [skin]
+ * is the name saved in config.cfg. Any other name is a Rockbox .wps file ([SKIN]).
  */
 enum class WpsLayout(val skin: String, @StringRes private val titleId: Int, @StringRes private val aboutId: Int) {
     CABBIE("cabbiev2", R.string.playback_layout_cabbie, R.string.playback_layout_cabbie_about),
@@ -57,6 +57,8 @@ enum class WpsLayout(val skin: String, @StringRes private val titleId: Int, @Str
     LARGE("slop-large", R.string.playback_layout_large, R.string.playback_layout_large_about),
     MINIMAL("slop-minimal", R.string.playback_layout_minimal, R.string.playback_layout_minimal_about),
     RATER("slop-rater", R.string.playback_layout_rater, R.string.playback_layout_rater_about),
+    /** A Rockbox .wps file of the user's or a bundled cabbiev2 size, drawn by [SkinWps]. */
+    SKIN("", R.string.playback_skin, R.string.playback_layout_skin_about),
     ;
 
     val title: String get() = tr(titleId)
@@ -66,8 +68,12 @@ enum class WpsLayout(val skin: String, @StringRes private val titleId: Int, @Str
         fun of(store: SettingsStore): WpsLayout {
             val v = store.catalog.byCfg["wps"]?.let { store.text(it) }.orEmpty()
             val name = v.substringAfterLast('/').removeSuffix(".wps")
-            return entries.firstOrNull { it.skin == name } ?: CABBIE
+            return entries.firstOrNull { it != SKIN && it.skin == name }
+                ?: if (name.isNotBlank() && name != "-") SKIN else CABBIE
         }
+
+        /** The "wps" setting's value. */
+        fun value(store: SettingsStore): String = store.catalog.byCfg["wps"]?.let { store.text(it) }.orEmpty()
     }
 }
 

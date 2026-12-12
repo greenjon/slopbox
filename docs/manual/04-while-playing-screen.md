@@ -145,6 +145,33 @@ track on the left and the progress bar and controls on the right.
 bar and button colours from the album art while the playing screen is
 showing, and go back to your theme's colours everywhere else.
 
+## Rockbox themes
+
+Folkbox can draw a Rockbox theme's While Playing Screen (its `.wps` skin)
+as a player would, pixel for pixel, made bigger to fill the screen. The
+rest of Folkbox keeps its own look in the theme's colours.
+
+- **Bundled.** Rockbox's cabbiev2 theme comes in five sizes. In *Theme
+  Settings › Browse Theme Files*, pick **cabbiev2 320x240**, **400x240** or
+  **480x272** to go with the click wheel (they're wider than tall and sit
+  above it), or **240x320** or **320x480** for the full screen.
+- **Installing.** Themes from Rockbox's theme site come as `.zip` files.
+  Download one to the phone, then choose *Browse Theme Files › Install Theme
+  Package…* and pick it. Folkbox checks each skin and reports problems
+  with the line they're on; a theme whose skin can't be drawn isn't listed.
+  Choose a theme made for a screen like the phone's: a portrait one for a
+  full screen, a landscape one (320×240 and similar) above the click wheel.
+  Long press an installed theme to delete it, with the rest of the
+  package it came in.
+- **Choosing.** Picking a theme loads its colours, font and skin. *Theme
+  Settings › While Playing Screen* also lists the installed skins on their
+  own, after Folkbox's layouts.
+- **Touch.** A touchscreen theme's buttons, progress bar and volume work
+  as on a touchscreen player. In a theme without touch areas, the gestures
+  above apply.
+- **What's different.** There's no status bar; battery voltage and time
+  show "?". The full list is in Folkbox's `docs/DIFFERENCES.md`.
+
 ## The Rater layout
 
 Folkbox's own layout, not a Rockbox skin, for rating a large collection

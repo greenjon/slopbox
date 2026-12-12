@@ -227,7 +227,10 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
 
     // Rockbox's While Playing Screen setting picks the layout (Theme Settings › While Playing Screen).
     val store = remember { llm.slop.folkbox.SettingsStore.get(ctx) }
-    val layout = WpsLayout.of(store)
+    val wpsValue = WpsLayout.value(store)
+    val skinFile = remember(wpsValue) { Skins.file(ctx, wpsValue) }
+    // A skin that isn't there falls back to cabbiev2, as Rockbox falls back to its built-in WPS.
+    val layout = WpsLayout.of(store).let { if (it == WpsLayout.SKIN && skinFile == null) WpsLayout.CABBIE else it }
     // Folkbox Album Art Colours: the line selector colours (and so the controls) from the art, here only.
     val accentOn = store.int(llm.slop.folkbox.FolkboxSettings.ART_ACCENT) != 0
     LaunchedEffect(art, accentOn) {
@@ -291,6 +294,69 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
     }
     val landscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation ==
         android.content.res.Configuration.ORIENTATION_LANDSCAPE
+
+    // A Rockbox .wps skin draws the whole screen (Theme Settings › While Playing Screen).
+    if (skinFile != null && s.count > 0) {
+        val am = remember { ctx.getSystemService(AudioManager::class.java) }
+        val volMax = remember { am.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1) }
+        val info = remember(s.item?.mediaId, s.durationMs) { Engine.trackInfo() }
+        val stats = s.item?.mediaId?.let { llm.slop.folkbox.ui.db.TagDb.statsOf(it) }
+        val state = llm.slop.folkbox.skin.SkinState(
+            // The player has no duration for a track restored paused until it plays; the tags have it.
+            track = skinTrack(s.item, tags, title, artist, album, s.durationMs.takeIf { it > 0 } ?: tags.lengthMs, info.codec, info.bitrate, info.frequency,
+                stats?.playcount ?: 0, stats?.rating ?: 0),
+            next = s.next?.let { skinTrack(it, nextTags, nextTitle, nextArtist, nextTags.album, nextTags.lengthMs, "", 0, 0L, 0, 0) },
+            elapsedMs = preview ?: s.positionMs,
+            status = when { s.ended -> 0; s.playing -> 1; else -> 2 },
+            position = s.index + 1,
+            count = s.count,
+            shuffle = s.shuffle,
+            repeat = s.rbRepeat,
+            volume = Math.round(s.volume * volMax),
+            volumeMax = volMax,
+            volumeChangedAt = volumeAt,
+            clock24 = store.int("time format") == 0,
+        )
+        val skinSemantics = Modifier.fillMaxSize().semantics(mergeDescendants = true) {
+            contentDescription = listOf(title, artist, album).filter { it.isNotEmpty() }.joinToString(", ")
+            liveRegion = LiveRegionMode.Polite
+            onClick(say.playlist) { nav.push(Screen.Playlist); true }
+            customActions = listOf(
+                CustomAccessibilityAction(if (s.playing) say.pause else say.play) {
+                    controller?.let { if (it.isPlaying || it.playWhenReady) it.pause() else it.play() }; true },
+                CustomAccessibilityAction(say.prevTrack) { controller?.seekToPrevious(); true },
+                CustomAccessibilityAction(say.nextTrack) { controller?.seekToNext(); true },
+            ) + popupActions(ctx, nav, say)
+        }
+        SkinWps(skinFile, state, art, skinSemantics, Modifier.artGestures(controller, nav, ctx, haptics)) { action, region, touch, f ->
+            val tap = touch == SkinTouch.TAP || touch == SkinTouch.LONG
+            when (action) {
+                "progressbar" -> if (s.durationMs > 0) {
+                    val ms = (f * s.durationMs).toLong()
+                    if (touch == SkinTouch.RELEASE) { controller?.seekTo(ms); preview = null } else preview = ms
+                }
+                "volume" -> {
+                    am.setStreamVolume(AudioManager.STREAM_MUSIC, Math.round(f * volMax), 0)
+                    volumeAt = System.currentTimeMillis()
+                }
+                "rwd", "ffwd" -> when (touch) {
+                    SkinTouch.HOLD -> seekHold(if (action == "rwd") -1 else 1)
+                    SkinTouch.RELEASE -> seekRelease()
+                    else -> { seekHold(if (action == "rwd") -1 else 1); seekRelease() }
+                }
+                "volup", "voldown", "mute" -> if (touch != SkinTouch.RELEASE) {
+                    am.adjustStreamVolume(AudioManager.STREAM_MUSIC, when (action) {
+                        "volup" -> AudioManager.ADJUST_RAISE
+                        "voldown" -> AudioManager.ADJUST_LOWER
+                        else -> AudioManager.ADJUST_TOGGLE_MUTE
+                    }, 0)
+                    volumeAt = System.currentTimeMillis()
+                }
+                else -> if (tap || touch == SkinTouch.HOLD) skinAction(action, region, controller, nav, ctx)
+            }
+        }
+        return
+    }
 
     Box(Modifier.fillMaxSize()) {
     if (layout == WpsLayout.BIG_ART && art != null) BlurredArt(art)
@@ -772,6 +838,58 @@ private fun popupActions(ctx: Context, nav: Nav, say: Say) = listOf(
     CustomAccessibilityAction(quickLabel(ctx, say)) { openQuick(ctx, nav); true },
     CustomAccessibilityAction(say.contextMenu) { nav.push(Screen.ContextMenu); true },
 )
+
+/** What a %T region does on the While Playing Screen, beyond what the screen handles itself. */
+private fun skinAction(action: String, region: llm.slop.folkbox.skin.TouchRegion, controller: MediaController?, nav: Nav, ctx: Context) {
+    val store = llm.slop.folkbox.SettingsStore.get(ctx)
+    when (action) {
+        "play", "resumeplayback" -> controller?.let { if (it.isPlaying || it.playWhenReady) it.pause() else it.play() }
+        "stop" -> controller?.let { it.pause(); it.seekTo(0) }
+        "prev", "wps_prev" -> controller?.seekToPrevious()
+        "next", "wps_next" -> controller?.seekToNext()
+        "browse", "cancel" -> openFiles(ctx, nav)
+        "menu" -> nav.toRoot()
+        "contextmenu" -> nav.push(Screen.ContextMenu)
+        // As the C key's long press: the context menu runs the WPS Hotkey setting's action.
+        "hotkey" -> { WpsHotkey.pending = true; nav.push(Screen.ContextMenu) }
+        "quickscreen" -> openQuick(ctx, nav)
+        "playlist" -> nav.push(Screen.Playlist)
+        "trackinfo" -> nav.push(Screen.TrackInfo)
+        "pitch" -> nav.push(Screen.Pitch)
+        "listbookmarks" -> nav.push(Screen.BookmarkList)
+        "shuffle" -> controller?.let { it.shuffleModeEnabled = !it.shuffleModeEnabled }
+        // Rockbox ACTION_TOUCH_REPMODE: Off, All, One, Shuffle, A-B.
+        "repmode" -> store.catalog.byCfg["repeat"]?.let { r -> store.set(r, (store.int(r) + 1) % 5) }
+        "setting_inc", "setting_dec" -> store.catalog.byCfg[region.setting ?: ""]?.let { st ->
+            val vals = st.labels.map { it.first }
+            if (vals.isEmpty()) return@let
+            val i = vals.indexOf(store.int(st)).coerceAtLeast(0)
+            val n = if (action == "setting_inc") (i + 1) % vals.size else (i - 1 + vals.size) % vals.size
+            store.set(st, vals[n])
+        }
+        "setting_set" -> store.catalog.byCfg[region.setting ?: ""]?.let { st ->
+            val v = region.value ?: return@let
+            if (st.isText) store.setText(st, v) else st.fromCfg(v)?.let { store.set(st, it) }
+        }
+    }
+}
+
+/** A track as Rockbox's mp3entry gives it to a skin. */
+private fun skinTrack(item: MediaItem?, t: Tags, title: String, artist: String, album: String, lengthMs: Long,
+                      codec: String, bitrate: Int, frequency: Long, playcount: Int, rating: Int): llm.slop.folkbox.skin.SkinTrack {
+    val uri = item?.requestMetadata?.mediaUri ?: item?.localConfiguration?.uri
+    // A path as on a player: the folder path inside the music tree, and the file's name.
+    val path = when {
+        uri == null -> ""
+        uri.scheme == "file" -> uri.path.orEmpty()
+        else -> "/" + (uri.lastPathSegment ?: "").substringAfter(':')
+    }
+    return llm.slop.folkbox.skin.SkinTrack(
+        title = title, artist = artist, album = album, albumArtist = t.albumArtist, genre = t.genre, year = t.year,
+        trackNo = t.trackNo, path = path, lengthMs = lengthMs, codec = codec, bitrate = bitrate,
+        frequency = frequency, playcount = playcount, rating = rating,
+    )
+}
 
 internal fun fmt(ms: Long): String {
     val t = ms / 1000

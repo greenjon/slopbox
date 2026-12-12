@@ -434,7 +434,9 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                 val current = remember(revision, filesCurrent) {
                     themes.map { it.matches(store) && true !in filesCurrent }
                 }
-                RockList(Modifier.fillMaxSize()) {
+                // Opens on the theme in use, as a choice list opens on its value; the wheel cursor starts there.
+                val inUse = remember { (current + filesCurrent).indexOf(true) }
+                RockList(Modifier.fillMaxSize(), state = rememberLazyListState((inUse - 3).coerceAtLeast(0))) {
                     itemsIndexed(themes) { i, t ->
                         RockRow(t.name, icon = G.Config, selected = current[i]) {
                             store.loadCfg(t.text)
@@ -444,8 +446,11 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                     itemsIndexed(files) { i, t ->
                         RockRow(t.name, icon = G.Config, selected = filesCurrent[i],
                             onLongClick = if (t.bundled) null else ({
-                                confirm = tr(R.string.settings_delete_theme) + ": " + t.name + "?" to {
-                                    if (llm.slop.folkbox.skin.ThemeFiles.delete(ctx, t)) toast(tr(R.string.settings_theme_deleted, t.name))
+                                // Delete takes the whole package, so name it and the themes going with it.
+                                val pkg = llm.slop.folkbox.skin.ThemeFiles.packageOf(ctx, t)
+                                val what = pkg?.let { (name, themes) -> if (themes == listOf(t.name)) t.name else "$name (${themes.joinToString()})" } ?: t.name
+                                confirm = tr(R.string.settings_delete_theme) + ": " + what + "?" to {
+                                    if (llm.slop.folkbox.skin.ThemeFiles.delete(ctx, t)) toast(tr(R.string.settings_theme_deleted, pkg?.first ?: t.name))
                                     themeFiles++
                                 }
                             }),

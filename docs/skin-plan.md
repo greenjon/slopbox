@@ -163,7 +163,22 @@ look instead of every screen being rewritten.
 - A theme downloader or catalogue in the app.
 - Theme editing in the app.
 
-## Order and size
+## Order and size (S3, agreed 2026-12-12)
+
+After S1 and S2 ship (1.5), S3 goes in four parts, each able to ship alone:
+
+1. **Before starting.** The list-row audit (2026-12-12) found every list line uses `RockRow` except Track Info's and
+   Properties' label/value lines (`ContextMenus.kt`), which move onto it with a label-above option and a passive
+   (not clickable) mode. The colour picker's preview list, the Graphical EQ cells, About text and lyrics aren't
+   list lines and stay as they are. A survey of popular themes (unsupported tags, `.sbs` / `%Lb` / iconset use)
+   needs theme zips downloaded by hand: themes.rockbox.org refuses scripts.
+2. **S3-a, status bar.** With a theme on, everything above the click wheel (the whole screen without it) is one
+   virtual LCD: `.sbs`, menus and the While Playing Screen.
+3. **S3-b, themed lists** (UI viewport, font, selector, iconset). Reviewed for correctness when done.
+4. **S3-c, `%Lb`.**
+5. **S3-d, other screens** in the UI viewport.
+
+## Order and size (original)
 
 1. Wheel phase 1 (`docs/wheel-plan.md`). Release.
 2. S1: theme files. Small. Release with S2.

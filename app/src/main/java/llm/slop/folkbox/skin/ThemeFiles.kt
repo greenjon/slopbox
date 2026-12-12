@@ -175,6 +175,14 @@ object ThemeFiles {
         return Report(name, lines, themes, themes.isEmpty() && broken.isNotEmpty())
     }
 
+    /** The package [theme] came in and the themes it lists, as delete() would take them; null if none. */
+    fun packageOf(ctx: Context, theme: Theme): Pair<String, List<String>>? {
+        val rel = "themes/${theme.file.name}"
+        val (name, files) = packages(ctx).firstOrNull { (_, files) -> rel in files } ?: return null
+        return name to files.filter { it.startsWith("themes/") && it.endsWith(".cfg") }
+            .map { it.removePrefix("themes/").removeSuffix(".cfg") }
+    }
+
     /** Takes away the package [theme] came in (every file it brought that no other package has). */
     fun delete(ctx: Context, theme: Theme): Boolean {
         if (theme.bundled) return false

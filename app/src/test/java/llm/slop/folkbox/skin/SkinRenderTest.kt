@@ -18,7 +18,8 @@ import java.io.File
  */
 class SkinRenderTest {
     private val root = File("src/main/assets/rockbox")
-    private val files = RbFiles(root)
+    // The font pack as the build makes it (makeFonts runs before the unit tests compile).
+    private val files = RbFiles(root) { File("build/generated/fontAssets/rbfonts/$it").takeIf { f -> f.isFile }?.readBytes() }
 
     private fun load(name: String, font: String): Skin {
         val bin = javaClass.classLoader!!.getResourceAsStream("skin/$name.bin")!!.readBytes()

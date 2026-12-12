@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Builds the cabbiev2 theme files Folkbox bundles (app/src/main/assets/rockbox/) from Rockbox's own
 # sources in third_party/rockbox, as wps/wpsbuild.pl lays them out on a player: the .wps for each
-# screen size, its image folder (the backdrops' Rockbox logo replaced by scripts/debrand_cabbiev2.py), the fonts it uses (converted from fonts/*.bdf with tools/convbdf,
-# built here), Rockbox's sysfont, and a theme .cfg for each size with WPSLIST's settings.
+# screen size, its image folder (the backdrops' Rockbox logo replaced by scripts/debrand_cabbiev2.py),
+# and a theme .cfg for each size with WPSLIST's settings. Fonts aren't copied: the build converts
+# Rockbox's whole font pack (android-native/make_fonts.sh), which the app reads them from.
 #   scripts/bundle_cabbiev2.sh
 # Run it again after updating third_party/rockbox; the output is committed.
 # SPDX-License-Identifier: GPL-2.0-or-later
@@ -22,19 +23,9 @@ sizes=(
   "400x240 15-Adobe-Helvetica"
   "480x272 18-Adobe-Helvetica"
 )
-sysfont=08-Schumacher-Clean
-
-cc -O2 -o "$tmp/convbdf" "$rb/tools/convbdf.c"
 
 rm -rf "$out"
-mkdir -p "$out/wps" "$out/fonts" "$out/themes"
-
-font() {
-  local name=$1
-  [ -f "$out/fonts/$name.fnt" ] && return
-  "$tmp/convbdf" -f -o "$out/fonts/$name.fnt" "$rb/fonts/$name.bdf" >/dev/null
-}
-font "$sysfont"
+mkdir -p "$out/wps" "$out/themes"
 
 for entry in "${sizes[@]}"; do
   read -r size main <<<"$entry"
@@ -45,9 +36,9 @@ for entry in "${sizes[@]}"; do
   for img in $(grep -o '[A-Za-z0-9_-]*\.bmp' "$rb/wps/$name.wps" | sort -u); do
     cp "$rb/wps/cabbiev2/$img" "$out/wps/$name/$img"
   done
-  font "$main"
-  for f in $(grep -o 'Fl([0-9]*,[^,)]*\.fnt' "$rb/wps/$name.wps" | sed 's/.*,//; s/\.fnt$//' | sort -u); do
-    font "$f"
+  # The fonts it names must be in Rockbox's font pack.
+  for f in "$main" $(grep -o 'Fl([0-9]*,[^,)]*\.fnt' "$rb/wps/$name.wps" | sed 's/.*,//; s/\.fnt$//'); do
+    [ -f "$rb/fonts/$f.bdf" ] || { echo "font $f isn't in $rb/fonts" >&2; exit 1; }
   done
   w=${size%x*}; h=${size#*x}
   cat > "$out/themes/cabbiev2 ${w}x${h}.cfg" <<EOF

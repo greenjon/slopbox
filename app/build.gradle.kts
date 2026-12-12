@@ -117,6 +117,19 @@ val makeCodepages by tasks.registering(Exec::class) {
 android.sourceSets["main"].assets.srcDir(codepageAssets)
 tasks.named("preBuild") { dependsOn(makeCodepages) }
 
+// Rockbox's font pack, converted by its own tools/convbdf: the fonts themes name (assets/rbfonts).
+val fontAssets = layout.buildDirectory.dir("generated/fontAssets")
+val makeFonts by tasks.registering(Exec::class) {
+    val out = fontAssets.map { it.dir("rbfonts") }
+    inputs.dir(rootProject.file("third_party/rockbox/fonts"))
+    inputs.file(rootProject.file("third_party/rockbox/tools/convbdf.c"))
+    inputs.file(rootProject.file("android-native/make_fonts.sh"))
+    outputs.dir(out)
+    commandLine(rootProject.file("android-native/make_fonts.sh").absolutePath, out.get().asFile.absolutePath)
+}
+android.sourceSets["main"].assets.srcDir(fontAssets)
+tasks.named("preBuild") { dependsOn(makeFonts) }
+
 // No ART baseline profile (assets/dexopt): its bytes vary from machine to machine, and F-Droid
 // ships our signed APK only if its own build is byte-identical (docs/fdroid/README.md).
 tasks.matching { it.name.contains("ArtProfile") }.configureEach { enabled = false }

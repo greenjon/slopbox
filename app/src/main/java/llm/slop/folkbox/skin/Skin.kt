@@ -114,7 +114,11 @@ class Skin(
 )
 
 /** Where a theme's files are: Rockbox's /.rockbox, here filesDir/rockbox. */
-class RbFiles(val root: File) {
+/**
+ * A Rockbox /.rockbox tree at [root]. Fonts not in it come from [fontPack] (Rockbox's font pack,
+ * which the app carries in its assets), as a player has the pack installed.
+ */
+class RbFiles(val root: File, private val fontPack: ((String) -> ByteArray?)? = null) {
     /** A path as a theme writes it ("/.rockbox/wps/x.wps") to the file. */
     fun resolve(path: String): File {
         val p = path.trim()
@@ -127,7 +131,8 @@ class RbFiles(val root: File) {
 
     fun font(name: String): RbFont? {
         val n = name.trim().substringAfterLast('/').let { if (it.endsWith(".fnt")) it else "$it.fnt" }
-        return File(root, "fonts/$n").takeIf { it.isFile }?.readBytes()?.let { RbFont.read(it) }
+        val bytes = File(root, "fonts/$n").takeIf { it.isFile }?.readBytes() ?: fontPack?.invoke(n)
+        return bytes?.let { RbFont.read(it) }
     }
 }
 

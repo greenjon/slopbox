@@ -39,9 +39,13 @@ object ThemeFiles {
     private const val MAX_FILES = 4000
     private const val BUNDLE_STAMP = ".bundled"
     private const val PACKAGES = ".packages"
+    /** Rockbox's font pack in the app's assets (app/build.gradle.kts makeFonts). */
+    private const val FONT_PACK = "rbfonts"
 
     fun root(ctx: Context) = File(ctx.filesDir, "rockbox")
-    fun files(ctx: Context) = RbFiles(root(ctx))
+    fun files(ctx: Context) = RbFiles(root(ctx)) { name ->
+        runCatching { ctx.assets.open("$FONT_PACK/$name").use { it.readBytes() } }.getOrNull()
+    }
 
     /** Unpacks the bundled files when this install hasn't yet (they change only with the app). */
     @Synchronized
@@ -63,6 +67,9 @@ object ThemeFiles {
             } else kids.forEach { copy("$asset/$it") }
         }
         copy("rockbox")
+        // Files an earlier version bundled and this one doesn't (its fonts, now in the font pack).
+        val earlier = if (marker.isFile) marker.readLines().drop(1) else emptyList()
+        (earlier - list.toSet()).forEach { File(root, it).delete() }
         marker.writeText((listOf(stamp) + list).joinToString("\n"))
     }
 

@@ -435,9 +435,8 @@ Anything new goes here in the same change that introduces it.
   installed theme to delete the package it came in (Rockbox has no delete);
   files another package also brought stay.
 - **Bundled cabbiev2.** cabbiev2 comes at 320×240, 400×240 and 480×272
-  (landscape, sized to sit above the click wheel) and 240×320 and 320×480,
-  with the fonts it names. The Rockbox logo in its backdrops is replaced by
-  a "folkbox" wordmark.
+  (landscape, sized to sit above the click wheel) and 240×320 and 320×480.
+  The Rockbox logo in its backdrops is replaced by a "folkbox" wordmark.
 - **Theme colours.** Foreground, background, line selector start / end /
   text colour, list separator colour, Line Separator and Line Selector Type
   work and are read from `.cfg` files as Rockbox writes them (`rrggbb`).
@@ -555,8 +554,10 @@ Anything new goes here in the same change that introduces it.
     the C key's long press does; `createbookmark` does nothing; `lock`
     locks the skin's other regions until it's pressed again (`%mh` shows
     it), as Rockbox's touch lock does.
-  - When the theme's `font:` isn't installed, the skin's UI font is
-    Rockbox's system font. A missing `%Fl` font or image stops the skin
+  - Rockbox's whole font pack is built in (a player needs it installed
+    separately), so themes find the fonts they name; a theme's own fonts
+    take precedence. When the theme's `font:` isn't found, the skin's UI
+    font is Rockbox's system font. A missing `%Fl` font or image stops the skin
     loading, as in Rockbox; the screen then says which line failed.
   - TalkBack reads the skin area as one item (title, artist, album) with
     play/pause, previous, next and the pop-up's actions.

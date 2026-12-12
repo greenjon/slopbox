@@ -163,6 +163,8 @@ rest of Folkbox keeps its own look in the theme's colours.
   full screen, a landscape one (320×240 and similar) above the click wheel.
   Long press an installed theme to delete it, with the rest of the
   package it came in.
+- **Fonts.** All of Rockbox's fonts are built in, so a theme that names
+  one of them needs nothing else installed.
 - **Choosing.** Picking a theme loads its colours, font and skin. *Theme
   Settings › While Playing Screen* also lists the installed skins on their
   own, after Folkbox's layouts.

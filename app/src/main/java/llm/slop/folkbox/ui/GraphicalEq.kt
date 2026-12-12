@@ -121,23 +121,29 @@ fun GraphicalEq(store: SettingsStore, onDone: () -> Unit = {}) {
     }
 
     val say = rememberSay()
+    // eq_menu_graphical() turns the theme off: the whole screen in the Foreground and Background colours.
+    ThemeOff()
+    val lists = LocalThemeLists.current
+    val ink = lists?.let { Color(it.look.fg or -0x1000000) }
     Column(Modifier.fillMaxSize()) {
-        BasicText(modeLine, Modifier.padding(horizontal = 10.dp, vertical = 6.dp), style = Cabbie.body)
+        RbText(modeLine, Cabbie.body, Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
         RockList(Modifier.weight(1f).fillMaxWidth(), state = listState) {
             items((0 until SettingsStore.EQ_BANDS).toList()) { i ->
                 val b = bands[i]
                 val sel = i == band
                 Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 3.dp)
-                    .then(if (sel) Modifier.border(2.dp, Cabbie.Gold) else Modifier)
+                    .then(if (!sel) Modifier else if (lists != null) Modifier.border(lists.px(), ink!!) else Modifier.border(2.dp, Cabbie.Gold))
                     .clickable { band = i }.semantics { if (sel) selected = true }.padding(6.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         fun field(text: String, m: Int, weight: Float, spoken: String? = null) =
                             @Composable {
                                 val on = sel && mode == m
-                                BasicText(text, Modifier.weight(weight)
-                                    .then(if (on) Modifier.background(Cabbie.Gold) else Modifier)
+                                val touch = Modifier.weight(weight)
                                     .clickable(role = Role.Button) { band = i; mode = m }
                                     .semantics { if (on) selected = true; spoken?.let { contentDescription = it } }
+                                // A theme's: the field being edited in inverse video, as Rockbox draws it.
+                                if (lists != null) Box(touch) { RbText(text, Cabbie.small, inverse = on) }
+                                else BasicText(text, touch.then(if (on) Modifier.background(Cabbie.Gold) else Modifier)
                                     .padding(horizontal = 4.dp, vertical = 2.dp),
                                     style = Cabbie.small.copy(color = if (on) Color.Black else Cabbie.Text,
                                         fontWeight = if (on) FontWeight.Bold else FontWeight.Normal))
@@ -156,8 +162,9 @@ fun GraphicalEq(store: SettingsStore, onDone: () -> Unit = {}) {
                         Q -> (b.q - Q_MIN).toFloat() / (Q_MAX - Q_MIN) to 0.04f
                         else -> (b.gain - GAIN_MIN).toFloat() / (GAIN_MAX - GAIN_MIN) to 0.04f
                     }
-                    val knob = if (sel) Cabbie.Gold else Cabbie.Text
-                    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().padding(top = 4.dp).height(8.dp).border(1.dp, Cabbie.Dim)) {
+                    val knob = ink ?: if (sel) Cabbie.Gold else Cabbie.Text
+                    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().padding(top = 4.dp).height(8.dp)
+                        .then(if (lists != null) Modifier.border(lists.px(), ink!!) else Modifier.border(1.dp, Cabbie.Dim))) {
                         val w = size.width * span
                         val x = (size.width - w) * pos.coerceIn(0f, 1f)
                         drawRect(knob, androidx.compose.ui.geometry.Offset(x, 0f), androidx.compose.ui.geometry.Size(w, size.height))
@@ -180,7 +187,8 @@ internal fun RepeatButton(label: String, modifier: Modifier, spoken: String = la
     val haptics = rememberHaptics()
     val step by rememberUpdatedState { haptics.tick(); onStep() }
     // TalkBack: one step per activation, named [spoken].
-    Box(modifier.fillMaxHeight().background(Cabbie.Gold).clearAndSetSemantics {
+    val lists = LocalThemeLists.current
+    Box(modifier.fillMaxHeight().background(lists?.let { Color(it.look.fg or -0x1000000) } ?: Cabbie.Gold).clearAndSetSemantics {
         role = Role.Button; contentDescription = spoken; onClick { step(); true }
     }.pointerInput(Unit) {
         coroutineScope {
@@ -193,7 +201,7 @@ internal fun RepeatButton(label: String, modifier: Modifier, spoken: String = la
             }
         }
     }, contentAlignment = Alignment.Center) {
-        BasicText(label, style = Cabbie.body.copy(color = Color.Black, fontWeight = FontWeight.Bold))
+        RbText(label, Cabbie.body.copy(color = Color.Black, fontWeight = FontWeight.Bold), inverse = true)
     }
 }
 

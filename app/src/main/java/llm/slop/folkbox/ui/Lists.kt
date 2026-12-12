@@ -371,3 +371,41 @@ internal fun Modifier.themedItem(lists: ThemeLists, cfg: llm.slop.folkbox.skin.L
         }
     }
 }
+
+/**
+ * [text] as Rockbox's putsxy() draws it on a theme's LCD: the theme's font and text colour at its
+ * pixels, or with [inverse] the background colour on the foreground (DRMODE_INVERSEVID). Without
+ * a theme, [style].
+ */
+@Composable
+internal fun RbText(text: String, style: androidx.compose.ui.text.TextStyle, modifier: Modifier = Modifier,
+                    inverse: Boolean = false) {
+    val lists = LocalThemeLists.current
+    if (lists == null) { BasicText(text, modifier, style); return }
+    // Rockbox fonts rarely have the minus sign: the hyphen, as Rockbox's own strings use.
+    @Suppress("NAME_SHADOWING") val text = text.replace('\u2212', '-')
+    val look = lists.look
+    val k = lists.scale
+    val w = look.font.stringWidth(text).coerceAtLeast(1)
+    val h = look.font.height.coerceAtLeast(1)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    Box(modifier.size(with(density) { (w * k).toDp() }, with(density) { (h * k).toDp() })
+        .semantics { contentDescription = text }
+        .drawWithCache {
+            val px = IntArray(w * h) { if (inverse) look.fg or -0x1000000 else 0 }
+            look.text(px, w, h, 0, 0, text, if (inverse) look.bg else look.fg, w)
+            val image = android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888)
+                .asImageBitmap()
+            onDrawBehind {
+                drawImage(image, androidx.compose.ui.unit.IntOffset.Zero, androidx.compose.ui.unit.IntSize(w, h),
+                    androidx.compose.ui.unit.IntOffset.Zero,
+                    androidx.compose.ui.unit.IntSize(Math.round(w * k), Math.round(h * k)),
+                    filterQuality = androidx.compose.ui.graphics.FilterQuality.None)
+            }
+        })
+}
+
+/** A line [lcdPx] of the theme's LCD pixels wide, in screen dp (for borders drawn as Rockbox's drawrect()). */
+@Composable
+internal fun ThemeLists.px(lcdPx: Int = 1): androidx.compose.ui.unit.Dp =
+    with(androidx.compose.ui.platform.LocalDensity.current) { (lcdPx * scale).toDp() }

@@ -13,6 +13,7 @@ package llm.slop.folkbox.ui
 
 import android.content.Context
 import android.media.AudioManager
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -76,6 +77,8 @@ internal class Theme(
      * bar's tokens (the same state; both draw on the main thread).
      */
     val items = SkinRenderer(sbs, renderer.tokens)
+    /** Screens on now that turn the theme off (viewportmanager_theme_enable(false)): see [ThemeOff]. */
+    var off by androidx.compose.runtime.mutableIntStateOf(0)
     /** The screen's handler for taps on the LCD that miss the status bar's touch regions. */
     var lcdTap: ((x: Float, y: Float) -> Unit)? = null
     /** The UI viewport's colours as of the last frame. */
@@ -165,18 +168,30 @@ internal fun inbuiltSbs(store: SettingsStore, lcdHeight: Int): String {
     return sb.toString()
 }
 
-/** The list look for the UI viewport [vp] (null: the whole LCD) at scale [k]. */
+/**
+ * For a screen Rockbox shows with the theme off (the pitch screen, the graphical EQ): while it's
+ * on, the LCD has no status bar or backdrop, just the Foreground and Background colours and the
+ * UI font, and the screen gets all of it.
+ */
 @Composable
-private fun themeLists(theme: Theme, vp: Viewport?, k: Float): ThemeLists? {
+internal fun ThemeOff() {
+    val theme = LocalTheme.current ?: return
+    DisposableEffect(theme) {
+        theme.off++
+        onDispose { theme.off-- }
+    }
+}
+
+/** The list look in [font] and [fg] on [bg] at scale [k]. */
+@Composable
+private fun themeLists(theme: Theme, font: llm.slop.folkbox.skin.RbFont, fg: Int, bg: Int, k: Float): ThemeLists? {
     val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
     val density = LocalDensity.current.density
     val p = Cabbie.palette
-    val (fg, bg) = theme.uiColours
-    val font = vp?.font ?: theme.sbs.uiFont
     val padding = store.int("list padding")
     if (k <= 0f) return null // no room at all (a zero-sized window)
-    return remember(theme, vp, k, p, fg, bg, padding, density) {
+    return remember(theme, font, k, p, fg, bg, padding, density) {
         fun rgb(c: androidx.compose.ui.graphics.Color) = c.toArgb() and 0xFFFFFF
         // list_init_item_height(): on a touchscreen, Auto is a third of an inch (4/12 of the dpi).
         val lcdDpi = density * 160f / k
@@ -285,14 +300,21 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
             val w = constraints.maxWidth.toFloat()
             val h = constraints.maxHeight.toFloat()
             val (k, at) = fit(theme.sbs.width, theme.sbs.height, w, h)
-            val vp = if (wpsShown) null else theme.ui
-            val x = if (vp == null) 0f else at.x + vp.x * k
-            val y = if (vp == null) 0f else at.y + vp.y * k
-            val vw = if (vp == null) w else vp.width * k
-            val vh = if (vp == null) h else vp.height * k
-            val lists = themeLists(theme, vp, k)
+            val off = theme.off > 0
+            val vp = if (wpsShown || off) null else theme.ui
+            // The whole frame for the WPS; the whole LCD with the theme off; else the UI viewport.
+            val x = if (off) at.x else if (vp == null) 0f else at.x + vp.x * k
+            val y = if (off) at.y else if (vp == null) 0f else at.y + vp.y * k
+            val vw = if (off) theme.sbs.width * k else if (vp == null) w else vp.width * k
+            val vh = if (off) theme.sbs.height * k else if (vp == null) h else vp.height * k
+            // viewport_set_fullscreen(): the Foreground and Background Color settings.
+            val offFg = store.int("foreground color") and 0xFFFFFF
+            val offBg = store.int("background color") and 0xFFFFFF
+            val lists = if (off) themeLists(theme, theme.sbs.uiFont, offFg, offBg, k)
+                else themeLists(theme, vp?.font ?: theme.sbs.uiFont, theme.uiColours.first, theme.uiColours.second, k)
             Box(Modifier.offset { IntOffset(x.roundToInt(), y.roundToInt()) }
-                .size(with(density) { vw.toDp() }, with(density) { vh.toDp() })) {
+                .size(with(density) { vw.toDp() }, with(density) { vh.toDp() })
+                .then(if (off) Modifier.background(androidx.compose.ui.graphics.Color(offBg or -0x1000000)) else Modifier)) {
                 CompositionLocalProvider(LocalThemeLists provides lists) { content() }
                 val text = splash?.first
                 if (text != null && lists != null) SplashBox(lists, text, (vw / k).toInt(), (vh / k).toInt())

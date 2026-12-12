@@ -465,6 +465,12 @@ Anything new goes here in the same change that introduces it.
   for two seconds or three and a half for longer ones, rather than until
   the next screen update. A Yes/No question's message lines are the
   theme's text too; Yes and No are list lines to tap, as elsewhere.
+- **Pitch and the Graphical EQ in a theme.** As in Rockbox, they turn the
+  theme off: the whole theme screen, no status bar, title or backdrop, in
+  the Foreground and Background colours and the UI font. Back or the
+  wheel's Menu leaves the EQ. Folkbox's extras stay, in the theme's
+  colours: the EQ's step buttons, and each band's line being tappable.
+  The pitch screen's small arrow icons aren't drawn.
 - **Theme packages.** Theme Settings › Browse Theme Files › Install Theme
   Package… takes a Rockbox theme `.zip` and unpacks its `.rockbox/` folder
   into the app's own storage, keeping Rockbox's paths (`/.rockbox/wps/…`).

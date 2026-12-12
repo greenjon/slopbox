@@ -203,6 +203,9 @@ fun PitchScreen(nav: Nav) {
     }
 
     @Suppress("UNUSED_EXPRESSION") rev
+    // The plugin runs with the theme off, on the whole screen, with no title.
+    ThemeOff()
+    val themed = LocalThemeLists.current != null
     val say = rememberSay()
     val semi = semitoneMode()
     val ts = stretchMode()
@@ -210,46 +213,46 @@ fun PitchScreen(nav: Nav) {
     val mid = Cabbie.body.copy(textAlign = TextAlign.Center)
 
     Column(Modifier.fillMaxSize()) {
-        TitleBar(str("LANG_PITCH"), onBack = { nav.pop() })
+        if (!themed) TitleBar(str("LANG_PITCH"), onBack = { nav.pop() })
         // Top row
         Row(Modifier.fillMaxWidth().weight(1f)) {
-            Cell(Modifier.weight(1f), { t -> top(true, t)?.let(::act) }, say.changeMode, { act(Ps.TOGGLE_MODE) }) { BasicText("<", style = big) }
+            Cell(Modifier.weight(1f), { t -> top(true, t)?.let(::act) }, say.changeMode, { act(Ps.TOGGLE_MODE) }) { RbText("<", style = big) }
             Cell(Modifier.weight(1f), { t -> top(false, t)?.let(::act) }, null, { act(Ps.INC_SMALL) },
                 listOf(CustomAccessibilityAction(say.bigIncrease) { act(Ps.INC_BIG); true })) {
-                BasicText(str(if (semi) "LANG_PITCH_UP_SEMITONE" else "LANG_PITCH_UP"), style = mid)
+                RbText(str(if (semi) "LANG_PITCH_UP_SEMITONE" else "LANG_PITCH_UP"), style = mid)
             }
-            Cell(Modifier.weight(1f), { t -> top(true, t)?.let(::act) }, say.changeMode, { act(Ps.TOGGLE_MODE) }) { BasicText(">", style = big) }
+            Cell(Modifier.weight(1f), { t -> top(true, t)?.let(::act) }, say.changeMode, { act(Ps.TOGGLE_MODE) }) { RbText(">", style = big) }
         }
         // Middle row
         Row(Modifier.fillMaxWidth().weight(1.4f)) {
             Cell(Modifier.weight(1f), { t -> middle(0, t)?.let(::act) }, null, if (ts) ({ act(Ps.SLOWER) }) else null) {
-                BasicText(if (ts) "<<" else "-2%", style = big)
+                RbText(if (ts) "<<" else "-2%", style = big)
             }
             // The readout: read again when it changes; activating it resets, as a press does.
             Cell(Modifier.weight(1f), { t -> middle(1, t)?.let(::act) }, null, { act(Ps.RESET) }, live = true, clickLabel = say.reset) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    BasicText(
+                    RbText(
                         if (ts) "${str("LANG_PITCH")}: " + (if (semi) Pitch.semitoneText(semitone) else Pitch.percent(pitch))
                         else "${str("LANG_PLAYBACK_RATE")}:", style = mid)
-                    BasicText(
+                    RbText(
                         if (ts) "${str("LANG_SPEED")}: ${Pitch.percent(speed)}"
                         else if (semi) Pitch.semitoneText(semitone) else Pitch.percent(pitch),
                         style = big)
-                    if (atLimit) BasicText(str("LANG_STRETCH_LIMIT"), style = mid.copy(color = Cabbie.Dim))
+                    if (atLimit) RbText(str("LANG_STRETCH_LIMIT"), style = mid.copy(color = Cabbie.Dim))
                 }
             }
             Cell(Modifier.weight(1f), { t -> middle(2, t)?.let(::act) }, null, if (ts) ({ act(Ps.FASTER) }) else null) {
-                BasicText(if (ts) ">>" else "+2%", style = big)
+                RbText(if (ts) ">>" else "+2%", style = big)
             }
         }
         // Bottom row
         Row(Modifier.fillMaxWidth().weight(1f)) {
-            Cell(Modifier.weight(1f), { t -> bottom(true, t)?.let(::act) }, null, { act(Ps.EXIT) }) { BasicText(str("LANG_KBD_OK"), style = mid) }
+            Cell(Modifier.weight(1f), { t -> bottom(true, t)?.let(::act) }, null, { act(Ps.EXIT) }) { RbText(str("LANG_KBD_OK"), style = mid) }
             Cell(Modifier.weight(1f), { t -> bottom(false, t)?.let(::act) }, null, { act(Ps.DEC_SMALL) },
                 listOf(CustomAccessibilityAction(say.bigDecrease) { act(Ps.DEC_BIG); true })) {
-                BasicText(str(if (semi) "LANG_PITCH_DOWN_SEMITONE" else "LANG_PITCH_DOWN"), style = mid)
+                RbText(str(if (semi) "LANG_PITCH_DOWN_SEMITONE" else "LANG_PITCH_DOWN"), style = mid)
             }
-            Cell(Modifier.weight(1f), { t -> bottom(true, t)?.let(::act) }, null, { act(Ps.EXIT) }) { BasicText(str("LANG_KBD_OK"), style = mid) }
+            Cell(Modifier.weight(1f), { t -> bottom(true, t)?.let(::act) }, null, { act(Ps.EXIT) }) { RbText(str("LANG_KBD_OK"), style = mid) }
         }
     }
 }
@@ -269,7 +272,9 @@ private fun Cell(
 ) {
     val cb by rememberUpdatedState(onTouch)
     Box(
-        modifier.fillMaxHeight().padding(2.dp).border(1.dp, Cabbie.Dim.copy(alpha = 0.3f))
+        modifier.fillMaxHeight().padding(2.dp)
+            // Rockbox draws no cells; Folkbox's own look marks them.
+            .then(if (LocalThemeLists.current != null) Modifier else Modifier.border(1.dp, Cabbie.Dim.copy(alpha = 0.3f)))
             .semantics(mergeDescendants = true) {
                 label?.let { contentDescription = it }
                 if (onActivate != null) { role = Role.Button; onClick(clickLabel) { onActivate(); true } }

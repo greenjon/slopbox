@@ -187,7 +187,8 @@ After S1 and S2 ship (1.6), S3 goes in four parts, each able to ship alone:
 5. **S3-d, other screens** in the UI viewport. *Quick Screen done: `%QT` and the other `%Q` tags make the status
    bar draw it (`Skin.drawsQuickScreen`, `QuickItems.tags`, `Theme.lcdTap` for taps off its touch regions).
    Splashes done: `Splash.show` (in place of toasts) draws `ListLook.splash` in `ThemeFrame`; `ListNote` is a
-   theme line, so Yes/No reads as the theme's text. Next, Pitch and EQ.*
+   theme line, so Yes/No reads as the theme's text. Pitch and the graphical EQ done: `ThemeOff()` gives them the
+   whole LCD with the theme off, as Rockbox does; `RbText` draws their text in the theme's font.*
 
 ## Order and size (original)
 

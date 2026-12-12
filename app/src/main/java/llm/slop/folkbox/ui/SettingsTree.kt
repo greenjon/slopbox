@@ -312,7 +312,8 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { Cabbie.safeMode = false } }
     Column(Modifier.fillMaxSize()) {
         // The folder picker has its own title bar (its back asks to save).
-        if (page !is Page.FolderSel && page !is Page.MainMenuCfg) TitleBar(if (page is Page.ContextItem) cat.str("LANG_ONPLAY_MENU_TITLE") else page.title, onBack = ::back)
+        // A theme's graphical EQ is Rockbox's: the whole screen, no title.
+        if (page !is Page.FolderSel && page !is Page.MainMenuCfg && !(page is Page.GraphicalEq && LocalTheme.current != null)) TitleBar(if (page is Page.ContextItem) cat.str("LANG_ONPLAY_MENU_TITLE") else page.title, onBack = ::back)
         when (page) {
             // Each submenu its own scroll (they share this place in the composition).
             is Page.Menu -> RockList(Modifier.fillMaxSize(), state = remember(page) { androidx.compose.foundation.lazy.LazyListState() }, cursorKey = page) {

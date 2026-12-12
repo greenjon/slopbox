@@ -88,6 +88,9 @@ data class LineStyle(
 
 class Gradient(val start: Int, val end: Int, val text: Int?)
 
+/** %dr: a filled rectangle, a top-to-bottom gradient when [start] and [end] differ. */
+class DrawRect(val x: Int, val y: Int, val w: Int, val h: Int, val start: Int, val end: Int)
+
 /** %if(tag, op, operand[, options]). */
 class LogicalIf(val token: Node, val op: String, val operand: Param, val options: Int?)
 
@@ -158,6 +161,9 @@ object SkinLoader {
         "lh", "mh", "mr", "mm", "mp", "mv", "pb", "pv", "px", "pc", "pr", "pt", "Pt", "pp", "pe", "ps", "pS", "pE",
         "rp", "rr", "s", "t", "we", "wd", "Tp", "Tl", "T", "cs", "ss", "St", "Sx", "Sr", "Sp", "Ss",
         "V", "Vl", "Vi", "Vd", "Vf", "Vb", "Vs", "Vg", "Fl", "Cl", "Cd", "C", "xf", "rg", "vs", "vg", "vl",
+        "pn", "bs", "ra", "dr", "VB",
+        // A phone has no radio and Folkbox doesn't record: these are Rockbox's on a player without them.
+        "tp", "Rp", "tt", "tm", "ts", "tf", "tr", "Ti", "Tn", "ty", "tz",
     )
 
     private val SIZE_IN_NAME = Regex("""\.(\d+)x(\d+)x\d+""")
@@ -172,6 +178,11 @@ object SkinLoader {
         englishToText: (String) -> String?,
         /** The parse, when it's done already (tests decode one made on the host). */
         parsed: SkinParser.Result? = null,
+        /**
+         * The LCD's size when it's known: a status bar skin takes its theme's screen (its .wps's),
+         * as on the player, since it often has no backdrop or size in its name to give one.
+         */
+        lcd: Pair<Int, Int>? = null,
     ): Skin {
         val vps = when (val r = parsed ?: SkinParser.parse(file.readBytes())) {
             is SkinParser.Result.Error -> throw SkinError(r.line, r.message)
@@ -189,7 +200,7 @@ object SkinLoader {
         var backdropName: String? = null
         walk(vps) { n -> if (n.tag == "X" && n.params.isNotEmpty() && !n.params[0].isDefault) backdropName = n.params[0].str }
         val backdrop = backdropName?.takeIf { it != "-" && it != "d" }?.let { readBmp(it, 0) }
-        val (lw, lh) = backdrop?.let { it.width to it.height }
+        val (lw, lh) = lcd ?: backdrop?.let { it.width to it.height }
             ?: SIZE_IN_NAME.find(file.name)?.let { it.groupValues[1].toInt() to it.groupValues[2].toInt() }
             ?: extent(vps)
 
@@ -333,6 +344,15 @@ object SkinLoader {
                         else -> throw SkinError(n.line, "Invalid text style: ${p[0].str}")
                     }
                 }
+                "dr" -> {
+                    // parse_drawrectangle(): the viewport's colour as it stands here, or the given ones.
+                    val x = pct(p[0], cur.width); val y = pct(p[1], cur.height)
+                    val w = p.getOrNull(2)?.takeIf { !it.isDefault }?.let { pct(it, cur.width) } ?: (cur.width - x)
+                    val h = p.getOrNull(3)?.takeIf { !it.isDefault }?.let { pct(it, cur.height) } ?: (cur.height - y)
+                    fun colour(q: Param?) = q?.let { parseColour(it.str ?: it.num.toString()) ?: throw SkinError(n.line, "Invalid colour in %dr") }
+                    val s = colour(p.getOrNull(4)) ?: cur.baseFg
+                    data[n] = DrawRect(x, y, w, h, s, colour(p.getOrNull(5)) ?: s)
+                }
                 "Vg" -> {
                     val s = parseColour(p[0].str); val e = parseColour(p.getOrNull(1)?.str)
                     if (s == null || e == null) throw SkinError(n.line, "Invalid colour in %Vg")
@@ -355,14 +375,23 @@ object SkinLoader {
                     val w = coord(p[k + 2], vp.width, vp.width)
                     val h = coord(p[k + 3], vp.height, vp.height)
                     var q = k + 4
-                    val action = p.getOrNull(q++)?.str ?: throw SkinError(n.line, "Invalid touch region")
-                    if (action !in TOUCH_ACTIONS) throw SkinError(n.line, "Unknown touch action: $action")
+                    var action = p.getOrNull(q++)?.str ?: throw SkinError(n.line, "Invalid touch region")
+                    var press = "press"; var reverse = false; var locked = false
+                    // Rockbox before 3.8 put these as a prefix (&action is now "action, repeat_press");
+                    // themes made for it are still about.
+                    while (action.length > 1 && action[0] in "&*!^") {
+                        when (action[0]) { '&' -> press = "repeat_press"; '*' -> press = "long_press"
+                            '!' -> reverse = true; else -> locked = true }
+                        action = action.substring(1)
+                    }
+                    // An action Folkbox hasn't (the radio's) leaves the region doing nothing, where Rockbox
+                    // refuses the skin: themes for players without a touchscreen carry them unused.
+                    if (action !in TOUCH_ACTIONS) { unsupported += n.line to "T:$action"; action = "none" }
                     var setting: String? = null; var value: String? = null
                     if (action.startsWith("setting_")) {
                         setting = p.getOrNull(q++)?.str ?: throw SkinError(n.line, "Touch region needs a setting")
                         if (action == "setting_set") value = p.getOrNull(q++)?.let { it.str ?: it.num.toString() }
                     }
-                    var press = "press"; var reverse = false; var locked = false
                     while (q < p.size) when (p[q++].str) {
                         "allow_while_locked" -> locked = true
                         "reverse_bar" -> reverse = true

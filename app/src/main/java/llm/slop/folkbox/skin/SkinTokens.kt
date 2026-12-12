@@ -150,6 +150,7 @@ class SkinTokens(
             "pe" -> return num(s.count.toString(), s.count, limit)
             "pp" -> return num(s.position.toString(), s.position, limit)
             "pn" -> return TokenValue(s.playlistName, -1)
+            "tp", "Rp", "tt", "tm", "ts", "tf", "tr", "Ti", "Tn", "ty", "tz" -> return TokenValue(null, -1)
             "ps" -> return TokenValue(if (s.shuffle) "s" else null, -1)
             "pv" -> {
                 val v = s.volume

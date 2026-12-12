@@ -89,6 +89,18 @@ static void put_list(struct out *o, struct skin_element *e)
     for (struct skin_element *c = e; c; c = c->next) put_element(o, c);
 }
 
+/*
+ * Windows line ends: Rockbox's parser keeps the "\r", and it then draws as the font's glyph 13 (a
+ * box in most of Rockbox's fonts) after every line of a skin saved on Windows. Folkbox drops it.
+ */
+static void strip_cr(char *doc)
+{
+    char *w = doc;
+    for (char *r = doc; *r; r++)
+        if (!(r[0] == '\r' && r[1] == '\n')) *w++ = *r;
+    *w = '\0';
+}
+
 JNIEXPORT jbyteArray JNICALL
 Java_llm_slop_folkbox_skin_SkinParser_nativeParse(JNIEnv *env, jclass cls, jbyteArray jdoc)
 {
@@ -98,6 +110,7 @@ Java_llm_slop_folkbox_skin_SkinParser_nativeParse(JNIEnv *env, jclass cls, jbyte
     if (!doc) return NULL;
     (*env)->GetByteArrayRegion(env, jdoc, 0, len, (jbyte *)doc);
     doc[len] = '\0';
+    strip_cr(doc);
 
     struct out o = {0};
     struct skin_element *tree = skin_parse(doc);

@@ -43,6 +43,16 @@ object ThemeFiles {
     private const val FONT_PACK = "rbfonts"
 
     fun root(ctx: Context) = File(ctx.filesDir, "rockbox")
+    /**
+     * The skin file a "wps" (or "sbs") setting names, as Rockbox reads it: a name or a path,
+     * with or without the extension. Null for "-" or nothing.
+     */
+    fun skinFile(files: RbFiles, value: String, ext: String = "wps"): File? {
+        if (value.isBlank() || value == "-") return null
+        return files.resolve(if ('/' in value) value else "/.rockbox/wps/$value")
+            .let { if (it.name.endsWith(".$ext")) it else File(it.path + ".$ext") }
+    }
+
     fun files(ctx: Context) = RbFiles(root(ctx)) { name ->
         runCatching { ctx.assets.open("$FONT_PACK/$name").use { it.readBytes() } }.getOrNull()
     }
@@ -171,7 +181,7 @@ object ThemeFiles {
         for (rel in written.filter { it.startsWith("themes/") && it.endsWith(".cfg") }) {
             val wps = File(root, rel).readLines().map { it.trim() }.firstOrNull { it.startsWith("wps:") }
                 ?.substringAfter(':')?.trim()
-            val wpsRel = wps?.takeIf { it != "-" }?.let { files(ctx).resolve(it).relativeToOrNull(root)?.path }
+            val wpsRel = wps?.let { skinFile(files(ctx), it)?.relativeToOrNull(root)?.path }
             if (wpsRel != null && (wpsRel in bad || !File(root, wpsRel).isFile)) {
                 broken += rel
                 lines += "${rel.removePrefix("themes/")}: not listed, its skin ${wps} doesn't load."

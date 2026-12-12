@@ -4,6 +4,9 @@
 # call would return to app/src/test/resources/skin/, for the JVM tests (which can't load the
 # app's native library). Run it after changing skin_jni.c, the parser or the bundled skins.
 #   scripts/skin_fixtures.sh
+# With files named, writes each one's tree beside it instead (FILE.bin), e.g. for a folder of
+# unzipped themes for CorpusSurveyTest:
+#   find corpus -name '*.wps' -o -name '*.sbs' | xargs scripts/skin_fixtures.sh
 # SPDX-License-Identifier: GPL-2.0-or-later
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -24,6 +27,7 @@ int main(int argc, char **argv) {
     char *doc = malloc(n + 1);
     if (fread(doc, 1, n, f) != (size_t)n) return 1;
     doc[n] = 0; fclose(f);
+    strip_cr(doc);
     struct out o = {0};
     struct skin_element *tree = skin_parse(doc);
     if (tree) { put_u8(&o, 0); put_list(&o, tree); }
@@ -36,6 +40,10 @@ C
 cc -std=gnu11 -D__PCTOOL__ -I"$jdk/include" -I"$jdk/include/linux" -I"$rb/lib/skin_parser" \
   -Iapp/src/main/cpp -o "$tmp/skindump" "$tmp/host.c" \
   $rb/lib/skin_parser/{skin_parser,skin_scan,skin_buffer,skin_debug,tag_table}.c
+if [ $# -gt 0 ]; then
+  for f in "$@"; do "$tmp/skindump" "$f" "$f.bin"; done
+  exit 0
+fi
 mkdir -p "$out"
 for f in app/src/main/assets/rockbox/wps/*.wps; do
   "$tmp/skindump" "$f" "$out/$(basename "$f" .wps).bin"

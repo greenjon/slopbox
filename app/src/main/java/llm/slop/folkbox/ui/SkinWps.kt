@@ -83,10 +83,7 @@ object Skins {
 
     /** The .wps file a "wps" setting names, if it's there. */
     fun file(ctx: Context, wps: String): File? {
-        if (wps.isBlank() || wps == "-") return null
-        val f = ThemeFiles.files(ctx).resolve(if ('/' in wps) wps else "/.rockbox/wps/$wps")
-            .let { if (it.name.endsWith(".wps")) it else File(it.path + ".wps") }
-        return f.takeIf { it.isFile }
+        return ThemeFiles.skinFile(ThemeFiles.files(ctx), wps)?.takeIf { it.isFile }
     }
 
     fun load(ctx: Context, file: File): Skin {

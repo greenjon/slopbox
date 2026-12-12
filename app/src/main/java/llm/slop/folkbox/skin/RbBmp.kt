@@ -14,9 +14,12 @@ package llm.slop.folkbox.skin
 /**
  * A Windows .bmp as Rockbox reads them (apps/recorder/bmp.c): uncompressed
  * 1, 4, 8, 16 (bitfields or 5-5-5), 24 and 32 bit, either row order.
- * [pixels] are 0xRRGGBB.
+ * [pixels] are 0xRRGGBB. A 32-bit one whose fourth bytes vary keeps them as [alpha],
+ * as Rockbox does; when they're all the same (0 or FF) the image is opaque. A 1-bit one is
+ * [mono]: Rockbox draws it as a mono bitmap, dark pixels in the viewport's foreground colour and
+ * the rest in its background colour.
  */
-class RbBmp(val width: Int, val height: Int, val pixels: IntArray) {
+class RbBmp(val width: Int, val height: Int, val pixels: IntArray, val alpha: ByteArray? = null, val mono: Boolean = false) {
     operator fun get(x: Int, y: Int) = pixels[y * width + x]
 
     companion object {
@@ -69,6 +72,8 @@ class RbBmp(val width: Int, val height: Int, val pixels: IntArray) {
                 return if (bits >= 8) c ushr (bits - 8) else (c * 255 + ((1 shl bits) - 1) / 2) / ((1 shl bits) - 1)
             }
             val px = IntArray(w * h)
+            val alpha = if (bpp == 32) ByteArray(w * h) else null
+            var alphaUsed = false
             for (row in 0 until h) {
                 val y = if (topDown) row else h - 1 - row
                 val r0 = dataOff + row * stride
@@ -80,12 +85,15 @@ class RbBmp(val width: Int, val height: Int, val pixels: IntArray) {
                         16 -> { val v = u16(r0 + x * 2); (channel(v, rMask) shl 16) or (channel(v, gMask) shl 8) or channel(v, bMask) }
                         24 -> { val p = r0 + x * 3
                             ((b[p + 2].toInt() and 0xFF) shl 16) or ((b[p + 1].toInt() and 0xFF) shl 8) or (b[p].toInt() and 0xFF) }
-                        32 -> { val v = u32(r0 + x * 4); (channel(v, rMask) shl 16) or (channel(v, gMask) shl 8) or channel(v, bMask) }
+                        32 -> { val v = u32(r0 + x * 4)
+                            alpha!![y * w + x] = b[r0 + x * 4 + 3]
+                            if (b[r0 + x * 4 + 3] != b[r0 + 3]) alphaUsed = true
+                            (channel(v, rMask) shl 16) or (channel(v, gMask) shl 8) or channel(v, bMask) }
                         else -> return null
                     }
                 }
             }
-            return RbBmp(w, h, px)
+            return RbBmp(w, h, px, alpha.takeIf { alphaUsed }, mono = bpp == 1)
         }
 
         /** The size a .bmp's header gives, without reading its pixels. */

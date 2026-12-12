@@ -76,6 +76,13 @@ class SkinRenderer(
         lcd[ay * width + ax] = c
     }
 
+    /** [put] with [a] (0-255) of [c] over what's there: a 32-bit image's alpha. */
+    private fun putBlend(x: Int, y: Int, c: Int, a: Int) {
+        val ax = cv.x + x; val ay = cv.y + y
+        if (x < 0 || y < 0 || x >= cv.width || y >= cv.height || ax >= width || ay >= height) return
+        lcd[ay * width + ax] = blend(lcd[ay * width + ax], c, a)
+    }
+
     private fun fill(x: Int, y: Int, w: Int, h: Int, c: Int) {
         val x0 = maxOf(0, x); val y0 = maxOf(0, y)
         val x1 = minOf(cv.width, x + w); val y1 = minOf(cv.height, y + h)
@@ -112,6 +119,15 @@ class SkinRenderer(
                 val bx = sx + xx
                 if (bx < 0 || bx >= b.width) continue
                 val p = b.pixels[by * b.width + bx]
+                if (b.mono) {
+                    // read_bmp(): brightness below 128 sets the bit; mono_bitmap_part() in DRMODE_SOLID.
+                    val bright = (((p shr 16) and 0xFF) * 77 + ((p shr 8) and 0xFF) * 150 + (p and 0xFF) * 29) shr 8
+                    put(dx + xx, dy + yy, if (bright < 128) fg[cvi] else bg[cvi])
+                    continue
+                }
+                val a = b.alpha?.let { it[by * b.width + bx].toInt() and 0xFF } ?: 255
+                if (a == 0) continue
+                if (a < 255) { putBlend(dx + xx, dy + yy, p, a); continue }
                 if (transparent) {
                     val r = (p shr 19) and 0x1F; val g = (p shr 10) and 0x3F; val bl = (p shr 3) and 0x1F
                     if (r == 31 && g == 0 && bl == 31) continue
@@ -419,8 +435,16 @@ class SkinRenderer(
                 }
             }
             "Cd" -> if (l.refresh) drawArt = true
+            "dr" -> (data as? DrawRect)?.let { r ->
+                if (!l.refresh) return true
+                // gradient_fillrect(): top to bottom.
+                if (r.start == r.end) fill(r.x, r.y, r.w, r.h, r.start)
+                else for (yy in 0 until r.h) fill(r.x, r.y + yy, r.w, 1, blend(r.start, r.end, yy * 255 / r.h.coerceAtLeast(1)))
+            }
+            "tr" -> {}
             "vs" -> tokens.setVar(c)
-            "X", "xl", "Fl", "Cl", "T", "we", "wd", "wi", "ax" -> return true
+            // %VB draws the viewport on the backdrop layer; redrawn whole each frame, that looks the same.
+            "X", "xl", "Fl", "Cl", "T", "we", "wd", "wi", "ax", "VB" -> return true
             else -> return false
         }
         return true

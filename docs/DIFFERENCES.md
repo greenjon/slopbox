@@ -545,6 +545,18 @@ Anything new goes here in the same change that introduces it.
     viewport is the whole virtual screen.
   - `%Sx` gives the English text for strings outside Rockbox's settings
     table.
+  - A skin saved with Windows line ends (CR LF) draws its lines without
+    the CR, which Rockbox keeps and draws as the font's glyph 13 (a box in
+    most fonts).
+  - A touch region with an action Folkbox hasn't (the radio's `presets`,
+    `mode`, `record`) does nothing, where Rockbox refuses the skin; themes
+    for players without a touchscreen carry them unused. The actions'
+    old prefixes (`&action` for `repeat_press`, `*` long press, `!` reverse
+    bar, `^` allow while locked) are read as Rockbox before 3.8 did.
+  - Radio and recording tags (`%tp`, `%Rp`, `%tf`, `%Tn` and the like) are
+    those of a player without them. `%VB` draws the viewport like any
+    other (Folkbox redraws the whole screen each time). Peak meters
+    (`%pm`, `%pL`, `%pR`) and `%Vp` aren't drawn yet.
   - A-B and cue markers aren't drawn on `%pb` bars.
   - `%bv` (battery voltage) and `%bt` (battery time) show "?"; `%lh` (disk
     LED) and `%mr` (remote hold) are always off.

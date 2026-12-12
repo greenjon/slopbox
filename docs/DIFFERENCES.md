@@ -425,11 +425,22 @@ Anything new goes here in the same change that introduces it.
   With a Rockbox skin as the While Playing Screen (below), the space above
   the click wheel is that theme's virtual screen: its status bar (`.sbs`,
   or Rockbox's inbuilt bar from the Status Bar and UI viewport settings)
-  is drawn there, and the menus and lists go in its UI viewport, still
-  drawn Folkbox's way at the phone's resolution rather than in the theme's
-  font, selector and `iconset:`, which aren't drawn yet. When the status
-  bar shows the screen's title (`%Lt`), the screen's own title bar, with
-  its back and other buttons, is hidden; Back, the wheel's Menu key and the
+  is drawn there, and the menus and lists go in its UI viewport. List
+  lines are drawn as Rockbox draws them, in the viewport's font and
+  colours, the line selector and the `iconset:` (Rockbox's inbuilt icons
+  for `-`), at the theme's pixels; the line height is Rockbox's touchscreen
+  one (Line Padding Auto: a third of an inch). Differences: a long
+  selected line is cut off rather than scrolled; a line with a second line
+  (Now Playing's track, Track Info's label and value) draws both in one
+  item; the scroll bar and the screens that aren't lists (the While
+  Playing Screen's own layouts, dialogs, the Pitch and EQ screens) are
+  still Folkbox's. Folkbox's list icons stand for Rockbox's nearest
+  (folder, audio, playlist, wrench for submenus and config files, the
+  menu-setting icon for other items), not each menu item's own. The title
+  is the list's first line with the screen's menu icon, and tapping it goes
+  back, as in Rockbox; the title bar's other buttons (▶, the Playlists
+  context button) aren't there. When the status bar shows the screen's
+  title (`%Lt`), there's no title line; Back, the wheel's Menu key and the
   theme's touch regions remain. `%Li` gives the icon Rockbox's matching
   menu has, by screen. `%cs` gives the screen as Rockbox's nearest one.
 - **Theme packages.** Theme Settings › Browse Theme Files › Install Theme

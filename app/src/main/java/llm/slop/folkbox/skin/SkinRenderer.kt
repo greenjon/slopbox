@@ -67,6 +67,9 @@ class SkinRenderer(
         private set
     fun uiViewport(): Viewport? = skin.uiViewports[uiLabel]
 
+    /** A viewport's colours as its %Vf / %Vb left them on the last frame (foreground, background). */
+    fun colours(vp: Viewport): Pair<Int, Int> = vps.indexOf(vp).let { i -> if (i < 0) vp.baseFg to vp.baseBg else fg[i] to bg[i] }
+
     /**
      * What's under the skin, instead of its backdrop: the status bar's frame when this
      * is a While Playing Screen that shows it (skin_has_sbs()). Same size as [lcd].
@@ -197,6 +200,8 @@ class SkinRenderer(
             if (!visibilityChanged) break
         }
         scrollers.keys.retainAll(seenScrollers)
+        // The list's clear_viewport() in the UI viewport, which the status bar itself never draws.
+        uiViewport()?.let { vp -> cv = vp; cvi = vps.indexOf(vp); clear(0, 0, vp.width, vp.height) }
     }
 
     private fun frame() {

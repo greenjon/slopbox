@@ -42,6 +42,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.composed
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -50,6 +53,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,6 +73,18 @@ fun TitleBar(
     val theme = LocalTheme.current
     if (theme != null && theme.sbs.hasTitle) {
         androidx.compose.runtime.SideEffect { theme.title = title }
+        return
+    }
+    // Otherwise the title is the list's first line (draw_title()), with the menu's icon; a tap goes back.
+    val lists = LocalThemeLists.current
+    if (theme != null && lists != null) {
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        val showIcons = llm.slop.folkbox.SettingsStore.get(ctx).int("show icons") != 0
+        val back = rememberSay().back
+        Box(Modifier.fillMaxWidth()
+            .themedLine(lists, listOf(title), theme.titleIcon, showIcons, false, null, false)
+            .then(if (onBack != null) Modifier.clickable(onClickLabel = back, onClick = onBack) else Modifier)
+            .semantics { heading(); contentDescription = title })
         return
     }
     // Folkbox Navigation at Bottom: hand the bar to the app, which draws it at the bottom.
@@ -169,7 +185,11 @@ fun RockRow(
     actions: List<CustomAccessibilityAction> = emptyList(),
     /** Show the icon even with Show Icons off (Rockbox's folder picker does). */
     forceIcon: Boolean = false,
-    onClick: () -> Unit,
+    /** A small line above [text], e.g. what a value is (Rockbox's two-line info items). */
+    label: String? = null,
+    /** Read, not acted on: not clickable (Track Info, Properties). */
+    passive: Boolean = false,
+    onClick: () -> Unit = {},
 ) {
     // Rockbox Theme Settings > Show Icons: list icons on or off everywhere.
     val ctx = androidx.compose.ui.platform.LocalContext.current
@@ -205,6 +225,8 @@ fun RockRow(
         bar -> Cabbie.selectorText
         else -> Cabbie.Text
     }
+    // In a theme's UI viewport: a Rockbox list line in the theme's font, selector and icons.
+    val lists = LocalThemeLists.current
     Column {
         Row(
             Modifier
@@ -212,12 +234,14 @@ fun RockRow(
                     .bringIntoViewRequester(row.bring)
                     .onGloballyPositioned { row.top = it.positionInRoot().y } else Modifier)
                 .fillMaxWidth()
-                .heightIn(min = 56.dp * Cabbie.scale.coerceAtLeast(1f))
-                .then(if (bar) Modifier.background(selBrush!!) else Modifier)
+                .then(if (lists != null) Modifier.themedLine(lists, listOfNotNull(label, text, sub),
+                    if (icon != null && showIcons) icon.rbIcon() else -1, showIcons, hit, trailing, !enabled || dim)
+                else Modifier.heightIn(min = 56.dp * Cabbie.scale.coerceAtLeast(1f))
+                    .then(if (bar) Modifier.background(selBrush!!) else Modifier))
                 .combinedClickable(
                     interactionSource = source,
                     indication = null,
-                    enabled = enabled,
+                    enabled = enabled && !passive,
                     onLongClick = onLongClick?.let { l -> { haptics.press(); l() } },
                     onLongClickLabel = if (onLongClick != null) longClickLabel ?: say.contextMenu else null,
                     onClick = onClick,
@@ -226,19 +250,26 @@ fun RockRow(
                     if (selected) this.selected = true
                     val states = listOfNotNull(state, if (dim) say.notUsed else null)
                     if (states.isNotEmpty()) stateDescription = states.joinToString(", ")
-                    if (type != null) contentDescription = listOfNotNull(text, sub, trailing, type).joinToString(", ")
+                    // A themed line is drawn, not text: it says what the text would.
+                    if (type != null || lists != null || label != null)
+                        contentDescription = listOfNotNull(label, text, sub, trailing, type).joinToString(", ")
                     if (actions.isNotEmpty()) customActions = actions
                 }
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+                .then(if (lists == null) Modifier.padding(horizontal = 12.dp, vertical = 6.dp) else Modifier),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (lists != null) return@Row
             if (selBrush == null) Box(Modifier.size(width = 18.dp, height = 24.dp)) {
                 if (pointer) Glyph(G.Cursor, Modifier.matchParentSize())
             }
             if (icon != null && showIcons) Glyph(icon, Modifier.size(32.dp * Cabbie.scale.coerceAtLeast(1f)))
             Column(Modifier.weight(1f)) {
-                BasicText(text, style = Cabbie.body.copy(color = color), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (label != null) BasicText(label, style = Cabbie.small.copy(color = if (bar) Cabbie.selectorText else Cabbie.Dim),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // A value being read is shown whole; a line to pick fits on one.
+                BasicText(text, style = Cabbie.body.copy(color = color), maxLines = if (passive) Int.MAX_VALUE else 1,
+                    overflow = TextOverflow.Ellipsis)
                 if (sub != null) {
                     BasicText(
                         sub,
@@ -251,7 +282,7 @@ fun RockRow(
         }
         // Rockbox Line Separator: Auto ("list separator height..+&touchscreen: auto") is 1 dp, Off none.
         val px = Cabbie.palette.separatorPx
-        if (px != 0) {
+        if (px != 0 && lists == null) {
             val h = if (px < 0) 1.dp else with(androidx.compose.ui.platform.LocalDensity.current) { px.toDp() }
             Box(Modifier.fillMaxWidth().height(h).background(Cabbie.Separator.copy(alpha = if (px < 0) 0.5f else 1f)))
         }
@@ -263,5 +294,42 @@ fun RockRow(
 fun ListNote(text: String) {
     Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
         BasicText(text, style = Cabbie.small.copy(color = Cabbie.Dim))
+    }
+}
+
+/** The Rockbox icon (enum themable_icons) a list glyph stands for, in a theme's iconset. */
+internal fun G.rbIcon(): Int = when (this) {
+    G.Folder, G.TangoFolder -> llm.slop.folkbox.skin.Icons.FOLDER
+    G.TangoNote, G.Volume -> llm.slop.folkbox.skin.Icons.AUDIO
+    G.ListQ, G.ListC -> llm.slop.folkbox.skin.Icons.PLAYLIST
+    // The wrench: Folkbox's mark for submenus and for config files alike, as its own lists draw them.
+    G.Config -> llm.slop.folkbox.skin.Icons.CONFIG
+    G.Cursor -> llm.slop.folkbox.skin.Icons.MENU_SETTING
+    G.Back -> llm.slop.folkbox.skin.Icons.REVERSE_CURSOR
+    G.Play, G.Pause, G.Stop, G.Next, G.Prev -> llm.slop.folkbox.skin.Icons.WPS
+    else -> llm.slop.folkbox.skin.Icons.MENU_FUNCTIONCALL
+}
+
+/**
+ * A list line drawn by [ThemeLists.look] at the LCD's pixels and scaled up as the theme is:
+ * [lines] one per line height, [icon] -1 for none, [selected] with the theme's selector.
+ */
+internal fun Modifier.themedLine(lists: ThemeLists, lines: List<String>, icon: Int, showIcons: Boolean,
+                                 selected: Boolean, right: String?, dim: Boolean): Modifier = composed {
+    val look = lists.look
+    val k = lists.scale
+    val h = look.height(lines.size.coerceAtLeast(1))
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    height(with(density) { (h * k).toDp() }).drawWithCache {
+        val w = (size.width / k).toInt().coerceAtLeast(1)
+        val px = look.draw(w, h, lines, icon, showIcons, selected, right, dim)
+        val image = android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888)
+            .asImageBitmap()
+        onDrawBehind {
+            drawImage(image, androidx.compose.ui.unit.IntOffset.Zero, androidx.compose.ui.unit.IntSize(w, h),
+                androidx.compose.ui.unit.IntOffset.Zero,
+                androidx.compose.ui.unit.IntSize(Math.round(w * k), Math.round(h * k)),
+                filterQuality = androidx.compose.ui.graphics.FilterQuality.None)
+        }
     }
 }

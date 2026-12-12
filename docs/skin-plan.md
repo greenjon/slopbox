@@ -179,7 +179,9 @@ After S1 and S2 ship (1.6), S3 goes in four parts, each able to ship alone:
    by screen, the WPS over the status bar when `skin_has_sbs()`, the theme's `backdrop:`. The bundled cabbiev2
    configs now carry WPSLIST's `sbs: -`, `statusbar: top` and menu backdrop (its logo flattened out). Menus are
    still Folkbox's lists placed in the UI viewport until S3-b.*
-3. **S3-b, themed lists** (UI viewport, font, selector, iconset). Reviewed for correctness when done.
+3. **S3-b, themed lists** (UI viewport, font, selector, iconset). Reviewed for correctness when done. *Done: `RockRow`
+   draws a Rockbox list line in theme mode (`skin/ListLine.kt`, `themedLine` in `ui/Lists.kt`); Track Info and
+   Properties moved onto it (`label`, `passive`); the bundled cabbiev2 configs carry WPSLIST's tango iconsets.*
 4. **S3-c, `%Lb`.**
 5. **S3-d, other screens** in the UI viewport.
 

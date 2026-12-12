@@ -30,11 +30,14 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.IntOffset
 import androidx.media3.session.MediaController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import llm.slop.folkbox.SettingsStore
+import llm.slop.folkbox.skin.ListLook
+import llm.slop.folkbox.skin.RbBmp
 import llm.slop.folkbox.skin.Skin
 import llm.slop.folkbox.skin.SkinRenderer
 import llm.slop.folkbox.skin.ThemeFiles
@@ -49,17 +52,30 @@ import kotlin.math.roundToInt
  * the status bar draws it, menus go in its UI viewport, and the WPS draws over
  * it (docs/skin-plan.md, S3-a).
  */
-internal class Theme(val wpsFile: File, val wps: Skin, val sbs: Skin, val renderer: SkinRenderer) {
+internal class Theme(
+    val wpsFile: File, val wps: Skin, val sbs: Skin, val renderer: SkinRenderer,
+    /** The "iconset" setting's icons, or Rockbox's inbuilt mono ones ([iconsMono]). */
+    val icons: RbBmp?, val iconsMono: Boolean,
+) {
     /** Where menus go, as of the status bar's last frame (%Vi / %VI); null, the whole LCD. */
     var ui by mutableStateOf<Viewport?>(null)
     /** The screen's title, for the status bar's %Lt. */
     var title by mutableStateOf("")
+    /** The screen's title icon (enum themable_icons), for %Li and a list's title line. */
+    var titleIcon = -1
+    /** The UI viewport's colours as of the last frame. */
+    var uiColours by mutableStateOf(sbs.viewports[0].baseFg to sbs.viewports[0].baseBg)
 
     /** skin_has_sbs(): %we / %wd, else the Status Bar setting. */
     fun showsOnWps(ctx: Context): Boolean = wps.sbOnWps ?: (SettingsStore.get(ctx).int("statusbar") != 0)
 }
 
 internal val LocalTheme = staticCompositionLocalOf<Theme?> { null }
+
+/** How lists draw in the theme's UI viewport, and the LCD's scale (screen pixels per LCD pixel). */
+internal class ThemeLists(val look: ListLook, val scale: Float)
+
+internal val LocalThemeLists = staticCompositionLocalOf<ThemeLists?> { null }
 
 /** The theme in use, or null when the While Playing Screen is one of Folkbox's own layouts. */
 @Composable
@@ -85,7 +101,7 @@ internal fun rememberTheme(): Theme? {
 
 /** The settings a theme's look comes from. */
 private val THEME_SETTINGS = listOf("wps", "sbs", "statusbar", "ui viewport", "font", "backdrop",
-    "foreground color", "background color")
+    "foreground color", "background color", "iconset")
 
 private fun loadTheme(ctx: Context): Theme? {
     val store = SettingsStore.get(ctx)
@@ -100,7 +116,12 @@ private fun loadTheme(ctx: Context): Theme? {
     val sbs = custom?.let { runCatching { Skins.load(ctx, it, lcd) }.getOrNull() }
         ?: runCatching { Skins.load(ctx, File(files.root, "wps/statusbar.sbs"), lcd, inbuiltSbs(store, lcd.second)) }.getOrNull()
         ?: return null
-    return Theme(wpsFile, wps, sbs, Skins.renderer(ctx, sbs))
+    // iconset: a strip of Icon_Last_Themeable icons; "-" is Rockbox's inbuilt one (mono, 6x8).
+    val iconset = store.catalog.byCfg["iconset"]?.let { store.text(it) }.orEmpty().trim()
+    val user = iconset.takeIf { it.isNotEmpty() && it != "-" }?.let { files.resolve(it) }?.takeIf { it.isFile }
+        ?.let { runCatching { RbBmp.read(it.readBytes()) }.getOrNull() }
+    val icons = user ?: runCatching { RbBmp.read(ctx.assets.open("rockbox_default_icons.bmp").use { it.readBytes() }) }.getOrNull()
+    return Theme(wpsFile, wps, sbs, Skins.renderer(ctx, sbs), icons, user == null)
 }
 
 /** Rockbox sb_create_from_settings(): the inbuilt bar where the Status Bar setting puts it, and the UI viewport. */
@@ -120,6 +141,27 @@ internal fun inbuiltSbs(store: SettingsStore, lcdHeight: Int): String {
         }
     }
     return sb.toString()
+}
+
+/** The list look for the UI viewport [vp] (null: the whole LCD) at scale [k]. */
+@Composable
+private fun themeLists(theme: Theme, vp: Viewport?, k: Float): ThemeLists {
+    val ctx = LocalContext.current
+    val store = remember { SettingsStore.get(ctx) }
+    val density = LocalDensity.current.density
+    val p = Cabbie.palette
+    val (fg, bg) = theme.uiColours
+    val font = vp?.font ?: theme.sbs.uiFont
+    val padding = store.int("list padding")
+    return remember(theme, vp, k, p, fg, bg, padding, density) {
+        fun rgb(c: androidx.compose.ui.graphics.Color) = c.toArgb() and 0xFFFFFF
+        // list_init_item_height(): on a touchscreen, Auto is a third of an inch (4/12 of the dpi).
+        val lcdDpi = density * 160f / k
+        val line = if (padding < 0) maxOf((lcdDpi * 4 / 12).toInt(), font.height) else font.height + padding
+        val sep = when { p.separatorPx < 0 -> 1; else -> p.separatorPx }
+        ThemeLists(ListLook(font, fg, bg, p.selectorType, rgb(p.selStart), rgb(p.selEnd), rgb(p.selText),
+            theme.icons, theme.iconsMono, line, sep, rgb(p.separator)), k)
+    }
 }
 
 /** Rockbox's enum current_activity (apps/misc.h) for a screen, as %cs reads it. */
@@ -168,12 +210,17 @@ private fun titleIconOf(screen: Screen): Int = when (screen) {
 internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, content: @Composable () -> Unit) {
     val ctx = LocalContext.current
     val pb = rememberPlayback(controller)
-    val state = pb.skinState(ctx).copy(activity = activityOf(nav.top), listTitle = theme.title, titleIcon = titleIconOf(nav.top))
+    theme.titleIcon = titleIconOf(nav.top)
+    val state = pb.skinState(ctx).copy(activity = activityOf(nav.top), listTitle = theme.title, titleIcon = theme.titleIcon)
     val wpsShown = nav.top == Screen.NowPlaying && pb.s.count > 0
     CompositionLocalProvider(LocalTheme provides theme) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             SkinView(theme.renderer, state, pb.tags.art, Modifier.fillMaxSize(), Modifier,
-                afterRender = { theme.ui = theme.renderer.uiViewport() }) { action, region, touch, f ->
+                afterRender = {
+                    val ui = theme.renderer.uiViewport()
+                    theme.ui = ui
+                    theme.uiColours = ui?.let { theme.renderer.colours(it) } ?: theme.uiColours
+                }) { action, region, touch, f ->
                 when (action) {
                     "progressbar" -> if (touch == SkinTouch.RELEASE && pb.s.durationMs > 0)
                         controller?.seekTo((f * pb.s.durationMs).toLong())
@@ -195,8 +242,11 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
             val y = if (vp == null) 0f else at.y + vp.y * k
             val vw = if (vp == null) w else vp.width * k
             val vh = if (vp == null) h else vp.height * k
+            val lists = themeLists(theme, vp, k)
             Box(Modifier.offset { IntOffset(x.roundToInt(), y.roundToInt()) }
-                .size(with(density) { vw.toDp() }, with(density) { vh.toDp() })) { content() }
+                .size(with(density) { vw.toDp() }, with(density) { vh.toDp() })) {
+                CompositionLocalProvider(LocalThemeLists provides lists) { content() }
+            }
         }
     }
 }

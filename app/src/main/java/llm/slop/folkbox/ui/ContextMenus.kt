@@ -478,12 +478,7 @@ fun TrackInfoScreen(controller: MediaController?, nav: Nav) {
             r == null -> ListNote(tr(R.string.browse_loading))
             r.isEmpty() -> ListNote(str(ctx, "LANG_ID3_NO_INFO"))
             else -> RockList(Modifier.fillMaxSize()) {
-                items(r) { (label, value) ->
-                    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
-                        BasicText(label, style = Cabbie.small.copy(color = Cabbie.Dim))
-                        BasicText(value, style = Cabbie.body)
-                    }
-                }
+                items(r) { (label, value) -> RockRow(value, label = label, passive = true) }
             }
         }
     }
@@ -730,12 +725,7 @@ fun PropertiesScreen(tree: Uri, doc: Doc, onBack: () -> Unit) {
         TitleBar(str(ctx, if (doc.isDir) "LANG_PROPERTIES_DIRECTORY_PROPERTIES" else "LANG_PROPERTIES_FILE_PROPERTIES"), onBack = onBack)
         val r = rows
         if (r == null) ListNote(str(ctx, "LANG_WAIT")) else RockList(Modifier.fillMaxSize()) {
-            items(r) { (label, value) ->
-                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
-                    BasicText(label, style = Cabbie.small.copy(color = Cabbie.Dim))
-                    BasicText(value, style = Cabbie.body)
-                }
-            }
+            items(r) { (label, value) -> RockRow(value, label = label, passive = true) }
         }
     }
 }

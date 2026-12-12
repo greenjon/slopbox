@@ -26,7 +26,7 @@ sizes=(
 )
 
 rm -rf "$out"
-mkdir -p "$out/wps" "$out/themes" "$out/backdrops"
+mkdir -p "$out/wps" "$out/themes" "$out/backdrops" "$out/icons"
 
 for entry in "${sizes[@]}"; do
   read -r size main <<<"$entry"
@@ -56,6 +56,9 @@ for y in range(h):
 im.save(sys.argv[2])
 PY
   w=${size%x*}; h=${size#*x}
+  # WPSLIST's iconset for the size.
+  case $size in 320x480) icons=24x24 ;; 480x272) icons=18x18 ;; *) icons=16x16 ;; esac
+  cp "$rb/icons/tango_icons.$icons.bmp" "$out/icons/"
   # As wpsbuild.pl writes it: "sbs: -" (cabbiev2 has none) puts back the inbuilt status bar.
   cat > "$out/themes/cabbiev2 ${w}x${h}.cfg" <<EOF
 # cabbiev2 for a ${w}x${h} screen, as Rockbox's wps/WPSLIST makes it.
@@ -70,6 +73,7 @@ line selector end color: b58c00
 line selector text color: 000000
 filetype colours: -
 selector type: bar (gradient)
+iconset: /.rockbox/icons/tango_icons.$icons.bmp
 show icons: on
 statusbar: top
 ui viewport: -

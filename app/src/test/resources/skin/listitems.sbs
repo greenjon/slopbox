@@ -1,0 +1,5 @@
+# A status bar whose list items are drawn by the "item" viewports: a marker when selected, the text and number.
+%Vi(-,0,10,-,50,1)
+%Lb(item,-,12)
+%Vl(item,0,0,-,12,0)
+%?Lc<*|-> %LT %LN

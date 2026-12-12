@@ -35,6 +35,7 @@ import androidx.media3.session.MediaController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import llm.slop.folkbox.SettingsStore
+import llm.slop.folkbox.skin.ListCfg
 import llm.slop.folkbox.skin.ListLook
 import llm.slop.folkbox.skin.RbBmp
 import llm.slop.folkbox.skin.Skin
@@ -62,6 +63,13 @@ internal class Theme(
     var title by mutableStateOf("")
     /** The screen's title icon (enum themable_icons), for %Li and a list's title line. */
     var titleIcon = -1
+    /** The status bar's %Lb as of the last frame: lists draw their items with it. */
+    var listCfg by mutableStateOf<ListCfg?>(null)
+    /**
+     * Draws %Lb items: its own LCD, so the status bar's frame isn't disturbed, with the status
+     * bar's tokens (the same state; both draw on the main thread).
+     */
+    val items = SkinRenderer(sbs, renderer.tokens)
     /** The UI viewport's colours as of the last frame. */
     var uiColours by mutableStateOf(sbs.viewports[0].baseFg to sbs.viewports[0].baseBg)
 
@@ -72,7 +80,7 @@ internal class Theme(
 internal val LocalTheme = staticCompositionLocalOf<Theme?> { null }
 
 /** How lists draw in the theme's UI viewport, and the LCD's scale (screen pixels per LCD pixel). */
-internal class ThemeLists(val look: ListLook, val scale: Float)
+internal class ThemeLists(val look: ListLook, val scale: Float, val theme: Theme)
 
 internal val LocalThemeLists = staticCompositionLocalOf<ThemeLists?> { null }
 
@@ -168,7 +176,7 @@ private fun themeLists(theme: Theme, vp: Viewport?, k: Float): ThemeLists? {
             .coerceAtMost(1024)
         val sep = when { p.separatorPx < 0 -> 1; else -> p.separatorPx }
         ThemeLists(ListLook(font, fg, bg, p.selectorType, rgb(p.selStart), rgb(p.selEnd), rgb(p.selText),
-            theme.icons, theme.iconsMono, line, sep, rgb(p.separator)), k)
+            theme.icons, theme.iconsMono, line, sep, rgb(p.separator)), k, theme)
     }
 }
 
@@ -228,6 +236,7 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
                     val ui = theme.renderer.uiViewport()
                     theme.ui = ui
                     theme.uiColours = ui?.let { theme.renderer.colours(it) } ?: theme.uiColours
+                    theme.listCfg = theme.renderer.listCfg
                 }) { action, region, touch, f ->
                 when (action) {
                     "progressbar" -> if (touch == SkinTouch.RELEASE && pb.s.durationMs > 0)

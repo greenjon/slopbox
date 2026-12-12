@@ -441,7 +441,16 @@ Anything new goes here in the same change that introduces it.
   back, as in Rockbox; the title bar's other buttons (▶, the Playlists
   context button) aren't there. When the status bar shows the screen's
   title (`%Lt`), there's no title line; Back, the wheel's Menu key and the
-  theme's touch regions remain. `%Li` gives the icon Rockbox's matching
+  theme's touch regions remain.
+- **Theme-drawn list items (`%Lb`).** A status bar that draws list items
+  with its labelled viewports draws Folkbox's list lines, as Rockbox's
+  skinned lists do. Differences: `%LT` and `%LI` give only the item's own
+  text and icon (a neighbour's, `%LT(-1)` and the like, gives nothing,
+  since a line doesn't know the others); a tiled list (`%Lb(…, tile)`)
+  has its items one to a line rather than in a grid; `%LR` is the item's
+  place in the list rather than its line on the screen; the `%LB` scroll
+  bar isn't drawn (Folkbox's own is). Items are drawn once, not redrawn
+  for scrolling text. `%Li` gives the icon Rockbox's matching
   menu has, by screen. `%cs` gives the screen as Rockbox's nearest one.
 - **Theme packages.** Theme Settings › Browse Theme Files › Install Theme
   Package… takes a Rockbox theme `.zip` and unpacks its `.rockbox/` folder

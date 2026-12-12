@@ -67,6 +67,38 @@ class SkinRenderer(
         private set
     fun uiViewport(): Viewport? = skin.uiViewports[uiLabel]
 
+    /** The %Lb last drawn (skinlist_set_cfg()): how lists draw their items; null, the usual way. */
+    var listCfg: ListCfg? = null
+        private set
+
+    /** Drawing a %Lb item: cleared areas stay see-through instead of showing the backdrop. */
+    private var itemMode = false
+
+    /**
+     * One list item as skinlist_draw() draws it: [cfg]'s labelled viewports, at their own
+     * positions in a [w] x [h] item, for [item]. ARGB, transparent where nothing is drawn.
+     */
+    fun renderItem(cfg: ListCfg, item: ListItem, w: Int, h: Int, nowMs: Long): IntArray {
+        now = nowMs
+        tokens.item = item
+        itemMode = true
+        lcd.fill(SEE_THROUGH)
+        for ((i, vp) in vps.withIndex()) {
+            if (vp.label != cfg.label || vp.lines.isEmpty()) continue
+            cv = vp; cvi = i
+            clear(0, 0, vp.width, vp.height)
+            renderViewport(vp, true)
+        }
+        itemMode = false
+        tokens.item = null
+        val out = IntArray(w * h)
+        for (y in 0 until minOf(h, height)) for (x in 0 until minOf(w, width)) {
+            val c = lcd[y * width + x]
+            if (c != SEE_THROUGH) out[y * w + x] = c or -0x1000000
+        }
+        return out
+    }
+
     /** A viewport's colours as its %Vf / %Vb left them on the last frame (foreground, background). */
     fun colours(vp: Viewport): Pair<Int, Int> = vps.indexOf(vp).let { i -> if (i < 0) vp.baseFg to vp.baseBg else fg[i] to bg[i] }
 
@@ -116,6 +148,7 @@ class SkinRenderer(
     /** DRMODE_INVERSEVID fill: the backdrop if there is one, else the background colour. */
     private fun clear(x: Int, y: Int, w: Int, h: Int) {
         val bd = skin.backdrop
+        if (itemMode && bd != null) { fill(x, y, w, h, SEE_THROUGH); return }
         if (bd == null) { fill(x, y, w, h, bg[cvi]); return }
         val x0 = maxOf(0, x); val y0 = maxOf(0, y)
         val x1 = minOf(cv.width, x + w); val y1 = minOf(cv.height, y + h)
@@ -195,6 +228,7 @@ class SkinRenderer(
 
     fun render(nowMs: Long) {
         now = nowMs
+        listCfg = null
         animating = false
         seenScrollers.clear()
         // A %Vd in a later viewport shows an earlier one on the next refresh in
@@ -471,6 +505,7 @@ class SkinRenderer(
             "wi" -> if (l.refresh) RbStatusBar.draw(lcd, width, cv.x, cv.y, cv.width, cv.height, fg[cvi], bg[cvi],
                 skin.sysFont, tokens.state, tokens.touchLocked)
             // sb_set_info_vp(): menus go in this %Vi from now on.
+            "Lb" -> listCfg = data as? ListCfg
             "VI" -> uiLabel = c.params.firstOrNull()?.takeUnless { it.isDefault }?.str ?: Skin.UI_DEFAULT
             "vs" -> tokens.setVar(c)
             // %VB draws the viewport on the backdrop layer; redrawn whole each frame, that looks the same.
@@ -689,6 +724,8 @@ class SkinRenderer(
     companion object {
         /** DEFAULT_SUBLINE_TIME_MULTIPLIER x TIMEOUT_UNIT: 2 s. */
         const val DEFAULT_SUBLINE_MS = 2000L
+        /** Rockbox's transparent colour, marking what a %Lb item leaves undrawn. */
+        private const val SEE_THROUGH = 0xFF00FF
         /** Tags that don't make a line of their own (NOBREAK in tag_table.c). */
         val NOBREAK = setOf("xl", "X", "x", "Vp", "Vf", "Vb", "Vg", "VB", "we", "wd", "wi", "Fl", "Cl", "T")
     }

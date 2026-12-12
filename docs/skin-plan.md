@@ -182,7 +182,8 @@ After S1 and S2 ship (1.6), S3 goes in four parts, each able to ship alone:
 3. **S3-b, themed lists** (UI viewport, font, selector, iconset). Reviewed for correctness when done. *Done: `RockRow`
    draws a Rockbox list line in theme mode (`skin/ListLine.kt`, `themedLine` in `ui/Lists.kt`); Track Info and
    Properties moved onto it (`label`, `passive`); the bundled cabbiev2 configs carry WPSLIST's tango iconsets.*
-4. **S3-c, `%Lb`.**
+4. **S3-c, `%Lb`.** *Done: `SkinRenderer.renderItem`, `themedItem` in `ui/Lists.kt`; tiles one to a line and
+   neighbour offsets are left (DIFFERENCES.md).*
 5. **S3-d, other screens** in the UI viewport.
 
 ## Order and size (original)

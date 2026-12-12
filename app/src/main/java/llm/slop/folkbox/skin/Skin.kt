@@ -34,6 +34,12 @@ class Viewport(
     val lines: List<Node> get() = node.children.firstOrNull() ?: emptyList()
 }
 
+/** %Lb: list items drawn by the viewports labelled [label], each [width] x [height] (-1: the UI viewport's). */
+class ListCfg(val label: String, val width: Int, val height: Int, val tile: Boolean)
+
+/** %LT / %LI: the item [offset] from the one being drawn, [wrap] round the list's ends (struct listitem). */
+class ListItemRef(val offset: Int, val wrap: Boolean)
+
 /** A %xl image (struct gui_img). */
 class SkinImage(val label: String, val bmp: RbBmp, val x: Int, val y: Int, val subimages: Int) {
     val subHeight = (bmp.height / subimages.coerceAtLeast(1)).coerceAtLeast(1)
@@ -172,7 +178,7 @@ object SkinLoader {
         "lh", "mh", "mr", "mm", "mp", "mv", "pb", "pv", "px", "pc", "pr", "pt", "Pt", "pp", "pe", "ps", "pS", "pE",
         "rp", "rr", "s", "t", "we", "wd", "Tp", "Tl", "T", "cs", "ss", "St", "Sx", "Sr", "Sp", "Ss",
         "V", "Vl", "Vi", "Vd", "Vf", "Vb", "Vs", "Vg", "Fl", "Cl", "Cd", "C", "xf", "rg", "vs", "vg", "vl",
-        "pn", "bs", "ra", "dr", "VB", "VI", "Lt", "Li", "wi",
+        "pn", "bs", "ra", "dr", "VB", "VI", "Lt", "Li", "wi", "Lb", "LT", "LI", "LN", "Lc", "LR", "LC",
         // A phone has no radio and Folkbox doesn't record: these are Rockbox's on a player without them.
         "tp", "Rp", "tt", "tm", "ts", "tf", "tr", "Ti", "Tn", "ty", "tz",
     )
@@ -301,6 +307,11 @@ object SkinLoader {
                 // Only when the skin starts in the default viewport (skin_parser.c parse_statusbar_tags()).
                 "we", "wd" -> if (viewports.first().isDefault) sbOnWps = t == "we"
                 "Lt" -> hasTitle = true
+                // parse_listitemviewport(), parse_listitem().
+                "Lb" -> data[n] = ListCfg(p[0].str ?: "", if (p.size > 1 && !p[1].isDefault) p[1].num else -1,
+                    if (p.size > 2 && !p[2].isDefault) p[2].num else -1, p.size > 3 && p[3].str == "tile")
+                "LT", "LI" -> data[n] = if (p.isEmpty()) ListItemRef(0, false)
+                    else ListItemRef(p[0].num, p.size < 2 || !p[1].str.equals("nowrap", ignoreCase = true))
                 "xl", "x" -> {
                     val label = p[0].str ?: ""
                     if (findImage(label) != null) throw SkinError(n.line, "Image label used twice: $label")

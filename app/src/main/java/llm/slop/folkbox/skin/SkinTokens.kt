@@ -74,6 +74,9 @@ data class SkinState(
     val now: Long = System.currentTimeMillis(),
 )
 
+/** The list item a %Lb item viewport is being drawn for (list-skinned.c): 0-based number, row, column. */
+class ListItem(val text: String, val icon: Int, val number: Int, val selected: Boolean, val row: Int, val column: Int)
+
 /** A tag's value: its text (null when it has none) and, for conditionals, the option it picks (1-based), or -1. */
 class TokenValue(val text: String?, val intval: Int)
 
@@ -88,6 +91,8 @@ class SkinTokens(
     private val rtl: Boolean,
 ) {
     var state = SkinState()
+    /** The item being drawn by a %Lb viewport, or null outside one. */
+    var item: ListItem? = null
     /** The %Tl regions' last press, and the touch lock (%mh's "t"). */
     var lastTouch = 0L
     var touchLocked = false
@@ -226,6 +231,15 @@ class SkinTokens(
             "Lt" -> return TokenValue(s.listTitle.ifEmpty { null }, -1)
             // sb_set_title_text(): Icon_NOICON (-1) at 1, so the icon + 2.
             "Li" -> return num((s.titleIcon + 2).toString(), s.titleIcon + 2, limit)
+            // The item's own text and icon; Folkbox's lists don't give a line its neighbours'.
+            "LT", "LI" -> {
+                val it = item?.takeIf { (skin.data[n] as? ListItemRef)?.offset ?: 0 == 0 } ?: return TokenValue(null, -1)
+                return if (t == "LT") TokenValue(it.text, -1) else num(it.icon.toString(), it.icon, limit)
+            }
+            "LN" -> return item?.let { num((it.number + 1).toString(), it.number + 1, limit) } ?: TokenValue(null, -1)
+            "LR" -> return item?.let { num((it.row + 1).toString(), it.row + 1, limit) } ?: TokenValue(null, -1)
+            "LC" -> return item?.let { num((it.column + 1).toString(), it.column + 1, limit) } ?: TokenValue(null, -1)
+            "Lc" -> return TokenValue(if (item?.selected == true) "s" else null, -1)
             "xf" -> return num("0", 0, limit)
             "rg" -> return TokenValue(null, -1)
             "Sp", "Ss" -> {

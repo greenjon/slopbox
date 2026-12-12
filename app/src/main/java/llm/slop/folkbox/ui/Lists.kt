@@ -234,8 +234,13 @@ fun RockRow(
                     .bringIntoViewRequester(row.bring)
                     .onGloballyPositioned { row.top = it.positionInRoot().y } else Modifier)
                 .fillMaxWidth()
-                .then(if (lists != null) Modifier.themedLine(lists, listOfNotNull(label, text, sub),
-                    if (icon != null && showIcons) icon.rbIcon() else -1, showIcons, hit, trailing, !enabled || dim)
+                .then(if (lists != null) lists.theme.listCfg.let { cfg ->
+                    // A theme whose status bar draws list items (%Lb) draws this line; else Rockbox's own way.
+                    if (cfg != null) Modifier.themedItem(lists, cfg, text, icon?.rbIcon() ?: -1,
+                        LocalLazyIndex.current.coerceAtLeast(0), hit)
+                    else Modifier.themedLine(lists, listOfNotNull(label, text, sub),
+                        if (icon != null && showIcons) icon.rbIcon() else -1, showIcons, hit, trailing, !enabled || dim)
+                }
                 else Modifier.heightIn(min = 56.dp * Cabbie.scale.coerceAtLeast(1f))
                     .then(if (bar) Modifier.background(selBrush!!) else Modifier))
                 // A line only read (passive) isn't a button: TalkBack reads it as text, not "disabled".
@@ -324,6 +329,32 @@ internal fun Modifier.themedLine(lists: ThemeLists, lines: List<String>, icon: I
     height(with(density) { (h * k).toDp() }).drawWithCache {
         val w = (size.width / k).toInt().coerceAtLeast(1)
         val px = look.draw(w, h, lines, icon, showIcons, selected, right, dim, title)
+        val image = android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888)
+            .asImageBitmap()
+        onDrawBehind {
+            drawImage(image, androidx.compose.ui.unit.IntOffset.Zero, androidx.compose.ui.unit.IntSize(w, h),
+                androidx.compose.ui.unit.IntOffset.Zero,
+                androidx.compose.ui.unit.IntSize(Math.round(w * k), Math.round(h * k)),
+                filterQuality = androidx.compose.ui.graphics.FilterQuality.None)
+        }
+    }
+}
+
+/**
+ * A list item drawn by the theme's status bar (%Lb, skinlist_draw()): its labelled viewports for
+ * this item, [number] its place in the list. A tiled list's items come one to a line here.
+ */
+internal fun Modifier.themedItem(lists: ThemeLists, cfg: llm.slop.folkbox.skin.ListCfg, text: String, icon: Int,
+                                 number: Int, selected: Boolean): Modifier = composed {
+    val k = lists.scale
+    val h = if (cfg.height > 0) cfg.height else lists.look.lineHeight
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    height(with(density) { (h * k).toDp() }).drawWithCache {
+        val full = (size.width / k).toInt().coerceAtLeast(1)
+        val w = if (cfg.tile && cfg.width > 0) minOf(cfg.width, full) else full
+        // list-skinned.c: a plain list's column is 1, its row the line; a tiled one's, its place in the grid.
+        val item = llm.slop.folkbox.skin.ListItem(text, icon, number, selected, number, if (cfg.tile) 0 else 1)
+        val px = lists.theme.items.renderItem(cfg, item, w, h, System.currentTimeMillis())
         val image = android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888)
             .asImageBitmap()
         onDrawBehind {

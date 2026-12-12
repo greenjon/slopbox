@@ -486,6 +486,13 @@ Anything new goes here in the same change that introduces it.
     that much longer than on a player.
   - Select+Play (the hotkey) isn't available: the wheel takes one touch at a
     time.
+  - Two keys sit in the corners beside the wheel: Q does what holding Menu
+    does (the Quick Screen) and C what holding Select does (the context
+    menu), at once. The iPod has no such keys; they make up for holds
+    being slower on a touchscreen.
+  - With the wheel on, the While Playing Screen hides its previous / next
+    buttons, which the wheel's Left and Right do. Play / pause stays as
+    the status icon.
   - Every list uses the file browser's keymap, where Play opens the While
     Playing Screen and holding it stops playback. Rockbox's setting value
     lists use the standard keymap, where holding Play goes back. Stop

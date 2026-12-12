@@ -458,8 +458,10 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
         // Bottom row.
         val big = layout == WpsLayout.LARGE
         val glyph = if (big) 52.dp else 36.dp
+        // With the click wheel, its buttons skip and seek: the row keeps only what they don't do.
+        val wheel = wheelOn()
         Row(Modifier.fillMaxWidth().height(if (big) 92.dp else 64.dp), verticalAlignment = Alignment.CenterVertically) {
-            for ((g, dir) in listOf(G.Prev to -1, G.Next to 1)) {
+            if (!wheel) for ((g, dir) in listOf(G.Prev to -1, G.Next to 1)) {
                 SeekButton(
                     g, if (dir < 0) say.prevTrack else say.nextTrack, Modifier.weight(1f), glyph,
                     onTap = { if (dir < 0) controller?.seekToPrevious() else controller?.seekToNext() },
@@ -467,7 +469,7 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
                     onRelease = { seekRelease() },
                 )
             }
-            Spacer(Modifier.weight(0.5f))
+            if (!wheel) Spacer(Modifier.weight(0.5f))
             // Minimal and Rater: only skip and play/pause.
             if (layout != WpsLayout.MINIMAL && layout != WpsLayout.RATER) {
             CtrlButton(Modifier.weight(1f), say.volume, state = "${(s.volume * 100).toInt()}%",

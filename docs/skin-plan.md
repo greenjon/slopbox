@@ -97,6 +97,14 @@ as in Rockbox. A 320×240 theme fills a 1080-pixel-wide phone at 3× above the w
   Tokens with no meaning on a phone (`%lh`, the disk LED) give Rockbox's "empty" value.
 - **Touch.** `%T` regions dispatch the same actions as in Rockbox, mapped back through the scale. Where the skin
   has no regions, the existing Now Playing gestures apply.
+- **`%Tp` stays true, even with the wheel on.** Checked 2026-12-11 against `skin_tokens.c`, `skin_touchsupport.c` and
+  cabbiev2: `%Tp` means "touchscreen in pointing mode", and Rockbox never consults it for `%T` regions (a region is
+  live whenever its viewport is shown). cabbiev2 uses it only to choose its play icon; its transport buttons are
+  drawn regardless. Reporting false would misdescribe the phone and remove almost nothing, and could hide a
+  theme's seek bar or volume regions where they share a viewport hidden by `%?Tp`. A Folkbox-only tag isn't an
+  option either: Rockbox's parser rejects unknown tags, so the theme would no longer load on a player. So touch
+  themes keep their transport buttons beside the wheel. Most themes people use with a wheel are made for iPod-
+  style players and have none.
 - **Redraw.** A Compose `Canvas` shows the bitmap. The skin redraws when `SkinState` changes, and on a timer only
   while a line scrolls or a sub-line or the time changes.
 - **TalkBack.** The skin area is one node carrying the title, artist, album and time, with the same custom actions

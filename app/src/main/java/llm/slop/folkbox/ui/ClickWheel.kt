@@ -15,6 +15,7 @@ import android.os.SystemClock
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -141,6 +143,52 @@ fun ClickWheel(host: WheelHost, stepDeg: Float, modifier: Modifier = Modifier) {
         }
     }
 }
+
+/**
+ * The wheel with two keys in the corners beside it, as players with a wheel and a few
+ * buttons have: Quick Screen (top left) and context menu (top right). They do what
+ * holding Menu or Select does, without the wait ([WheelHost.hotkey]).
+ */
+@Composable
+fun ClickWheelWithKeys(host: WheelHost, stepDeg: Float, modifier: Modifier = Modifier) {
+    BoxWithConstraints(modifier) {
+        ClickWheel(host, stepDeg, Modifier.fillMaxSize())
+        // The largest circle that fits in a corner of the square outside the wheel.
+        val key = maxWidth * KEY
+        CornerKey("Q", Modifier.align(Alignment.TopStart).size(key)) { host.hotkey(context = false) }
+        CornerKey("C", Modifier.align(Alignment.TopEnd).size(key)) { host.hotkey(context = true) }
+    }
+}
+
+@Composable
+private fun CornerKey(letter: String, modifier: Modifier, onTap: () -> Unit) {
+    val haptics = rememberHaptics()
+    var down by remember { mutableStateOf(false) }
+    Box(
+        modifier.clearAndSetSemantics { }.pointerInput(Unit) {
+            awaitEachGesture {
+                awaitFirstDown().consume()
+                down = true
+                haptics.tick()
+                val up = waitForUpOrCancellation()
+                down = false
+                if (up != null) { up.consume(); onTap() }
+            }
+        },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val p = Cabbie.palette
+            val r = size.minDimension / 2f
+            drawCircle(lerp(p.bg, p.fg, 0.22f), r, alpha = if (down) 0.6f else 1f)
+            drawCircle(Cabbie.Separator, r - 0.5.dp.toPx(), style = Stroke(1.dp.toPx()))
+        }
+        BasicText(letter, style = Cabbie.body.copy(color = Cabbie.Gold, fontWeight = FontWeight.Bold))
+    }
+}
+
+/** A corner key's share of the wheel's width: the corner's largest circle is (√2 - 1) / (√2 + 1) ≈ 0.172 of it. */
+private const val KEY = 0.165f
 
 /** The centre button's share of the radius. */
 private const val INNER = 0.36f

@@ -74,6 +74,11 @@ Touch still works everywhere.
   hold it to fast-forward.
 - **Play** (bottom): play or pause on the While Playing Screen; elsewhere it
   opens the While Playing Screen. Hold it to stop.
+- **Q** and **C** (the corners above the wheel): the Quick Screen and the
+  context menu, the same as holding Menu or Select.
+
+With the wheel on, the While Playing Screen leaves out its own previous and
+next buttons.
 
 Other screens follow their Rockbox keys:
 

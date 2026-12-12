@@ -93,6 +93,20 @@ class WheelHost {
         if (act in LEAVES) keymap.waitForRelease()
     }
 
+    /**
+     * A corner key: what holding Select ([context]) or Menu does here, at once. The top
+     * screen gets it first, as its own context's action, as a held button would give.
+     */
+    fun hotkey(context: Boolean) {
+        val h = handlers.lastOrNull()
+        val wps = h?.context == RbContext.WPS
+        val act = when {
+            context -> if (wps) Act.WPS_CONTEXT else Act.STD_CONTEXT
+            else -> if (wps) Act.WPS_QUICKSCREEN else Act.STD_QUICKSCREEN
+        }
+        if (h?.onAction?.invoke(act, 0) != true) standard(act, 0)
+    }
+
     private fun standard(act: Act, data: Int) {
         val list = page.active
         when (act) {
@@ -113,7 +127,8 @@ class WheelHost {
             Act.STD_CANCEL -> back?.let { if (it.hasEnabledCallbacks()) it.onBackPressed() }
             // menu.c / tree.c: Menu goes to the main menu; in the main menu, back where it came from.
             Act.STD_MENU, Act.WPS_MENU -> if (nav.top == Screen.MainMenu) nav.toPrevious() else nav.toRoot()
-            Act.STD_QUICKSCREEN, Act.WPS_QUICKSCREEN -> openQuick(ctx, nav)
+            Act.STD_QUICKSCREEN, Act.WPS_QUICKSCREEN ->
+                if (nav.top != Screen.QuickScreen && nav.top != Screen.Shortcuts) openQuick(ctx, nav)
             // GO_TO_PREVIOUS_MUSIC: the While Playing Screen when there's something to play.
             Act.TREE_WPS -> if ((controller?.mediaItemCount ?: 0) > 0) nav.toNowPlaying()
             Act.TREE_STOP, Act.WPS_STOP -> controller?.let { it.pause(); it.seekTo(0) }
@@ -213,7 +228,7 @@ fun WheelFrame(host: WheelHost, screen: @Composable () -> Unit) {
                 Box(Modifier.weight(1f).fillMaxWidth()) { screen() }
                 val d = min(w * 0.8f, h * 0.42f)
                 Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
-                    ClickWheel(host, sens, Modifier.size(d))
+                    ClickWheelWithKeys(host, sens, Modifier.size(d))
                 }
             }
             side == 2 -> screen()
@@ -221,7 +236,7 @@ fun WheelFrame(host: WheelHost, screen: @Composable () -> Unit) {
                 val d = min(h * 0.85f, w * 0.42f)
                 val wheel = @Composable {
                     Box(Modifier.fillMaxHeight().padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-                        ClickWheel(host, sens, Modifier.size(d))
+                        ClickWheelWithKeys(host, sens, Modifier.size(d))
                     }
                 }
                 if (side == 1) wheel()

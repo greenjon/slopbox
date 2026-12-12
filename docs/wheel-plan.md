@@ -116,8 +116,8 @@ Each follows its keymap context; until done, they work by touch only.
 
 ## Open questions
 
-- TalkBack: hide the wheel while TalkBack is on, or support it with spoken feedback? Leaning hide.
-- Keep the mini-player visible in wheel mode, given PLAY already covers play / pause?
+- Decided 2026-12-11: the wheel hides under TalkBack; the mini-player stays; Q and C keys sit in the corners
+  beside the wheel; the While Playing Screen drops its previous / next buttons with the wheel on.
 
 ## Not doing
 

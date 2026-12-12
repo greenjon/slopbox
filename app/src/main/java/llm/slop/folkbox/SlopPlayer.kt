@@ -89,6 +89,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     private var playbackState = Player.STATE_IDLE
     /** The engine is playing (or paused inside) the current entry. */
     private var engineActive = false
+    /** Tracks that wouldn't open, one after another. */
+    private var failedInARow = 0
     /** Position to use while the engine isn't active. */
     private var heldPositionMs = 0L
     /** A seek the engine hasn't reported back yet: report this position meanwhile. */
@@ -517,9 +519,16 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         if (opened == null) {
             Log.w(TAG, "can't open $uri; skipping")
             engineActive = false
+            // Every track in turn failed (with Repeat on, skipping would go round for ever): stop.
+            if (++failedInARow >= entries.size) {
+                failedInARow = 0
+                endOfPlaylist()
+                return
+            }
             advanceAfterEnd(failed = true)
             return
         }
+        failedInARow = 0
         val (pfd, name) = opened
         queuedNext = null
         seekTarget = -1

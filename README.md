@@ -19,8 +19,6 @@ Rockbox's cabbiev2 theme by Johannes Voggenthaler, Apoo Maha, Marc Guay, Alex
 Vanderpol, Jerry Lange, Keith Perri, Mark Fawcus and Marianne Arnold (based on
 Cabbie by Yohann Misquitta).
 
-Much of it is written with AI help, hence the "slop" in its app ID.
-
 <p>
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="19%" alt="Now Playing, Cabbie layout">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="19%" alt="Now Playing, Big Art layout">

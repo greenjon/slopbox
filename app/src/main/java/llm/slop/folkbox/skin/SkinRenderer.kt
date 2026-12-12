@@ -90,6 +90,9 @@ class SkinRenderer(
         for ((i, vp) in vps.withIndex()) {
             if (vp.label != cfg.label || vp.lines.isEmpty()) continue
             cv = vp; cvi = i
+            // Each item from the viewport's own colours: items are drawn in no set order, so one's
+            // %Vf / %Vb can't carry to the next as it does down Rockbox's list.
+            fg[i] = vp.baseFg; bg[i] = vp.baseBg
             clear(0, 0, vp.width, vp.height)
             renderViewport(vp, true)
         }
@@ -170,19 +173,39 @@ class SkinRenderer(
         }
     }
 
-    /** DRMODE_INVERSEVID fill: the backdrop if there is one, else the background colour. */
+    /**
+     * The backdrop as this frame's %VB viewports have drawn on it (Rockbox's backdrop buffer):
+     * what a clear shows. Null with no backdrop.
+     */
+    private val layer: IntArray? = skin.backdrop?.let { IntArray(width * height) }
+
+    /** The viewports with %VB, which draw on the backdrop (skin_parser.c: output_to_backdrop_buffer). */
+    private val onBackdrop = BooleanArray(vps.size) { i -> hasTag(vps[i].node, "VB") }
+
+    private fun hasTag(n: Node, tag: String): Boolean =
+        n.tag == tag && n.type == Node.TAG || n.children.any { l -> l.any { hasTag(it, tag) } }
+
+    /** [layer] as the backdrop alone, at the start of a frame. */
+    private fun resetLayer() {
+        val l = layer ?: return
+        val bd = skin.backdrop!!
+        l.fill(vps[0].baseBg)
+        for (y in 0 until minOf(height, bd.height)) System.arraycopy(bd.pixels, y * bd.width, l, y * width, minOf(width, bd.width))
+    }
+
+    /** DRMODE_INVERSEVID fill: the backdrop (with what %VB viewports drew on it) if there is one, else the background colour. */
     private fun clear(x: Int, y: Int, w: Int, h: Int) {
-        val bd = skin.backdrop
-        if (itemMode && bd != null) { fill(x, y, w, h, SEE_THROUGH); return }
-        if (bd == null) { fill(x, y, w, h, bg[cvi]); return }
+        val l = layer
+        if (itemMode && l != null) { fill(x, y, w, h, SEE_THROUGH); return }
+        if (l == null) { fill(x, y, w, h, bg[cvi]); return }
         val x0 = maxOf(0, x); val y0 = maxOf(0, y)
         val x1 = minOf(cv.width, x + w); val y1 = minOf(cv.height, y + h)
         for (yy in y0 until y1) {
             val ay = cv.y + yy
-            if (ay >= height || ay >= bd.height) break
+            if (ay >= height) break
             for (xx in x0 until x1) {
                 val ax = cv.x + xx
-                if (ax < width && ax < bd.width) lcd[ay * width + ax] = bd.pixels[ay * bd.width + ax]
+                if (ax < width) lcd[ay * width + ax] = l[ay * width + ax]
             }
         }
     }
@@ -271,6 +294,7 @@ class SkinRenderer(
     private fun frame() {
         // skin_render(): the screen is cleared, in the default viewport's colours.
         cv = vps[0]; cvi = 0
+        resetLayer()
         val bd = skin.backdrop
         if (bd != null && bd.width >= width && bd.height >= height) {
             for (y in 0 until height) System.arraycopy(bd.pixels, y * bd.width, lcd, y * width, width)
@@ -287,6 +311,13 @@ class SkinRenderer(
             cv = vp; cvi = i
             if (refresh) clear(0, 0, vp.width, vp.height)
             renderViewport(vp, refresh)
+            // A %VB viewport's drawing becomes part of the backdrop that later clears show.
+            if (onBackdrop[i]) layer?.let { l ->
+                for (y in maxOf(0, vp.y) until minOf(height, vp.y + vp.height)) {
+                    val x0 = maxOf(0, vp.x); val x1 = minOf(width, vp.x + vp.width)
+                    if (x1 > x0) System.arraycopy(lcd, y * width + x0, l, y * width + x0, x1 - x0)
+                }
+            }
         }
     }
 
@@ -533,7 +564,7 @@ class SkinRenderer(
             "Lb" -> listCfg = data as? ListCfg
             "VI" -> uiLabel = c.params.firstOrNull()?.takeUnless { it.isDefault }?.str ?: Skin.UI_DEFAULT
             "vs" -> tokens.setVar(c)
-            // %VB draws the viewport on the backdrop layer; redrawn whole each frame, that looks the same.
+            // %VB: see [onBackdrop].
             "X", "xl", "Fl", "Cl", "T", "we", "wd", "ax", "VB" -> return true
             else -> return false
         }

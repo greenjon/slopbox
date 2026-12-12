@@ -1,0 +1,7 @@
+# %Lb items where only the selected one sets a colour, and a caption of the selected item outside them.
+%Vi(-,0,10,-,50,1)
+%Lb(item,-,12)
+%V(0,0,-,10,0)
+%LT
+%Vl(item,0,0,-,12,0)
+%?Lc<%Vf(ff0000)|>%LT

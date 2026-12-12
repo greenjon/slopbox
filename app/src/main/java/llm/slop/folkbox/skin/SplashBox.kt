@@ -17,46 +17,82 @@ class SplashImage(val x: Int, val y: Int, val w: Int, val h: Int, val px: IntArr
 /** Rockbox RECT_SPACING. */
 private const val SPACING = 3
 
+/** splash_internal()'s matchstr: the characters that end a run of text. */
+private const val BREAKS = "\r\n\u000c\u000b\t\u0008"
+
 /**
- * Rockbox's splash (apps/gui/splash.c splash_internal()) in a [vw] x [vh] viewport with
- * [ListLook]'s font and colours: [text] word-wrapped to the viewport's width ("\n" breaks a
- * line, "\t" left-aligns them), in a box filled with the background colour and edged with the
- * foreground one, centred. Null when the viewport is too small for any of it.
+ * Rockbox's splash (apps/gui/splash.c splash_internal()) in a [vw] x [vh] viewport of an LCD
+ * [lcdHeight] high, with [ListLook]'s font and colours: [text] word-wrapped to the viewport's
+ * width, in a box filled with the background colour and edged with the foreground one, centred.
+ * As in Rockbox, "\n" ends a line ("\n\n" leaves a blank one), "\t" starts one indented by two
+ * spaces and left-aligns them all, and "\r", "\f", "\v" and "\b" end a line. Null when the
+ * viewport is too small for any of it.
  */
-fun ListLook.splash(vw: Int, vh: Int, text: String): SplashImage? {
+fun ListLook.splash(vw: Int, vh: Int, text: String, lcdHeight: Int = vh): SplashImage? {
     val chrH = font.height
     val spaceW = font.width(' '.code)
     val width = vw - SPACING * 2
     if (text.isEmpty() || width < spaceW || vh < chrH) return null
-    val maxLines = maxOf(1, vh / 6) // MAXLINES, LCD_HEIGHT/6
-    val tabs = '\t' in text
-    // The lines: the text between breaks, wrapped at a space where it can be, else where it fits.
-    class Line(val s: String, val x: Int)
-    val lines = ArrayList<Line>()
-    fun full() = lines.size >= maxLines || (lines.size + 1) * chrH > vh
-    for (para in text.split('\n')) {
-        var rest = para.replace(Regex("[\\r\\f\\v\\u0008]"), " ")
-        var indent = 0
-        if (rest.startsWith('\t')) { indent = spaceW * 2; rest = rest.trimStart('\t') }
-        rest = rest.replace('\t', ' ')
-        if (rest.isEmpty()) { if (!full()) lines += Line("", 0); continue }
-        while (rest.isNotEmpty() && !full()) {
-            var take = rest.length
-            if (font.stringWidth(rest) + indent > width) {
-                // The longest run of words that fits, else as many characters as fit.
-                var space = -1
-                for (i in rest.indices) if (rest[i] == ' ' && font.stringWidth(rest.substring(0, i)) + indent <= width) space = i
-                take = if (space > 0) space else {
-                    var n = 1
-                    while (n < rest.length && font.stringWidth(rest.substring(0, n + 1)) + indent <= width) n++
-                    n
-                }
+    val maxLines = maxOf(1, lcdHeight / 6) // MAXLINES, LCD_HEIGHT/6
+    var tabs = false
+    class Line(var s: String = "", var x: Int = 0)
+    var cur = Line()
+    val lines = arrayListOf(cur)
+    // The next line, unless the box is out of room ("y >= height || line >= MAXLINES-1").
+    fun newLine(): Boolean {
+        if (lines.size * chrH >= vh || lines.size >= maxLines) return false
+        cur = Line(); lines += cur
+        return true
+    }
+    // How much of a run fits on a line, and the space after it to skip: up to the last space
+    // that fits, or, when the first word doesn't fit or the next is wider than a line with
+    // room to spare, as many characters as fit.
+    fun wrap(run: String): Pair<Int, Int> {
+        var w = font.stringWidth(run)
+        if (w <= width) return run.length to 0
+        var len = run.length
+        var skip = 0
+        for (k in run.indices) {
+            val end = k == run.length - 1
+            if (run[k] != ' ' && !end) continue
+            val n = if (end) run.length else k
+            val nw = font.stringWidth(run.substring(0, n))
+            if (nw > width) {
+                if (nw - w > width && w + spaceW * 8 < width) w = nw
+                break
             }
-            lines += Line(rest.substring(0, take), indent)
-            rest = rest.substring(take).trimStart(' ')
+            w = nw; len = n; skip = 1
+        }
+        if (w <= width) return len to skip
+        var n = 1
+        while (n < run.length && font.stringWidth(run.substring(0, n + 1)) <= width) n++
+        return n to 0
+    }
+    var i = 0
+    fill@ while (true) {
+        while (i < text.length && text[i] in BREAKS) {
+            val c = text[i]
+            if (c == '\t') tabs = true
+            if ((c == '\n' || (c == '\t' && cur.s.isNotEmpty())) && !newLine()) break@fill
+            // A tab as the last character only left-aligns.
+            if (c == '\t' && i + 1 < text.length) cur.x += spaceW * 2
+            i++
+        }
+        var j = i
+        while (j < text.length && text[j] !in BREAKS) j++
+        if (j == i) break
+        var run = text.substring(i, j)
+        i = j
+        while (run.isNotEmpty()) {
+            if (cur.s.isNotEmpty() && !newLine()) break@fill
+            val (len, skip) = wrap(run)
+            cur.s = run.substring(0, len)
+            run = run.substring(minOf(run.length, len + skip))
         }
     }
-    if (lines.isEmpty()) return null
+    // A line begun and never written isn't shown (Rockbox draws the lines before the current one).
+    if (cur.s.isEmpty() && cur !== lines.first()) lines.removeAt(lines.size - 1)
+    if (lines.all { it.s.isEmpty() }) return null
     val maxW = lines.maxOf { font.stringWidth(it.s) + it.x }
     val w = minOf(maxW + SPACING * 2, vw)
     val h = minOf(lines.size * chrH + SPACING * 2, vh)

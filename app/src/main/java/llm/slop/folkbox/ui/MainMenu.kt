@@ -85,6 +85,8 @@ fun MainMenu(controller: MediaController?, nav: Nav) {
     Column(Modifier.fillMaxSize()) {
         TitleBar("Folkbox", onBack = null)
         // A RockList, so it scrolls (with a scroll bar) when the screen is short, as with the click wheel below it.
+        // A theme drawing list items (%Lb) gets Rockbox's one-line items: no track under Now Playing.
+        val skinnedItems = LocalThemeLists.current?.theme?.listCfg != null
         RockList(Modifier.fillMaxSize()) { items(ids) { id ->
             val icon = when (id) {
                 "files", "plugins" -> G.TangoFolder
@@ -94,7 +96,7 @@ fun MainMenu(controller: MediaController?, nav: Nav) {
                 else -> G.Cursor
             }
             RockRow(RootMenu.title(store, id, playing), icon = icon, selected = cursor == id,
-                sub = if (id == "wps") controller?.mediaMetadata?.title?.toString()?.takeIf { controller.mediaItemCount > 0 } else null) {
+                sub = if (id == "wps" && !skinnedItems) controller?.mediaMetadata?.title?.toString()?.takeIf { controller.mediaItemCount > 0 } else null) {
                 cursor = id
                 when (id) {
                     "bookmarks" -> { BookmarkView.playlist = null; nav.push(Screen.BookmarkList) }

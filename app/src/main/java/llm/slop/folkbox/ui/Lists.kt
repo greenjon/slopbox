@@ -56,6 +56,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -236,8 +237,18 @@ fun RockRow(
                 .fillMaxWidth()
                 .then(if (lists != null) lists.theme.listCfg.let { cfg ->
                     // A theme whose status bar draws list items (%Lb) draws this line; else Rockbox's own way.
-                    if (cfg != null) Modifier.themedItem(lists, cfg, text, icon?.rbIcon() ?: -1,
-                        LocalLazyIndex.current.coerceAtLeast(0), hit)
+                    // Rockbox skins only one-line lists (skinlist_is_configured()); a line with more
+                    // (a label, a second line, a value) is drawn the usual way.
+                    if (cfg != null && label == null && sub == null && trailing == null) {
+                        // Show Icons off: Rockbox's lists have no icon callback, so %LI gives none.
+                        // list-skinned.c: a plain list's column is 1, its row the line; a tiled one's, its place in the grid.
+                        val n = LocalLazyIndex.current.coerceAtLeast(0)
+                        val item = llm.slop.folkbox.skin.ListItem(text, if (icon != null && showIcons) icon.rbIcon() else -1,
+                            n, hit, n, if (cfg.tile) 0 else 1)
+                        // After drawing, Rockbox's %LT and the like give the selected item (skinlist_draw()).
+                        if (hit) androidx.compose.runtime.SideEffect { lists.theme.listItem = item }
+                        Modifier.themedItem(lists, cfg, item)
+                    }
                     else Modifier.themedLine(lists, listOfNotNull(label, text, sub),
                         if (icon != null && showIcons) icon.rbIcon() else -1, showIcons, hit, trailing, !enabled || dim)
                 }
@@ -350,16 +361,14 @@ internal fun Modifier.themedLine(lists: ThemeLists, lines: List<String>, icon: I
  * A list item drawn by the theme's status bar (%Lb, skinlist_draw()): its labelled viewports for
  * this item, [number] its place in the list. A tiled list's items come one to a line here.
  */
-internal fun Modifier.themedItem(lists: ThemeLists, cfg: llm.slop.folkbox.skin.ListCfg, text: String, icon: Int,
-                                 number: Int, selected: Boolean): Modifier = composed {
+internal fun Modifier.themedItem(lists: ThemeLists, cfg: llm.slop.folkbox.skin.ListCfg,
+                                 item: llm.slop.folkbox.skin.ListItem): Modifier = composed {
     val k = lists.scale
     val h = if (cfg.height > 0) cfg.height else lists.look.lineHeight
     val density = androidx.compose.ui.platform.LocalDensity.current
     height(with(density) { (h * k).toDp() }).drawWithCache {
         val full = (size.width / k).toInt().coerceAtLeast(1)
         val w = if (cfg.tile && cfg.width > 0) minOf(cfg.width, full) else full
-        // list-skinned.c: a plain list's column is 1, its row the line; a tiled one's, its place in the grid.
-        val item = llm.slop.folkbox.skin.ListItem(text, icon, number, selected, number, if (cfg.tile) 0 else 1)
         val px = lists.theme.items.renderItem(cfg, item, w, h, System.currentTimeMillis())
         val image = android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888)
             .asImageBitmap()
@@ -389,8 +398,9 @@ internal fun RbText(text: String, style: androidx.compose.ui.text.TextStyle, mod
     val w = look.font.stringWidth(text).coerceAtLeast(1)
     val h = look.font.height.coerceAtLeast(1)
     val density = androidx.compose.ui.platform.LocalDensity.current
+    // Read as text, as BasicText is: a line's own description, where it has one, comes first.
     Box(modifier.size(with(density) { (w * k).toDp() }, with(density) { (h * k).toDp() })
-        .semantics { contentDescription = text }
+        .semantics { this.text = androidx.compose.ui.text.AnnotatedString(text) }
         .drawWithCache {
             val px = IntArray(w * h) { if (inverse) look.fg or -0x1000000 else 0 }
             look.text(px, w, h, 0, 0, text, if (inverse) look.bg else look.fg, w)

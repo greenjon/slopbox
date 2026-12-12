@@ -47,4 +47,21 @@ class SplashBoxTest {
         assertEquals(0xAAAAAA, b.px[1 * b.w + 1] and 0xFFFFFF)
         assertNull(look(0, 0xFFFFFF).splash(200, 3, "x"))
     }
+
+    @Test fun breaksAndTabsAsRockbox() {
+        val l = look(0, 0xFFFFFF)
+        val one = font.height + 6
+        // A trailing "\n" adds no line; "\n\n" leaves a blank one; "\r" ends a line.
+        assertEquals(one, l.splash(200, 100, "a\n")!!.h)
+        assertEquals(font.height * 3 + 6, l.splash(200, 100, "a\n\nb")!!.h)
+        assertEquals(font.height * 2 + 6, l.splash(200, 100, "a\rb")!!.h)
+        // "\t" starts a line, indented two spaces; a tab at the end only left-aligns.
+        val tab = l.splash(200, 100, "ab\tcd")!!
+        assertEquals(font.height * 2 + 6, tab.h)
+        assertEquals(font.stringWidth("cd") + font.width(' '.code) * 2 + 6, tab.w)
+        assertEquals(one, l.splash(200, 100, "ab\t")!!.h)
+        // MAXLINES is the LCD's height / 6, not the viewport's.
+        val many = (1..20).joinToString("\n") { "x" }
+        assertEquals(font.height * 2 + 6, l.splash(200, 400, many, lcdHeight = 12)!!.h)
+    }
 }

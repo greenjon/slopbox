@@ -73,11 +73,13 @@ data class SkinState(
     val titleIcon: Int = -1,
     /** The quick screen's items for %QT %Qt ... : name to value, keyed T, R, B and L. */
     val quick: Map<Char, Pair<String, String>> = emptyMap(),
+    /** The list's selected item, for %LT %LI %LN outside an item (null: no themed list). */
+    val listItem: ListItem? = null,
     val now: Long = System.currentTimeMillis(),
 )
 
 /** The list item a %Lb item viewport is being drawn for (list-skinned.c): 0-based number, row, column. */
-class ListItem(val text: String, val icon: Int, val number: Int, val selected: Boolean, val row: Int, val column: Int)
+data class ListItem(val text: String, val icon: Int, val number: Int, val selected: Boolean, val row: Int, val column: Int)
 
 /** A tag's value: its text (null when it has none) and, for conditionals, the option it picks (1-based), or -1. */
 class TokenValue(val text: String?, val intval: Int)
@@ -238,14 +240,17 @@ class SkinTokens(
             }
             // sb_set_title_text(): Icon_NOICON (-1) at 1, so the icon + 2.
             "Li" -> return num((s.titleIcon + 2).toString(), s.titleIcon + 2, limit)
-            // The item's own text and icon; Folkbox's lists don't give a line its neighbours'.
+            // The item's own text and icon (outside an item, the selected one's, as skinlist_draw()
+            // leaves it); Folkbox's lists don't give a line its neighbours'.
             "LT", "LI" -> {
-                val it = item?.takeIf { (skin.data[n] as? ListItemRef)?.offset ?: 0 == 0 } ?: return TokenValue(null, -1)
+                val it = (item ?: s.listItem)?.takeIf { (skin.data[n] as? ListItemRef)?.offset ?: 0 == 0 }
+                    ?: return TokenValue(null, -1)
                 return if (t == "LT") TokenValue(it.text, -1) else num(it.icon.toString(), it.icon, limit)
             }
-            "LN" -> return item?.let { num((it.number + 1).toString(), it.number + 1, limit) } ?: TokenValue(null, -1)
-            "LR" -> return item?.let { num((it.row + 1).toString(), it.row + 1, limit) } ?: TokenValue(null, -1)
-            "LC" -> return item?.let { num((it.column + 1).toString(), it.column + 1, limit) } ?: TokenValue(null, -1)
+            "LN" -> return (item ?: s.listItem)?.let { num((it.number + 1).toString(), it.number + 1, limit) } ?: TokenValue(null, -1)
+            // Outside an item Rockbox's row and column are -1: %LR and %LC give 0.
+            "LR" -> return (item?.row ?: -1).let { num((it + 1).toString(), it + 1, limit) }
+            "LC" -> return (item?.column ?: -1).let { num((it + 1).toString(), it + 1, limit) }
             "Lc" -> return TokenValue(if (item?.selected == true) "s" else null, -1)
             "xf" -> return num("0", 0, limit)
             "rg" -> return TokenValue(null, -1)

@@ -38,6 +38,11 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import llm.slop.folkbox.skin.splash
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.ViewConfiguration
 import androidx.media3.session.MediaController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -72,6 +77,8 @@ internal class Theme(
     var titleIcon = -1
     /** The status bar's %Lb as of the last frame: lists draw their items with it. */
     var listCfg by mutableStateOf<ListCfg?>(null)
+    /** The selected %Lb item of the list on screen (what skinlist_draw() leaves for %LT and the like). */
+    var listItem by mutableStateOf<llm.slop.folkbox.skin.ListItem?>(null)
     /**
      * Draws %Lb items: its own LCD, so the status bar's frame isn't disturbed, with the status
      * bar's tokens (the same state; both draw on the main thread).
@@ -253,7 +260,9 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
     val store = remember { SettingsStore.get(ctx) }
     val quick = if (theme.sbs.drawsQuickScreen) rememberQuickItems(store).tags(store) else emptyMap()
     val state = pb.skinState(ctx).copy(activity = activityOf(nav.top), listTitle = theme.title, titleIcon = theme.titleIcon,
-        quick = quick)
+        quick = quick, listItem = theme.listItem)
+    // A new screen has no list drawn yet (Rockbox's skinlist_set_cfg(NULL) on an activity change).
+    DisposableEffect(nav.top) { onDispose { theme.listItem = null } }
     // A quick screen the status bar draws leaves the UI viewport to it.
     val uiDrawn = !(theme.sbs.drawsQuickScreen && nav.top == Screen.QuickScreen)
     androidx.compose.runtime.SideEffect { theme.renderer.uiDrawn = uiDrawn }
@@ -283,7 +292,10 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
                     theme.ui = ui
                     theme.uiColours = ui?.let { theme.renderer.colours(it) } ?: theme.uiColours
                     theme.listCfg = theme.renderer.listCfg
-                }, onMiss = { x, y -> theme.lcdTap?.invoke(x, y) }) { action, region, touch, f ->
+                }, onMiss = { x, y ->
+                    // Only on the LCD: Rockbox's touchscreen has no margins.
+                    if (x >= 0f && y >= 0f && x < theme.sbs.width && y < theme.sbs.height) theme.lcdTap?.invoke(x, y)
+                }) { action, region, touch, f ->
                 when (action) {
                     "progressbar" -> if (touch == SkinTouch.RELEASE && pb.s.durationMs > 0)
                         controller?.seekTo((f * pb.s.durationMs).toLong())
@@ -314,23 +326,39 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
                 else themeLists(theme, vp?.font ?: theme.sbs.uiFont, theme.uiColours.first, theme.uiColours.second, k)
             Box(Modifier.offset { IntOffset(x.roundToInt(), y.roundToInt()) }
                 .size(with(density) { vw.toDp() }, with(density) { vh.toDp() })
-                .then(if (off) Modifier.background(androidx.compose.ui.graphics.Color(offBg or -0x1000000)) else Modifier)) {
-                CompositionLocalProvider(LocalThemeLists provides lists) { content() }
+                .then(if (off) Modifier.background(androidx.compose.ui.graphics.Color(offBg or -0x1000000))
+                    // The theme off: the status bar's touch regions are too (sb_bypass_touchregions()),
+                    // so a touch here stops here rather than reaching them.
+                    .pointerInput(Unit) {} else Modifier)) {
+                // Lines are as tall as the theme draws them, often under 48 dp: without Compose's
+                // minimum touch target, TalkBack's bounds are the lines' own (not a slice above).
+                val vc = LocalViewConfiguration.current
+                val exact = remember(vc) {
+                    object : ViewConfiguration by vc { override val minimumTouchTargetSize = DpSize.Zero }
+                }
+                CompositionLocalProvider(LocalThemeLists provides lists, LocalViewConfiguration provides exact) { content() }
                 val text = splash?.first
-                if (text != null && lists != null) SplashBox(lists, text, (vw / k).toInt(), (vh / k).toInt())
+                if (text != null && lists != null)
+                    SplashBox(lists, text, (vw / k).toInt(), (vh / k).toInt(), theme.sbs.height)
+                // TalkBack reads a splash as a change to this live region, which stays put: a node
+                // that only appears with the text isn't announced reliably.
+                Box(Modifier.size(1.dp).semantics {
+                    liveRegion = LiveRegionMode.Polite
+                    if (text != null) contentDescription = text
+                })
             }
         }
     }
 }
 
 /**
- * A splash ([Splash]) in the [vw] x [vh] LCD-pixel viewport, drawn as the theme draws it; read out
- * by TalkBack, and taps go through to what's under it.
+ * A splash ([Splash]) in the [vw] x [vh] LCD-pixel viewport of an LCD [lcdHeight] high, drawn as
+ * the theme draws it; taps go through to what's under it (TalkBack hears it from [ThemeFrame]).
  */
 @Composable
-private fun SplashBox(lists: ThemeLists, text: String, vw: Int, vh: Int) {
+private fun SplashBox(lists: ThemeLists, text: String, vw: Int, vh: Int, lcdHeight: Int) {
     val k = lists.scale
-    val img = remember(lists, text, vw, vh) { lists.look.splash(vw, vh, text) } ?: return
+    val img = remember(lists, text, vw, vh, lcdHeight) { lists.look.splash(vw, vh, text, lcdHeight) } ?: return
     val bitmap = remember(img) {
         android.graphics.Bitmap.createBitmap(img.px, img.w, img.h, android.graphics.Bitmap.Config.ARGB_8888)
             .asImageBitmap()
@@ -338,11 +366,7 @@ private fun SplashBox(lists: ThemeLists, text: String, vw: Int, vh: Int) {
     val density = LocalDensity.current
     androidx.compose.foundation.Canvas(Modifier
         .offset { IntOffset((img.x * k).roundToInt(), (img.y * k).roundToInt()) }
-        .size(with(density) { (img.w * k).toDp() }, with(density) { (img.h * k).toDp() })
-        .semantics {
-            contentDescription = text
-            liveRegion = LiveRegionMode.Polite
-        }) {
+        .size(with(density) { (img.w * k).toDp() }, with(density) { (img.h * k).toDp() })) {
         drawImage(bitmap, IntOffset.Zero, androidx.compose.ui.unit.IntSize(img.w, img.h), IntOffset.Zero,
             androidx.compose.ui.unit.IntSize((img.w * k).roundToInt(), (img.h * k).roundToInt()),
             filterQuality = androidx.compose.ui.graphics.FilterQuality.None)

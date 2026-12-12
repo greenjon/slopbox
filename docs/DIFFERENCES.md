@@ -444,18 +444,31 @@ Anything new goes here in the same change that introduces it.
   theme's touch regions remain.
 - **Theme-drawn list items (`%Lb`).** A status bar that draws list items
   with its labelled viewports draws Folkbox's list lines, as Rockbox's
-  skinned lists do. Differences: `%LT` and `%LI` give only the item's own
-  text and icon (a neighbour's, `%LT(-1)` and the like, gives nothing,
-  since a line doesn't know the others); a tiled list (`%Lb(…, tile)`)
-  has its items one to a line rather than in a grid; `%LR` is the item's
-  place in the list rather than its line on the screen; the `%LB` scroll
-  bar isn't drawn (Folkbox's own is). Items are drawn once, not redrawn
-  for scrolling text. `%Li` gives the icon Rockbox's matching
+  skinned lists do; as there, outside an item `%LT`, `%LI` and `%LN` give
+  the selected item's. Lines with more than one line of text or a value
+  (Track Info, Properties, bookmarks, Folkbox's lines with a second line)
+  are drawn the usual way, as Rockbox doesn't skin multi-line lists; so
+  are lines showing a value at the right, which Rockbox's lists don't
+  have. The main menu's Now Playing leaves out the track under it, so
+  it's one item, as in Rockbox. Differences: `%LT` and `%LI` give only the item's own (or the
+  selected item's) text and icon (a neighbour's, `%LT(-1)` and the like,
+  gives nothing, since a line doesn't know the others); a tiled list
+  (`%Lb(…, tile)`) has its items one to a line rather than in a grid;
+  `%LR` is the item's place in the list rather than its line on the
+  screen; the `%LB` scroll bar isn't drawn (Folkbox's own is). Items are
+  drawn once, not redrawn for scrolling text, and each starts from its
+  viewports' own colours: a `%Vf` or `%Vb` one item sets doesn't carry to
+  the next, as it can in Rockbox. Disabled lines aren't greyed. A `%Lb`
+  with no height (`-`) uses the list's line height; Rockbox draws no
+  items. TalkBack's focus and explore-by-touch use the lines as drawn,
+  however short (Android's usual 48 dp minimum touch area isn't applied
+  inside a theme). `%Li` gives the icon Rockbox's matching
   menu has, by screen. `%cs` gives the screen as Rockbox's nearest one.
 - **Theme-drawn Quick Screen (`%QT`).** A status bar with `%QT` draws the
   Quick Screen itself, as in Rockbox: Folkbox draws nothing over it, taps
   that miss the status bar's touch regions change items by where they land
-  on the theme's screen, and the wheel works as usual. An item with no
+  on the theme's screen (taps beside it do nothing), and the wheel works
+  as usual. An item with no
   setting reads "ERR", as in Rockbox. For TalkBack, the four items are
   still there, unseen, where Folkbox would draw them.
 - **Splashes and Yes/No in a theme.** Messages Rockbox shows as a splash
@@ -463,11 +476,14 @@ Anything new goes here in the same change that introduces it.
   front, they're Rockbox's splash box (the UI viewport's font and colours,
   bordered, centred; over the whole screen on the While Playing Screen),
   for two seconds or three and a half for longer ones, rather than until
-  the next screen update. A Yes/No question's message lines are the
+  the next screen update. Rockbox keeps a splash box from shrinking
+  between splashes on one screen; each of Folkbox's is its own size.
+  TalkBack reads the message. A Yes/No question's message lines are the
   theme's text too; Yes and No are list lines to tap, as elsewhere.
 - **Pitch and the Graphical EQ in a theme.** As in Rockbox, they turn the
   theme off: the whole theme screen, no status bar, title or backdrop, in
-  the Foreground and Background colours and the UI font. Back or the
+  the Foreground and Background colours and the UI font, and the status
+  bar's touch regions off. Back or the
   wheel's Menu leaves the EQ. Folkbox's extras stay, in the theme's
   colours: the EQ's step buttons, and each band's line being tappable.
   The pitch screen's small arrow icons aren't drawn.
@@ -609,8 +625,10 @@ Anything new goes here in the same change that introduces it.
     old prefixes (`&action` for `repeat_press`, `*` long press, `!` reverse
     bar, `^` allow while locked) are read as Rockbox before 3.8 did.
   - Radio and recording tags (`%tp`, `%Rp`, `%tf`, `%Tn` and the like) are
-    those of a player without them. `%VB` draws the viewport like any
-    other (Folkbox redraws the whole screen each time). Peak meters
+    those of a player without them. `%VB` viewports draw on the backdrop,
+    which later viewports' clears show, as in Rockbox; since Folkbox redraws
+    the whole screen each time, what they drew is gone from the backdrop
+    once they're hidden. Peak meters
     (`%pm`, `%pL`, `%pR`) and `%Vp` aren't drawn yet.
   - A-B and cue markers aren't drawn on `%pb` bars.
   - `%bv` (battery voltage) and `%bt` (battery time) show "?"; `%lh` (disk

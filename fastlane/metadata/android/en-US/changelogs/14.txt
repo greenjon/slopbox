@@ -1,0 +1,1 @@
+Rockbox's whole font pack is built in, so themes no longer need fonts downloaded separately. Many more published themes now load and draw correctly: Windows line endings, older touch-area settings, transparent and two-colour icons, gradient boxes, and theme settings that leave out file extensions.

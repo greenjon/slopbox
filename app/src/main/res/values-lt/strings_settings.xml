@@ -59,6 +59,8 @@
     <string name="settings_about_title">Apie Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Android muzikos grotuvas, sukurtas ant paties Rockbox kodekų, garso apdorojimo ir nuostatų.</string>
+    <string name="settings_about_website">Svetainė</string>
+    <string name="settings_about_donate">Paaukoti</string>
     <string name="settings_about_derivative">Folkbox yra Rockbox, atvirojo kodo skaitmeninių garso grotuvų programinės aparatinės įrangos (www.rockbox.org), išvestinis kūrinys (šakė). Jo nekūrė, nepatvirtino ir neprižiūri Rockbox projektas; prašome nepranešti jiems apie Folkbox problemas.</string>
     <string name="settings_about_maintainer">Prižiūrėtojas: %1$s\nŠaltinio kodas: %2$s</string>
     <string name="settings_about_built_on">Sukurta ant Rockbox šaltinio kodo revizijos %1$s. Rockbox autorių teises turi daugybė jo bendraautorių (žr. %2$s); jų autorių teisių pranešimai paliekami šaltinio kode.</string>

@@ -67,6 +67,9 @@
     <!-- %1$s is the version number -->
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">An Android music player built on Rockbox\'s own codecs, sound processing and settings.</string>
+    <!-- About Folkbox: list lines that open the website and the donation page -->
+    <string name="settings_about_website">Website</string>
+    <string name="settings_about_donate">Donate</string>
     <string name="settings_about_derivative">Folkbox is a derivative work (a fork) of Rockbox, the open source firmware for digital audio players (www.rockbox.org). It is not made, endorsed or supported by the Rockbox project; please don\'t report Folkbox problems to them.</string>
     <!-- %1$s is the maintainer name, %2$s the source code URL; keep the line break -->
     <string name="settings_about_maintainer">Maintainer: %1$s\nSource code: %2$s</string>

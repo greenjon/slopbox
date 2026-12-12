@@ -59,6 +59,8 @@
     <string name="settings_about_title">Giới thiệu Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Một trình phát nhạc Android xây dựng trên codec, xử lý âm thanh và cài đặt của chính Rockbox.</string>
+    <string name="settings_about_website">Trang web</string>
+    <string name="settings_about_donate">Ủng hộ</string>
     <string name="settings_about_derivative">Folkbox là một tác phẩm phái sinh (bản fork) của Rockbox, firmware mã nguồn mở cho máy nghe nhạc kỹ thuật số (www.rockbox.org). Dự án Rockbox không tạo ra, không chứng thực và không hỗ trợ Folkbox; vui lòng đừng báo lỗi của Folkbox cho họ.</string>
     <string name="settings_about_maintainer">Người duy trì: %1$s\nMã nguồn: %2$s</string>
     <string name="settings_about_built_on">Xây dựng trên bản mã nguồn Rockbox phiên bản %1$s. Rockbox thuộc bản quyền của nhiều người đóng góp (xem %2$s); thông báo bản quyền của họ được giữ trong mã nguồn.</string>

@@ -20,6 +20,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -79,11 +80,12 @@ fun MainMenu(controller: MediaController?, nav: Nav) {
     val hasRecent = remember(nav.stack.size) { llm.slop.folkbox.Bookmarks(ctx).hasRecent() }
     val playing = controller != null && controller.mediaItemCount > 0 &&
         controller.playbackState != Player.STATE_IDLE && controller.playbackState != Player.STATE_ENDED
+    // Rockbox's item_callback(): Recent Bookmarks only when there are some.
+    val ids = remember(nav.stack.size, hasRecent) { RootMenu.order(store).filter { it != "bookmarks" || hasRecent } }
     Column(Modifier.fillMaxSize()) {
         TitleBar("Folkbox", onBack = null)
-        for (id in remember(nav.stack.size) { RootMenu.order(store) }) {
-            // Rockbox's item_callback(): Recent Bookmarks only when there are some.
-            if (id == "bookmarks" && !hasRecent) continue
+        // A RockList, so it scrolls (with a scroll bar) when the screen is short, as with the click wheel below it.
+        RockList(Modifier.fillMaxSize()) { items(ids) { id ->
             val icon = when (id) {
                 "files", "plugins" -> G.TangoFolder
                 "database" -> G.TangoNote
@@ -106,7 +108,7 @@ fun MainMenu(controller: MediaController?, nav: Nav) {
                     "shortcuts" -> nav.push(Screen.Shortcuts)
                 }
             }
-        }
+        } }
     }
 }
 

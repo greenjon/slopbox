@@ -59,6 +59,8 @@
     <string name="settings_about_title">Tietoja: Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Android-musiikkisoitin, joka perustuu Rockboxin omiin koodekkeihin, äänenkäsittelyyn ja asetuksiin.</string>
+    <string name="settings_about_website">Verkkosivusto</string>
+    <string name="settings_about_donate">Lahjoita</string>
     <string name="settings_about_derivative">Folkbox on Rockboxin, avoimen lähdekoodin digitaalisten äänisoittimien laiteohjelmiston (www.rockbox.org), johdannaisteos (fork). Rockbox-projekti ei ole tehnyt, hyväksynyt tai tue sitä; älä ilmoita Folkboxin ongelmista heille.</string>
     <string name="settings_about_maintainer">Ylläpitäjä: %1$s\nLähdekoodi: %2$s</string>
     <string name="settings_about_built_on">Perustuu Rockboxin lähdekoodiversioon %1$s. Rockboxin tekijänoikeudet kuuluvat sen lukuisille kehittäjille (katso %2$s); heidän tekijänoikeusmerkintänsä säilytetään lähdekoodissa.</string>

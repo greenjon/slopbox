@@ -59,6 +59,8 @@
     <string name="settings_about_title">Despre Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Un player de muzică pentru Android construit pe codecurile, procesarea sunetului și setările Rockbox.</string>
+    <string name="settings_about_website">Site web</string>
+    <string name="settings_about_donate">Donează</string>
     <string name="settings_about_derivative">Folkbox este o lucrare derivată (un fork) a Rockbox, firmware-ul open source pentru playere audio digitale (www.rockbox.org). Nu este realizat, susținut sau sprijinit de proiectul Rockbox; vă rugăm să nu le raportați problemele Folkbox.</string>
     <string name="settings_about_maintainer">Întreținător: %1$s\nCod sursă: %2$s</string>
     <string name="settings_about_built_on">Construit pe revizia %1$s a codului sursă Rockbox. Drepturile de autor Rockbox aparțin numeroșilor săi contribuitori (vezi %2$s); notele privind drepturile de autor sunt păstrate în codul sursă.</string>

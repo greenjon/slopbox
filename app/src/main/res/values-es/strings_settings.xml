@@ -59,6 +59,8 @@
     <string name="settings_about_title">Acerca de Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Un reproductor de música para Android basado en los códecs, el procesamiento de sonido y los ajustes de Rockbox.</string>
+    <string name="settings_about_website">Sitio web</string>
+    <string name="settings_about_donate">Donar</string>
     <string name="settings_about_derivative">Folkbox es una obra derivada (un fork) de Rockbox, el firmware de código abierto para reproductores de audio digital (www.rockbox.org). No está creado, respaldado ni soportado por el proyecto Rockbox; por favor, no les informes de problemas de Folkbox.</string>
     <string name="settings_about_maintainer">Responsable: %1$s\nCódigo fuente: %2$s</string>
     <string name="settings_about_built_on">Basado en la revisión %1$s del código fuente de Rockbox. Rockbox tiene copyright de sus muchos colaboradores (consulta %2$s); sus avisos de copyright se conservan en el código fuente.</string>

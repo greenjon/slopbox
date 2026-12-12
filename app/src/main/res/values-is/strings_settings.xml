@@ -59,6 +59,8 @@
     <string name="settings_about_title">Um Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Tónlistarspilari fyrir Android, byggður á eigin afkóðurum, hljóðvinnslu og stillingum Rockbox.</string>
+    <string name="settings_about_website">Vefsíða</string>
+    <string name="settings_about_donate">Styrkja</string>
     <string name="settings_about_derivative">Folkbox er afleitt verk (fork) af Rockbox, opnum hugbúnaði fyrir stafræna hljóðspilara (www.rockbox.org). Rockbox-verkefnið gerði það ekki, mælir ekki með því og styður það ekki; vinsamlegast ekki tilkynna vandamál í Folkbox til þeirra.</string>
     <string name="settings_about_maintainer">Umsjónarmaður: %1$s\nFrumkóði: %2$s</string>
     <string name="settings_about_built_on">Byggt á útgáfu %1$s af frumkóða Rockbox. Rockbox er höfundarréttarvarið af fjölmörgum þátttakendum sínum (sjá %2$s); höfundarréttartilkynningar þeirra eru varðveittar í frumkóðanum.</string>

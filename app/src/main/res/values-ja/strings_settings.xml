@@ -59,6 +59,8 @@
     <string name="settings_about_title">Folkbox について</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Rockbox 独自のコーデック、サウンド処理、設定を基に作られた Android 用音楽プレーヤー。</string>
+    <string name="settings_about_website">ウェブサイト</string>
+    <string name="settings_about_donate">寄付</string>
     <string name="settings_about_derivative">Folkbox は、デジタルオーディオプレーヤー向けのオープンソースファームウェア Rockbox (www.rockbox.org) の派生作品 (フォーク) です。Rockbox プロジェクトによる制作・承認・サポートはありません。Folkbox の問題を同プロジェクトに報告しないでください。</string>
     <string name="settings_about_maintainer">メンテナー: %1$s\nソースコード: %2$s</string>
     <string name="settings_about_built_on">Rockbox ソースのリビジョン %1$s を基に構築。Rockbox の著作権は多くの貢献者に帰属します (%2$s を参照)。著作権表示はソースコードに保持されています。</string>

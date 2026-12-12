@@ -59,6 +59,8 @@
     <string name="settings_about_title">เกี่ยวกับ Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">เครื่องเล่นเพลงบน Android ที่สร้างบนตัวถอดรหัส การประมวลผลเสียง และการตั้งค่าของ Rockbox เอง</string>
+    <string name="settings_about_website">เว็บไซต์</string>
+    <string name="settings_about_donate">บริจาค</string>
     <string name="settings_about_derivative">Folkbox เป็นงานดัดแปลง (ฟอร์ก) ของ Rockbox ซึ่งเป็นเฟิร์มแวร์โอเพนซอร์สสำหรับเครื่องเล่นเสียงดิจิทัล (www.rockbox.org) ไม่ได้จัดทำ รับรอง หรือสนับสนุนโดยโครงการ Rockbox โปรดอย่ารายงานปัญหาของ Folkbox ไปยังโครงการนั้น</string>
     <string name="settings_about_maintainer">ผู้ดูแล: %1$s\nซอร์สโค้ด: %2$s</string>
     <string name="settings_about_built_on">สร้างบนซอร์ส Rockbox revision %1$s ลิขสิทธิ์ของ Rockbox เป็นของผู้ร่วมพัฒนาจำนวนมาก (ดู %2$s) และประกาศลิขสิทธิ์ของพวกเขายังคงอยู่ในซอร์สโค้ด</string>

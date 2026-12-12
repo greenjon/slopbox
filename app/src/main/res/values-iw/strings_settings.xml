@@ -59,6 +59,8 @@
     <string name="settings_about_title">אודות Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">נגן מוזיקה ל-Android שנבנה על הקודקים, עיבוד הצליל וההגדרות של Rockbox עצמו.</string>
+    <string name="settings_about_website">אתר</string>
+    <string name="settings_about_donate">תרומה</string>
     <string name="settings_about_derivative">Folkbox הוא יצירה נגזרת (פורק) של Rockbox, הקושחה בקוד פתוח לנגני שמע דיגיטליים (www.rockbox.org). הוא לא נוצר, לא אושר ולא נתמך על ידי פרויקט Rockbox; נא לא לדווח להם על בעיות ב-Folkbox.</string>
     <string name="settings_about_maintainer">מתחזק: %1$s\nקוד מקור: %2$s</string>
     <string name="settings_about_built_on">נבנה על גרסת קוד המקור %1$s של Rockbox. זכויות היוצרים ב-Rockbox שייכות לתורמים הרבים שלו (ראו %2$s); הודעות זכויות היוצרים שלהם נשמרות בקוד המקור.</string>

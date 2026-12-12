@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -41,6 +42,9 @@ import llm.slop.folkbox.SettingsStore
 /** Who maintains Folkbox, shown on the About screen and in the README. */
 const val MAINTAINER = "greenjon"
 const val SOURCE_URL = "https://github.com/greenjon/folkbox"
+/** Folkbox's website and the maintainer's donation page, linked from the About screen. */
+const val WEBSITE_URL = "https://folkbox.greenjon.com/"
+const val DONATE_URL = "https://paypal.me/greenjon"
 
 /** The main menu's System menu (Rockbox root_menu.c "system_menu", menus/main_menu.c info_menu). */
 @Composable
@@ -62,18 +66,23 @@ fun SystemMenu(nav: Nav) {
     // its logo above them.
     Column(Modifier.fillMaxSize()) {
         TitleBar(cat.str("LANG_SYSTEM"), onBack = { nav.pop() })
-        // Folkbox's logo, as a banner above the System entries. Decorative:
-        // the title bar already names the screen.
-        Image(
-            painterResource(R.drawable.folkbox_logo), contentDescription = null,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-            contentScale = ContentScale.FillWidth,
-        )
-        RockRow(tr(R.string.settings_info_title), icon = G.Cursor) { page = "info" }
-        RockRow(cat.str("LANG_CREDITS"), icon = G.Cursor) { page = "credits" }
-        RockRow(cat.str("LANG_RUNNING_TIME"), icon = G.Cursor) { page = "runtime" }
-        RockRow(cat.str("LANG_LEGAL_NOTICES"), icon = G.Cursor) { page = "legal" }
-        RockRow(tr(R.string.settings_about_title), icon = G.Cursor) { page = "about" }
+        // A RockList, so the lines scroll into view on a short screen.
+        RockList(Modifier.fillMaxSize()) {
+            // Folkbox's logo, as a banner above the System entries. Decorative:
+            // the title bar already names the screen.
+            item {
+                Image(
+                    painterResource(R.drawable.folkbox_logo), contentDescription = null,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                    contentScale = ContentScale.FillWidth,
+                )
+            }
+            item { RockRow(tr(R.string.settings_info_title), icon = G.Cursor) { page = "info" } }
+            item { RockRow(cat.str("LANG_CREDITS"), icon = G.Cursor) { page = "credits" } }
+            item { RockRow(cat.str("LANG_RUNNING_TIME"), icon = G.Cursor) { page = "runtime" } }
+            item { RockRow(cat.str("LANG_LEGAL_NOTICES"), icon = G.Cursor) { page = "legal" } }
+            item { RockRow(tr(R.string.settings_about_title), icon = G.Cursor) { page = "about" } }
+        }
     }
 }
 
@@ -88,9 +97,11 @@ private fun AboutScreen(onBack: () -> Unit) {
         runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: ""
     }
     val rev = remember { SettingsStore.get(ctx).catalog.rockboxRevision }
-    val paragraphs = listOf(
+    val intro = listOf(
         tr(R.string.settings_about_version, version),
         tr(R.string.settings_about_what),
+    )
+    val paragraphs = listOf(
         tr(R.string.settings_about_derivative),
         tr(R.string.settings_about_maintainer, MAINTAINER, SOURCE_URL),
         tr(R.string.settings_about_built_on, rev, llm.slop.folkbox.SettingsStore.get(ctx).catalog.str("LANG_CREDITS")),
@@ -100,11 +111,23 @@ private fun AboutScreen(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         TitleBar(tr(R.string.settings_about_title), onBack = onBack)
         RockList(Modifier.fillMaxSize()) {
-            items(paragraphs) { p ->
-                BasicText(p, Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp), style = Cabbie.body)
+            val para: LazyListScope.(List<String>) -> Unit = { ps ->
+                items(ps) { p ->
+                    BasicText(p, Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp), style = Cabbie.body)
+                }
             }
+            para(intro)
+            // The links are list lines, so the click wheel and TalkBack reach them like any other.
+            item { RockRow(tr(R.string.settings_about_website), sub = WEBSITE_URL.removePrefix("https://").removeSuffix("/")) { openUrl(ctx, WEBSITE_URL) } }
+            item { RockRow(tr(R.string.settings_about_donate), sub = DONATE_URL.removePrefix("https://")) { openUrl(ctx, DONATE_URL) } }
+            para(paragraphs)
         }
     }
+}
+
+/** Opens [url] in the browser; nothing happens when the phone has none. */
+private fun openUrl(ctx: android.content.Context, url: String) {
+    runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
 }
 
 /** Text files from the assets, one after another, line by line. */

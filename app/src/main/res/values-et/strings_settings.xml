@@ -59,6 +59,8 @@
     <string name="settings_about_title">Folkboxist</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Androidi muusikamängija, mis põhineb Rockboxi enda koodekitel, helitöötlusel ja seadetel.</string>
+    <string name="settings_about_website">Veebileht</string>
+    <string name="settings_about_donate">Anneta</string>
     <string name="settings_about_derivative">Folkbox on Rockboxi, digitaalsete helimängijate avatud lähtekoodiga püsivara (www.rockbox.org), tuletatud teos (fork). Rockboxi projekt ei ole seda loonud, heaks kiitnud ega toeta seda; palun ära teavita neile Folkboxi probleemidest.</string>
     <string name="settings_about_maintainer">Haldaja: %1$s\nLähtekood: %2$s</string>
     <string name="settings_about_built_on">Põhineb Rockboxi lähtekoodi versioonil %1$s. Rockboxi autoriõigused kuuluvad selle paljudele kaasautoritele (vt %2$s); nende autoriõiguse märked on lähtekoodis säilitatud.</string>

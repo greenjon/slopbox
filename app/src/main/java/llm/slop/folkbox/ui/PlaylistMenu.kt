@@ -18,6 +18,7 @@ package llm.slop.folkbox.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -102,37 +103,46 @@ fun PlayingNextMenu(
         return
     }
 
-    Column(Modifier.fillMaxSize()) {
+    // The lines as (text, icon, choice), shown in a RockList so they scroll on a short screen.
+    class Line(val text: String, val icon: G, val go: () -> Unit)
+    fun pick(id: String, icon: G, c: PlaylistChoice) = Line(str(id), icon, { go(c) })
+    val lines = buildList {
         if (inQueueMenu) {
-            TitleBar(str("LANG_QUEUE_MENU"), onBack = { inQueueMenu = false })
-            RockRow(str("LANG_QUEUE_FIRST"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_FIRST, true, false)) }
-            RockRow(str("LANG_QUEUE"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT, true, false)) }
-            if (shuffledOk) RockRow(str("LANG_QUEUE_SHUFFLED"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_SHUFFLED, true, false)) }
-            RockRow(str("LANG_QUEUE_LAST"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_LAST, true, false)) }
-            if (shuffledOk) RockRow(str("LANG_QUEUE_LAST_SHUFFLED"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_LAST_SHUFFLED, true, false)) }
-            return@Column
+            add(pick("LANG_QUEUE_FIRST", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_FIRST, true, false)))
+            add(pick("LANG_QUEUE", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT, true, false)))
+            if (shuffledOk) add(pick("LANG_QUEUE_SHUFFLED", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_SHUFFLED, true, false)))
+            add(pick("LANG_QUEUE_LAST", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_LAST, true, false)))
+            if (shuffledOk) add(pick("LANG_QUEUE_LAST_SHUFFLED", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_LAST_SHUFFLED, true, false)))
+            return@buildList
         }
-        TitleBar(title, onBack = onBack)
         if (playing) {
-            RockRow(str("LANG_PLAY_NEXT"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_FIRST, false, false)) }
-            RockRow(str("LANG_ADD"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT, false, false)) }
-            RockRow(str("LANG_PLAY_LAST"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_LAST, false, false)) }
+            add(pick("LANG_PLAY_NEXT", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_FIRST, false, false)))
+            add(pick("LANG_ADD", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT, false, false)))
+            add(pick("LANG_PLAY_LAST", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_LAST, false, false)))
             if (shuffledOk) {
-                RockRow(str("LANG_ADD_SHUFFLED"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_SHUFFLED, false, false)) }
-                RockRow(str("LANG_PLAY_LAST_SHUFFLED"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_LAST_SHUFFLED, false, false)) }
+                add(pick("LANG_ADD_SHUFFLED", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_SHUFFLED, false, false)))
+                add(pick("LANG_PLAY_LAST_SHUFFLED", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_LAST_SHUFFLED, false, false)))
             }
             if (queueMode == 1) {
-                RockRow(str("LANG_QUEUE_FIRST"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_FIRST, true, false)) }
-                RockRow(str("LANG_QUEUE"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT, true, false)) }
-                RockRow(str("LANG_QUEUE_LAST"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_LAST, true, false)) }
+                add(pick("LANG_QUEUE_FIRST", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_FIRST, true, false)))
+                add(pick("LANG_QUEUE", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT, true, false)))
+                add(pick("LANG_QUEUE_LAST", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_LAST, true, false)))
                 if (shuffledOk) {
-                    RockRow(str("LANG_QUEUE_SHUFFLED"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_SHUFFLED, true, false)) }
-                    RockRow(str("LANG_QUEUE_LAST_SHUFFLED"), icon = G.TangoNote) { go(PlaylistChoice(PLAYLIST_INSERT_LAST_SHUFFLED, true, false)) }
+                    add(pick("LANG_QUEUE_SHUFFLED", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_SHUFFLED, true, false)))
+                    add(pick("LANG_QUEUE_LAST_SHUFFLED", G.TangoNote, PlaylistChoice(PLAYLIST_INSERT_LAST_SHUFFLED, true, false)))
                 }
             }
-            if (queueMode == 2) RockRow(str("LANG_QUEUE_MENU"), icon = G.Config) { inQueueMenu = true }
+            if (queueMode == 2) add(Line(str("LANG_QUEUE_MENU"), G.Config) { inQueueMenu = true })
         }
-        RockRow(str("LANG_PLAY"), icon = G.Cursor) { go(PlaylistChoice(PLAYLIST_INSERT, false, true)) }
-        if (shuffledOk) RockRow(str("LANG_PLAY_SHUFFLED"), icon = G.Cursor) { go(PlaylistChoice(PLAYLIST_INSERT_LAST_SHUFFLED, false, true)) }
+        add(pick("LANG_PLAY", G.Cursor, PlaylistChoice(PLAYLIST_INSERT, false, true)))
+        if (shuffledOk) add(pick("LANG_PLAY_SHUFFLED", G.Cursor, PlaylistChoice(PLAYLIST_INSERT_LAST_SHUFFLED, false, true)))
+    }
+    Column(Modifier.fillMaxSize()) {
+        if (inQueueMenu) TitleBar(str("LANG_QUEUE_MENU"), onBack = { inQueueMenu = false })
+        else TitleBar(title, onBack = onBack)
+        // Keyed by the submenu, so the wheel cursor starts afresh in each.
+        RockList(Modifier.fillMaxSize(), cursorKey = inQueueMenu) {
+            items(lines) { l -> RockRow(l.text, icon = l.icon) { l.go() } }
+        }
     }
 }

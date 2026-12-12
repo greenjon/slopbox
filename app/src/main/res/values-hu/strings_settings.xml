@@ -59,6 +59,8 @@
     <string name="settings_about_title">A Folkbox névjegye</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Androidos zenelejátszó, amely a Rockbox saját kodekjeire, hangfeldolgozására és beállításaira épül.</string>
+    <string name="settings_about_website">Weboldal</string>
+    <string name="settings_about_donate">Adományozás</string>
     <string name="settings_about_derivative">A Folkbox a Rockbox, a digitális hanglejátszók nyílt forráskódú firmware-ének (www.rockbox.org) származékos munkája (fork). Nem a Rockbox projekt készítette, nem támogatja és nem hagyta jóvá; kérjük, a Folkbox hibáit ne nekik jelentse.</string>
     <string name="settings_about_maintainer">Karbantartó: %1$s\nForráskód: %2$s</string>
     <string name="settings_about_built_on">A Rockbox %1$s forráskód-változatára épül. A Rockbox szerzői jogai számos közreműködőjét illetik (lásd %2$s); szerzői jogi közleményeik megmaradnak a forráskódban.</string>

@@ -59,6 +59,8 @@
     <string name="settings_about_title">Om Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Ein musikkspelar for Android bygd på Rockbox sine eigne kodekar, lydbehandling og innstillingar.</string>
+    <string name="settings_about_website">Nettstad</string>
+    <string name="settings_about_donate">Doner</string>
     <string name="settings_about_derivative">Folkbox er eit avleidd verk (ein fork) av Rockbox, den opne fastvara for digitale lydspelarar (www.rockbox.org). Det er ikkje laga, godkjent eller støtta av Rockbox-prosjektet; ikkje rapporter problem med Folkbox til dei.</string>
     <string name="settings_about_maintainer">Vedlikehaldar: %1$s\nKjeldekode: %2$s</string>
     <string name="settings_about_built_on">Bygd på Rockbox-kjeldekoderevisjon %1$s. Opphavsretten til Rockbox tilhøyrer dei mange bidragsytarane (sjå %2$s); opphavsrettsmerknadene deira er behaldne i kjeldekoden.</string>

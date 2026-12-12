@@ -59,6 +59,8 @@
     <string name="settings_about_title">Pri Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Androida muzikludilo konstruita sur la propraj kodekoj, sontraktado kaj agordoj de Rockbox.</string>
+    <string name="settings_about_website">Retejo</string>
+    <string name="settings_about_donate">Donaci</string>
     <string name="settings_about_derivative">Folkbox estas derivita verko (disbranĉigo) de Rockbox, la malfermkoda firmvaro por ciferecaj sonludiloj (www.rockbox.org). Ĝi ne estas farita, aprobita aŭ subtenata de la projekto Rockbox; bonvolu ne raporti problemojn de Folkbox al ili.</string>
     <string name="settings_about_maintainer">Prizorganto: %1$s\nFontkodo: %2$s</string>
     <string name="settings_about_built_on">Konstruita sur la fontkoda revizio %1$s de Rockbox. La kopirajto de Rockbox apartenas al ĝiaj multaj kontribuintoj (vidu %2$s); iliaj kopirajtaj avizoj restas en la fontkodo.</string>

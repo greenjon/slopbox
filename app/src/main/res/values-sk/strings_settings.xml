@@ -59,6 +59,8 @@
     <string name="settings_about_title">O aplikácii Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Hudobný prehrávač pre Android postavený na kodekoch, spracovaní zvuku a nastaveniach z Rockboxu.</string>
+    <string name="settings_about_website">Webová stránka</string>
+    <string name="settings_about_donate">Darovať</string>
     <string name="settings_about_derivative">Folkbox je odvodené dielo (fork) Rockboxu, open source firmvéru pre digitálne audio prehrávače (www.rockbox.org). Projekt Rockbox ho nevytvoril, neschvaľuje ani nepodporuje; problémy so Folkbox mu prosím nehláste.</string>
     <string name="settings_about_maintainer">Správca: %1$s\nZdrojový kód: %2$s</string>
     <string name="settings_about_built_on">Postavené na zdrojovom kóde Rockboxu, revízia %1$s. Autorské práva k Rockboxu majú jeho početní prispievatelia (pozri %2$s); ich oznámenia o autorských právach sú zachované v zdrojovom kóde.</string>

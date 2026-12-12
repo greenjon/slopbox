@@ -59,6 +59,8 @@
     <string name="settings_about_title">O Folkboxu</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Glazbeni player za Android izgrađen na Rockboxovim kodecima, obradi zvuka i postavkama.</string>
+    <string name="settings_about_website">Web-stranica</string>
+    <string name="settings_about_donate">Doniraj</string>
     <string name="settings_about_derivative">Folkbox je izvedeno djelo (fork) Rockboxa, firmwarea otvorenog koda za digitalne audio playere (www.rockbox.org). Projekt Rockbox ga nije izradio, ne podupire ga niti pruža podršku za njega; molimo da im ne prijavljujete probleme sa Folkboxom.</string>
     <string name="settings_about_maintainer">Održavatelj: %1$s\nIzvorni kod: %2$s</string>
     <string name="settings_about_built_on">Izgrađeno na izvornom kodu Rockboxa, revizija %1$s. Autorska prava za Rockbox imaju njegovi brojni suradnici (vidi %2$s); njihove obavijesti o autorskim pravima sačuvane su u izvornom kodu.</string>

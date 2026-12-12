@@ -59,6 +59,8 @@
     <string name="settings_about_title">Folkbox के बारे में</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Rockbox के अपने कोडेक, साउंड प्रोसेसिंग और सेटिंग्स पर बना Android म्यूज़िक प्लेयर।</string>
+    <string name="settings_about_website">वेबसाइट</string>
+    <string name="settings_about_donate">दान करें</string>
     <string name="settings_about_derivative">Folkbox, डिजिटल ऑडियो प्लेयर के ओपन सोर्स फ़र्मवेयर Rockbox (www.rockbox.org) का व्युत्पन्न कार्य (फ़ोर्क) है। इसे Rockbox प्रोजेक्ट ने न बनाया है, न इसका समर्थन या सहयोग करता है; कृपया Folkbox की समस्याएँ उन्हें रिपोर्ट न करें।</string>
     <string name="settings_about_maintainer">रखरखावकर्ता: %1$s\nसोर्स कोड: %2$s</string>
     <string name="settings_about_built_on">Rockbox सोर्स रिविज़न %1$s पर बना। Rockbox का कॉपीराइट उसके अनेक योगदानकर्ताओं के पास है (%2$s देखें); उनके कॉपीराइट नोटिस सोर्स कोड में रखे गए हैं।</string>

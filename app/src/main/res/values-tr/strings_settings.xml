@@ -59,6 +59,8 @@
     <string name="settings_about_title">Folkbox Hakkında</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Rockbox\'ın kendi kodekleri, ses işleme ve ayarları üzerine kurulu bir Android müzik çalar.</string>
+    <string name="settings_about_website">Web sitesi</string>
+    <string name="settings_about_donate">Bağış yap</string>
     <string name="settings_about_derivative">Folkbox, dijital ses oynatıcıları için açık kaynaklı bellenim olan Rockbox\'ın (www.rockbox.org) türev çalışmasıdır (bir çatalıdır). Rockbox projesi tarafından yapılmamıştır, onaylanmamıştır ve desteklenmemektedir; lütfen Folkbox sorunlarını onlara bildirmeyin.</string>
     <string name="settings_about_maintainer">Bakımcı: %1$s\nKaynak kodu: %2$s</string>
     <string name="settings_about_built_on">Rockbox kaynak sürümü %1$s üzerine kuruludur. Rockbox\'ın telif hakkı birçok katkıda bulunana aittir (bkz. %2$s); telif hakkı bildirimleri kaynak kodunda korunmuştur.</string>

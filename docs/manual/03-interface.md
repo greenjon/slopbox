@@ -33,7 +33,8 @@ Folkbox opens on Rockbox's main menu:
 - **Playlists**: the Playlist Catalogue.
 - **Plugins** (see [Plugins](08-plugins.md)).
 - **System**: Folkbox Info (version, music folder, storage and battery),
-  Credits, Running Time, Legal Notices and About Folkbox.
+  Credits, Running Time, Legal Notices and About Folkbox (with links to
+  the Folkbox website and to a donation page).
 - **Shortcuts** (see [Shortcuts](#shortcuts)).
 
 The order of these, and which are shown, can be changed in *Settings › Main

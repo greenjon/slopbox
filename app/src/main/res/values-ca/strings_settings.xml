@@ -59,6 +59,8 @@
     <string name="settings_about_title">Quant a Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Un reproductor de música per a Android construït sobre els còdecs, el processament de so i les opcions del mateix Rockbox.</string>
+    <string name="settings_about_website">Lloc web</string>
+    <string name="settings_about_donate">Feu un donatiu</string>
     <string name="settings_about_derivative">Folkbox és una obra derivada (una bifurcació) de Rockbox, el programari lliure per a reproductors d\'àudio digitals (www.rockbox.org). No l\'ha fet, avalat ni donat suport el projecte Rockbox; no els comuniqueu els problemes de Folkbox.</string>
     <string name="settings_about_maintainer">Mantenidor: %1$s\nCodi font: %2$s</string>
     <string name="settings_about_built_on">Construït sobre la revisió %1$s del codi font de Rockbox. Rockbox té drets d\'autor dels seus molts col·laboradors (vegeu %2$s); els avisos de drets d\'autor es conserven al codi font.</string>

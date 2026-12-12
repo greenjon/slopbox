@@ -59,6 +59,8 @@
     <string name="settings_about_title">Σχετικά με το Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Ένα πρόγραμμα αναπαραγωγής μουσικής για Android, χτισμένο πάνω στους κωδικοποιητές, την επεξεργασία ήχου και τις ρυθμίσεις του ίδιου του Rockbox.</string>
+    <string name="settings_about_website">Ιστότοπος</string>
+    <string name="settings_about_donate">Δωρεά</string>
     <string name="settings_about_derivative">Το Folkbox είναι παράγωγο έργο (fork) του Rockbox, του λογισμικού ανοιχτού κώδικα για ψηφιακούς αναπαραγωγείς ήχου (www.rockbox.org). Δεν δημιουργείται, δεν εγκρίνεται και δεν υποστηρίζεται από το έργο Rockbox· παρακαλούμε μην αναφέρετε σε αυτούς προβλήματα του Folkbox.</string>
     <string name="settings_about_maintainer">Συντηρητής: %1$s\nΠηγαίος κώδικας: %2$s</string>
     <string name="settings_about_built_on">Χτισμένο πάνω στην αναθεώρηση %1$s του πηγαίου κώδικα του Rockbox. Τα πνευματικά δικαιώματα του Rockbox ανήκουν στους πολλούς συντελεστές του (βλ. %2$s)· οι σημειώσεις πνευματικών δικαιωμάτων τους διατηρούνται στον πηγαίο κώδικα.</string>

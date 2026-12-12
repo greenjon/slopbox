@@ -59,6 +59,8 @@
     <string name="settings_about_title">Å dfait di Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">On djouweu di musike po Android fwait avou les codecs, l\' traitmint do son et les apontiaedjes di Rockbox.</string>
+    <string name="settings_about_website">Waibe</string>
+    <string name="settings_about_donate">Diner</string>
     <string name="settings_about_derivative">Folkbox est ene ouve dérivêye (ene fork) di Rockbox, li fîrmware libe po les djouweus audio nombrikes (www.rockbox.org). Il n\' est nén fwait, aprovè ni sopoirté pa l\' projet Rockbox; ni lzî rapoirtez nén les problemes di Folkbox.</string>
     <string name="settings_about_maintainer">Mintneu: %1$s\nCode sourcê: %2$s</string>
     <string name="settings_about_built_on">Fwait so l\' révision %1$s do code sourcê di Rockbox. Rockbox est copyright di ses efants contribueus (vey %2$s); leus notes di copyright sont wårdêyes dins l\' code sourcê.</string>

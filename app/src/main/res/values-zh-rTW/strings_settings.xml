@@ -59,6 +59,8 @@
     <string name="settings_about_title">關於 Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">以 Rockbox 自有的解碼器、音效處理和設定為基礎建構的 Android 音樂播放器。</string>
+    <string name="settings_about_website">網站</string>
+    <string name="settings_about_donate">捐贈</string>
     <string name="settings_about_derivative">Folkbox 是 Rockbox（數位音訊播放器的開放原始碼韌體，www.rockbox.org）的衍生作品（分支）。它並非由 Rockbox 專案製作、認可或提供支援；請勿向其回報 Folkbox 的問題。</string>
     <string name="settings_about_maintainer">維護者：%1$s\n原始碼：%2$s</string>
     <string name="settings_about_built_on">基於 Rockbox 原始碼修訂版 %1$s 建構。Rockbox 的著作權屬於眾多貢獻者（請見%2$s）；其著作權聲明保留在原始碼中。</string>

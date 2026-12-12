@@ -59,6 +59,8 @@
     <string name="settings_about_title">Par Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Android mūzikas atskaņotājs, kas veidots uz Rockbox kodekiem, skaņas apstrādes un iestatījumiem.</string>
+    <string name="settings_about_website">Tīmekļa vietne</string>
+    <string name="settings_about_donate">Ziedot</string>
     <string name="settings_about_derivative">Folkbox ir Rockbox, atvērtā pirmkoda digitālo audio atskaņotāju programmaparatūras (www.rockbox.org), atvasināts darbs (fork). Rockbox projekts to nav izveidojis, apstiprinājis vai atbalsta; lūdzu, neziņojiet viņiem par Folkbox problēmām.</string>
     <string name="settings_about_maintainer">Uzturētājs: %1$s\nPirmkods: %2$s</string>
     <string name="settings_about_built_on">Veidots uz Rockbox pirmkoda, revīzija %1$s. Rockbox autortiesības pieder tā daudzajiem autoriem (skatiet %2$s); viņu autortiesību paziņojumi ir saglabāti pirmkodā.</string>

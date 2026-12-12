@@ -59,6 +59,8 @@
     <string name="settings_about_title">حول Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">مشغّل موسيقى لأندرويد مبني على برامج ترميز Rockbox ومعالجة الصوت والإعدادات الخاصة به.</string>
+    <string name="settings_about_website">الموقع</string>
+    <string name="settings_about_donate">تبرّع</string>
     <string name="settings_about_derivative">Folkbox عمل مشتق (نسخة متفرعة) من Rockbox، البرنامج الثابت مفتوح المصدر لمشغّلات الصوت الرقمية (www.rockbox.org). لم يصنعه مشروع Rockbox ولا يرعاه ولا يدعمه؛ يُرجى عدم إبلاغهم بمشاكل Folkbox.</string>
     <string name="settings_about_maintainer">المشرف على الصيانة: %1$s\nالشفرة المصدرية: %2$s</string>
     <string name="settings_about_built_on">مبني على نسخة الشفرة المصدرية %1$s من Rockbox. حقوق نشر Rockbox محفوظة لمساهميه الكثر (انظر %2$s)؛ وإشعارات حقوق نشرهم محفوظة في الشفرة المصدرية.</string>

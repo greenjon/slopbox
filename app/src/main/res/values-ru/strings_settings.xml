@@ -59,6 +59,8 @@
     <string name="settings_about_title">О Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
     <string name="settings_about_what">Музыкальный проигрыватель для Android на основе кодеков, обработки звука и настроек Rockbox.</string>
+    <string name="settings_about_website">Сайт</string>
+    <string name="settings_about_donate">Пожертвовать</string>
     <string name="settings_about_derivative">Folkbox — производная работа (форк) Rockbox, прошивки с открытым исходным кодом для цифровых аудиоплееров (www.rockbox.org). Она не создана, не одобрена и не поддерживается проектом Rockbox; пожалуйста, не сообщайте им о проблемах Folkbox.</string>
     <string name="settings_about_maintainer">Сопровождающий: %1$s\nИсходный код: %2$s</string>
     <string name="settings_about_built_on">Основано на исходном коде Rockbox, ревизия %1$s. Авторские права на Rockbox принадлежат его многочисленным участникам (см. %2$s); их уведомления об авторских правах сохранены в исходном коде.</string>

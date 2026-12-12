@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
@@ -241,18 +242,24 @@ private fun name(item: MediaItem?): String =
 
 // ---- Quick Screen ----------------------------------------------------------
 
-/** Rockbox's default Quick Screen: shuffle on the left, repeat on the right; tap to change. */
-/**
- * Rockbox's quick screen (apps/gui/quickscreen.c): the settings chosen as
- * "qs top", "qs left", "qs right" and "qs bottom" (default: Shuffle left,
- * Repeat right). With its touchscreen rule: a tap in the top, left, right or
- * bottom third changes that item (top and right to the next value, left and
- * bottom to the previous); a tap anywhere else leaves.
- */
+/** The quick screen's four settings ("qs top", "qs left", "qs right", "qs bottom"); null where there's none. */
+internal class QuickItems(
+    val top: llm.slop.folkbox.RbSetting?, val left: llm.slop.folkbox.RbSetting?,
+    val right: llm.slop.folkbox.RbSetting?, val bottom: llm.slop.folkbox.RbSetting?,
+) {
+    /**
+     * For a theme's %QT %Qt %QR %Qr %QB %Qb %QL %Ql (skin_tokens.c get_qs_token_value()): each
+     * item's name and value, keyed T, R, B, L; Rockbox shows "ERR" for an item with no setting.
+     */
+    fun tags(store: llm.slop.folkbox.SettingsStore): Map<Char, Pair<String, String>> =
+        mapOf('T' to top, 'R' to right, 'B' to bottom, 'L' to left).mapValues { (_, st) ->
+            if (st == null) "ERR" to "ERR" else st.title to st.label(store.int(st)).trim()
+        }
+}
+
+/** The quick screen's settings, as of now: the composition is redone when a setting changes. */
 @Composable
-fun QuickScreen(@Suppress("UNUSED_PARAMETER") controller: MediaController?, nav: Nav) {
-    val ctx = androidx.compose.ui.platform.LocalContext.current
-    val store = remember { llm.slop.folkbox.SettingsStore.get(ctx) }
+internal fun rememberQuickItems(store: llm.slop.folkbox.SettingsStore): QuickItems {
     var rev by remember { mutableIntStateOf(0) }
     androidx.compose.runtime.DisposableEffect(store) {
         val l: () -> Unit = { rev++ }
@@ -266,10 +273,29 @@ fun QuickScreen(@Suppress("UNUSED_PARAMETER") controller: MediaController?, nav:
         return store.catalog.byCfg[name]?.takeIf { it.quickscreenable }
     }
     @Suppress("UNUSED_EXPRESSION") rev
-    val top = item("qs top", "-")
-    val left = item("qs left", "shuffle")
-    val right = item("qs right", "repeat")
-    val bottom = item("qs bottom", "-")
+    return QuickItems(item("qs top", "-"), item("qs left", "shuffle"), item("qs right", "repeat"), item("qs bottom", "-"))
+}
+
+/**
+ * Rockbox's quick screen (apps/gui/quickscreen.c): the settings chosen as
+ * "qs top", "qs left", "qs right" and "qs bottom" (default: Shuffle left,
+ * Repeat right). With its touchscreen rule: a tap in the top, left, right or
+ * bottom third changes that item (top and right to the next value, left and
+ * bottom to the previous); a tap anywhere else leaves.
+ *
+ * A theme whose status bar has %QT draws it itself (quickscreen_set_skinned()):
+ * then this draws nothing, and takes the taps that miss the status bar's touch
+ * regions, by where they land on the LCD.
+ */
+@Composable
+fun QuickScreen(@Suppress("UNUSED_PARAMETER") controller: MediaController?, nav: Nav) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val store = remember { llm.slop.folkbox.SettingsStore.get(ctx) }
+    val qs = rememberQuickItems(store)
+    val top = qs.top
+    val left = qs.left
+    val right = qs.right
+    val bottom = qs.bottom
 
     // Rockbox option_select_next_val(): step through the values, wrapping
     // unless the setting says F_NO_WRAP.
@@ -284,6 +310,15 @@ fun QuickScreen(@Suppress("UNUSED_PARAMETER") controller: MediaController?, nav:
         if (labels[j].first != store.int(st)) haptics.tick()
         store.set(st, labels[j].first)
     }
+    // quickscreen_touchscreen_button(): a third of the way in from an edge, else leave.
+    fun tap(col: Int, row: Int) = when {
+        row == 0 && col == 1 -> step(top, false)
+        row == 2 && col == 1 -> step(bottom, true)
+        row == 1 && col == 0 -> step(left, true)
+        row == 1 && col == 2 -> step(right, false)
+        else -> nav.pop()
+    }
+    fun third(v: Float, size: Float) = when { v < size / 3f -> 0; v > 2 * size / 3f -> 2; else -> 1 }
 
     // The click wheel: Rockbox's Quick Screen keymap (button_context_quickscreen).
     WheelContext(RbContext.QUICKSCREEN) { a, _ ->
@@ -304,31 +339,35 @@ fun QuickScreen(@Suppress("UNUSED_PARAMETER") controller: MediaController?, nav:
         true
     }
 
+    val theme = LocalTheme.current
+    val skinned = theme?.sbs?.drawsQuickScreen == true
+    if (skinned) {
+        val onTap by androidx.compose.runtime.rememberUpdatedState { x: Float, y: Float ->
+            tap(third(x, theme!!.sbs.width.toFloat()), third(y, theme.sbs.height.toFloat()))
+        }
+        androidx.compose.runtime.DisposableEffect(theme) {
+            val l: (Float, Float) -> Unit = { x, y -> onTap(x, y) }
+            theme!!.lcdTap = l
+            onDispose { if (theme.lcdTap === l) theme.lcdTap = null }
+        }
+        // toggle_theme() clears the title: %Lt has none here.
+        androidx.compose.runtime.SideEffect { theme!!.title = "" }
+    }
+
     Column(Modifier.fillMaxSize()) {
-        TitleBar(tr(R.string.browse_quick_screen), onBack = { nav.pop() })
+        if (!skinned) TitleBar(tr(R.string.browse_quick_screen), onBack = { nav.pop() })
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()
-            .pointerInput(top, left, right, bottom) {
-                detectTapGestures { o ->
-                    val w = size.width; val h = size.height
-                    val col = when { o.x < w / 3f -> 0; o.x > 2 * w / 3f -> 2; else -> 1 }
-                    val row = when { o.y < h / 3f -> 0; o.y > 2 * h / 3f -> 2; else -> 1 }
-                    when {
-                        row == 0 && col == 1 -> step(top, false)
-                        row == 2 && col == 1 -> step(bottom, true)
-                        row == 1 && col == 0 -> step(left, true)
-                        row == 1 && col == 2 -> step(right, false)
-                        else -> nav.pop()
-                    }
-                }
-            }) {
+            .then(if (skinned) Modifier else Modifier.pointerInput(top, left, right, bottom) {
+                detectTapGestures { o -> tap(third(o.x, size.width.toFloat()), third(o.y, size.height.toFloat())) }
+            })) {
             Column(Modifier.fillMaxSize()) {
-                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { QsItem(top, top?.let { it.label(store.int(it)).trim() }) { step(top, false) } }
+                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { QsItem(top, store, skinned) { step(top, false) } }
                 Row(Modifier.fillMaxWidth().weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { QsItem(left, left?.let { it.label(store.int(it)).trim() }) { step(left, true) } }
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { QsItem(left, store, skinned) { step(left, true) } }
                     Box(Modifier.weight(1f))
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { QsItem(right, right?.let { it.label(store.int(it)).trim() }) { step(right, false) } }
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { QsItem(right, store, skinned) { step(right, false) } }
                 }
-                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { QsItem(bottom, bottom?.let { it.label(store.int(it)).trim() }) { step(bottom, true) } }
+                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { QsItem(bottom, store, skinned) { step(bottom, true) } }
             }
         }
     }
@@ -336,16 +375,26 @@ fun QuickScreen(@Suppress("UNUSED_PARAMETER") controller: MediaController?, nav:
 
 /**
  * One quick screen item: the setting's name and its value. The screen takes
- * taps by where they land; TalkBack gets [onStep] on the item itself.
+ * taps by where they land; TalkBack gets [onStep] on the item itself. When the
+ * theme draws the quick screen ([hidden]), the item is only there for TalkBack.
  */
 @Composable
-private fun QsItem(st: llm.slop.folkbox.RbSetting?, value: String?, onStep: () -> Unit) {
+private fun QsItem(st: llm.slop.folkbox.RbSetting?, store: llm.slop.folkbox.SettingsStore, hidden: Boolean, onStep: () -> Unit) {
     st ?: return
+    val value = st.label(store.int(st)).trim()
+    if (hidden) {
+        Box(Modifier.fillMaxSize().semantics {
+            role = Role.Button
+            contentDescription = "${st.title}, $value"
+            onClick { onStep(); true }
+        })
+        return
+    }
     Column(
         Modifier.semantics(mergeDescendants = true) { role = Role.Button; onClick { onStep(); true } },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         BasicText(st.title, style = Cabbie.body.copy(textAlign = TextAlign.Center))
-        BasicText(value ?: "", style = Cabbie.body.copy(color = Cabbie.SelTop, textAlign = TextAlign.Center))
+        BasicText(value, style = Cabbie.body.copy(color = Cabbie.SelTop, textAlign = TextAlign.Center))
     }
 }

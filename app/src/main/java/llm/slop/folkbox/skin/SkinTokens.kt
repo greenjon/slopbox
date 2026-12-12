@@ -71,6 +71,8 @@ data class SkinState(
     val listTitle: String = "",
     /** Its icon (%Li): Rockbox's enum themable_icons, -1 for none. */
     val titleIcon: Int = -1,
+    /** The quick screen's items for %QT %Qt ... : name to value, keyed T, R, B and L. */
+    val quick: Map<Char, Pair<String, String>> = emptyMap(),
     val now: Long = System.currentTimeMillis(),
 )
 
@@ -229,6 +231,11 @@ class SkinTokens(
             }
             "cs" -> return num(s.activity.toString(), s.activity, limit)
             "Lt" -> return TokenValue(s.listTitle.ifEmpty { null }, -1)
+            // get_qs_token_value(): the setting's name (%QT) or value (%Qt); "ERR" with none.
+            "QT", "Qt", "QR", "Qr", "QB", "Qb", "QL", "Ql" -> {
+                val q = s.quick[t[1].uppercaseChar()] ?: ("ERR" to "ERR")
+                return TokenValue(if (t[1].isUpperCase()) q.first else q.second, -1)
+            }
             // sb_set_title_text(): Icon_NOICON (-1) at 1, so the icon + 2.
             "Li" -> return num((s.titleIcon + 2).toString(), s.titleIcon + 2, limit)
             // The item's own text and icon; Folkbox's lists don't give a line its neighbours'.

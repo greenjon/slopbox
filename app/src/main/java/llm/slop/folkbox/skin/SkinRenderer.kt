@@ -67,6 +67,9 @@ class SkinRenderer(
         private set
     fun uiViewport(): Viewport? = skin.uiViewports[uiLabel]
 
+    /** Whether the screen draws in the UI viewport (a list does; a quick screen the status bar draws doesn't). */
+    var uiDrawn = true
+
     /** The %Lb last drawn (skinlist_set_cfg()): how lists draw their items; null, the usual way. */
     var listCfg: ListCfg? = null
         private set
@@ -240,7 +243,7 @@ class SkinRenderer(
         }
         scrollers.keys.retainAll(seenScrollers)
         // The list's clear_viewport() in the UI viewport, which the status bar itself never draws.
-        uiViewport()?.let { vp -> cv = vp; cvi = vps.indexOf(vp); clear(0, 0, vp.width, vp.height) }
+        if (uiDrawn) uiViewport()?.let { vp -> cv = vp; cvi = vps.indexOf(vp); clear(0, 0, vp.width, vp.height) }
     }
 
     private fun frame() {

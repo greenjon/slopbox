@@ -452,6 +452,12 @@ Anything new goes here in the same change that introduces it.
   bar isn't drawn (Folkbox's own is). Items are drawn once, not redrawn
   for scrolling text. `%Li` gives the icon Rockbox's matching
   menu has, by screen. `%cs` gives the screen as Rockbox's nearest one.
+- **Theme-drawn Quick Screen (`%QT`).** A status bar with `%QT` draws the
+  Quick Screen itself, as in Rockbox: Folkbox draws nothing over it, taps
+  that miss the status bar's touch regions change items by where they land
+  on the theme's screen, and the wheel works as usual. An item with no
+  setting reads "ERR", as in Rockbox. For TalkBack, the four items are
+  still there, unseen, where Folkbox would draw them.
 - **Theme packages.** Theme Settings › Browse Theme Files › Install Theme
   Package… takes a Rockbox theme `.zip` and unpacks its `.rockbox/` folder
   into the app's own storage, keeping Rockbox's paths (`/.rockbox/wps/…`).

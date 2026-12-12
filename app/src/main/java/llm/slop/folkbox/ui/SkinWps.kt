@@ -156,6 +156,7 @@ internal fun SkinWps(
 /**
  * [renderer]'s skin on its virtual LCD, redrawn every frame from [state]: see [SkinWps].
  * [under]: a status bar drawn with it (see [SkinRenderer.under]). [afterRender]: after each frame.
+ * [onMiss]: a tap or hold on no touch region, at that LCD point (Rockbox's ACTION_TOUCHSCREEN).
  */
 @Composable
 internal fun SkinView(
@@ -166,6 +167,7 @@ internal fun SkinView(
     fallback: Modifier,
     under: SkinRenderer? = null,
     afterRender: () -> Unit = {},
+    onMiss: ((x: Float, y: Float) -> Unit)? = null,
     onTouch: (action: String, region: TouchRegion, touch: SkinTouch, fraction: Float) -> Unit,
 ) {
     val ctx = LocalContext.current
@@ -177,6 +179,7 @@ internal fun SkinView(
     val current by rememberUpdatedState(state)
     val sbs by rememberUpdatedState(under)
     val after by rememberUpdatedState(afterRender)
+    val miss by rememberUpdatedState(onMiss)
 
     // The art, scaled to fit %Cl's box as Rockbox does when it loads it.
     val scaledArt = remember(art, skin) {
@@ -223,7 +226,7 @@ internal fun SkinView(
     }
 
     val bg = Color(0xFF000000.toInt() or skin.viewports[0].baseBg)
-    val touch = if (skin.touch.isEmpty()) fallback else Modifier.pointerInput(skin) {
+    val touch = if (skin.touch.isEmpty() && onMiss == null) fallback else Modifier.pointerInput(skin) {
         val longMs = viewConfiguration.longPressTimeoutMillis
         awaitEachGesture {
             val down = awaitFirstDown()
@@ -264,12 +267,13 @@ internal fun SkinView(
                     // Rockbox ACTION_TOUCH_SOFTLOCK: the skin's own touch lock (%mh shows it).
                     if (it.action == "lock") renderer.tokens.touchLocked = !renderer.tokens.touchLocked
                     else onTouch(it.action, it, SkinTouch.TAP, 0f)
-                }
+                } ?: miss?.invoke(lx, ly)
                 return@awaitEachGesture
             }
             val held = live.firstOrNull { it.press != "press" && it.bar == null && hit(it, lx, ly, false) }
             if (held == null) {
                 // Held past a tap with no hold region: wait for the release.
+                miss?.invoke(lx, ly)
                 while (awaitPointerEvent().changes.any { it.id == down.id && it.pressed }) Unit
                 return@awaitEachGesture
             }

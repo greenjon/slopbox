@@ -126,6 +126,8 @@ class Skin(
     val sbOnWps: Boolean? = null,
     /** %Lt: the status bar draws the list title, so the screens don't (sb_skin_has_title()). */
     val hasTitle: Boolean = false,
+    /** %QT: the status bar draws the quick screen, so the screen doesn't (quickscreen_set_skinned()). */
+    val drawsQuickScreen: Boolean = false,
 ) {
     companion object {
         /** Rockbox VP_DEFAULT_LABEL_STRING. */
@@ -179,6 +181,7 @@ object SkinLoader {
         "rp", "rr", "s", "t", "we", "wd", "Tp", "Tl", "T", "cs", "ss", "St", "Sx", "Sr", "Sp", "Ss",
         "V", "Vl", "Vi", "Vd", "Vf", "Vb", "Vs", "Vg", "Fl", "Cl", "Cd", "C", "xf", "rg", "vs", "vg", "vl",
         "pn", "bs", "ra", "dr", "VB", "VI", "Lt", "Li", "wi", "Lb", "LT", "LI", "LN", "Lc", "LR", "LC",
+        "QT", "Qt", "QR", "Qr", "QB", "Qb", "QL", "Ql",
         // A phone has no radio and Folkbox doesn't record: these are Rockbox's on a player without them.
         "tp", "Rp", "tt", "tm", "ts", "tf", "tr", "Ti", "Tn", "ty", "tz",
     )
@@ -240,6 +243,7 @@ object SkinLoader {
         var art: AlbumArt? = null
         var sbOnWps: Boolean? = null
         var hasTitle = false
+        var drawsQuickScreen = false
         lateinit var cur: Viewport
 
         fun findImage(label: String) = images.firstOrNull { it.label == label }
@@ -307,6 +311,7 @@ object SkinLoader {
                 // Only when the skin starts in the default viewport (skin_parser.c parse_statusbar_tags()).
                 "we", "wd" -> if (viewports.first().isDefault) sbOnWps = t == "we"
                 "Lt" -> hasTitle = true
+                "QT" -> drawsQuickScreen = true
                 // parse_listitemviewport(), parse_listitem().
                 "Lb" -> data[n] = ListCfg(p[0].str ?: "", if (p.size > 1 && !p[1].isDefault) p[1].num else -1,
                     if (p.size > 2 && !p[2].isDefault) p[2].num else -1, p.size > 3 && p[3].str == "tile")
@@ -473,7 +478,7 @@ object SkinLoader {
             }
         }
         val ui = viewports.filter { it.neverVisible }.associateBy { it.label ?: Skin.UI_DEFAULT }
-        return Skin(lw, lh, viewports, images, backdrop, art, touch, data, unsupported, uiFont, sysFont, ui, sbOnWps, hasTitle)
+        return Skin(lw, lh, viewports, images, backdrop, art, touch, data, unsupported, uiFont, sysFont, ui, sbOnWps, hasTitle, drawsQuickScreen)
     }
 
     val TOUCH_ACTIONS = setOf("none", "lock", "prev", "next", "hotkey", "select", "menu", "cancel", "contextmenu",

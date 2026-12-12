@@ -70,6 +70,8 @@ internal class Theme(
      * bar's tokens (the same state; both draw on the main thread).
      */
     val items = SkinRenderer(sbs, renderer.tokens)
+    /** The screen's handler for taps on the LCD that miss the status bar's touch regions. */
+    var lcdTap: ((x: Float, y: Float) -> Unit)? = null
     /** The UI viewport's colours as of the last frame. */
     var uiColours by mutableStateOf(sbs.viewports[0].baseFg to sbs.viewports[0].baseBg)
 
@@ -227,7 +229,13 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
     val ctx = LocalContext.current
     val pb = rememberPlayback(controller)
     theme.titleIcon = titleIconOf(nav.top)
-    val state = pb.skinState(ctx).copy(activity = activityOf(nav.top), listTitle = theme.title, titleIcon = theme.titleIcon)
+    val store = remember { SettingsStore.get(ctx) }
+    val quick = if (theme.sbs.drawsQuickScreen) rememberQuickItems(store).tags(store) else emptyMap()
+    val state = pb.skinState(ctx).copy(activity = activityOf(nav.top), listTitle = theme.title, titleIcon = theme.titleIcon,
+        quick = quick)
+    // A quick screen the status bar draws leaves the UI viewport to it.
+    val uiDrawn = !(theme.sbs.drawsQuickScreen && nav.top == Screen.QuickScreen)
+    androidx.compose.runtime.SideEffect { theme.renderer.uiDrawn = uiDrawn }
     val wpsShown = nav.top == Screen.NowPlaying && pb.s.count > 0
     CompositionLocalProvider(LocalTheme provides theme, LocalPlayback provides pb) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -237,7 +245,7 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
                     theme.ui = ui
                     theme.uiColours = ui?.let { theme.renderer.colours(it) } ?: theme.uiColours
                     theme.listCfg = theme.renderer.listCfg
-                }) { action, region, touch, f ->
+                }, onMiss = { x, y -> theme.lcdTap?.invoke(x, y) }) { action, region, touch, f ->
                 when (action) {
                     "progressbar" -> if (touch == SkinTouch.RELEASE && pb.s.durationMs > 0)
                         controller?.seekTo((f * pb.s.durationMs).toLong())

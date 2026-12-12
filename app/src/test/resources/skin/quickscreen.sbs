@@ -1,0 +1,5 @@
+# A status bar that draws the quick screen itself (%QT): the left item's name and value.
+%V(0,0,-,10,1)
+%QL: %Ql
+%Vi(-,0,10,-,50,1)
+%?cs<|||||||||%QT>

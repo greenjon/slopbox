@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">בלי עטיפה; השיר, הסרגל, דילוג והשמעה</string>
     <string name="playback_layout_rater">מדרג</string>
     <string name="playback_layout_rater_about">מינימלי, עם מקשים למתן 1 עד 5 כוכבים לשיר</string>
+    <string name="playback_layout_skin_about">מעטפת Rockbox, מצוירת כמו בנגן</string>
+    <string name="playback_skin_error">לא ניתן לטעון את %1$s (שורה %2$d): %3$s</string>
+    <string name="playback_skin">מעטפת מסך בזמן נגינה</string>
     <string name="playback_sort_artist">אמן</string>
     <string name="playback_sort_album_artist">אמן האלבום</string>
     <string name="playback_sort_album">אלבום</string>

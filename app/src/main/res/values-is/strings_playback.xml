@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Ekkert umslag; lagið, stikan, sleppa og spila</string>
     <string name="playback_layout_rater">Mat</string>
     <string name="playback_layout_rater_about">Lágmark, með tökkum til að gefa laginu 1 til 5 stjörnur</string>
+    <string name="playback_layout_skin_about">Rockbox-skinn, teiknað eins og í spilara</string>
+    <string name="playback_skin_error">Gat ekki hlaðið %1$s (lína %2$d): %3$s</string>
+    <string name="playback_skin">Skinn spilunarskjásins</string>
     <string name="playback_sort_artist">Listamaður</string>
     <string name="playback_sort_album_artist">Listamaður plötu</string>
     <string name="playback_sort_album">Hljómplata</string>

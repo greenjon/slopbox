@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Telefoni keel</string>
     <string name="settings_language_not_in_rockbox">Rockboxil seda pole: inglise</string>
     <string name="settings_other_theme_file">Muu teemafail…</string>
+    <string name="settings_install_theme">Installi teemapakett…</string>
+    <string name="settings_installing_theme">Installimine…</string>
+    <string name="settings_theme_installed">Installitud: %1$s</string>
+    <string name="settings_theme_install_failed">%1$s ei installitud</string>
+    <string name="settings_delete_theme">Kustuta teema</string>
+    <string name="settings_theme_deleted">Kustutatud: %1$s</string>
     <string name="settings_info_title">Folkboxi info</string>
     <string name="settings_about_title">Folkboxist</string>
     <string name="settings_about_version">Folkbox %1$s</string>

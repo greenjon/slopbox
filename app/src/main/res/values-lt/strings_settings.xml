@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Telefono kalba</string>
     <string name="settings_language_not_in_rockbox">Rockbox neturi: anglų</string>
     <string name="settings_other_theme_file">Kitas temos failas…</string>
+    <string name="settings_install_theme">Įdiegti temos paketą…</string>
+    <string name="settings_installing_theme">Diegiama…</string>
+    <string name="settings_theme_installed">Įdiegta: %1$s</string>
+    <string name="settings_theme_install_failed">%1$s neįdiegta</string>
+    <string name="settings_delete_theme">Ištrinti temą</string>
+    <string name="settings_theme_deleted">Ištrinta: %1$s</string>
     <string name="settings_info_title">Folkbox informacija</string>
     <string name="settings_about_title">Apie Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

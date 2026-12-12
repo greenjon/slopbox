@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Borító nélkül; a szám, a sáv, ugrás és lejátszás</string>
     <string name="playback_layout_rater">Értékelő</string>
     <string name="playback_layout_rater_about">Minimális, billentyűkkel a számok 1-5 csillagos értékeléséhez</string>
+    <string name="playback_layout_skin_about">Rockbox-skin, úgy rajzolva, mint egy lejátszón</string>
+    <string name="playback_skin_error">Nem sikerült betölteni: %1$s (%2$d. sor): %3$s</string>
+    <string name="playback_skin">A lejátszási képernyő skinje</string>
     <string name="playback_sort_artist">Előadó</string>
     <string name="playback_sort_album_artist">Album előadója</string>
     <string name="playback_sort_album">Album</string>

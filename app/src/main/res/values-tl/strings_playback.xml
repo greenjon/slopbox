@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Walang art; ang track, ang bar, laktaw at play</string>
     <string name="playback_layout_rater">Rater</string>
     <string name="playback_layout_rater_about">Minimal, na may mga key para bigyan ang track ng 1 hanggang 5 bituin</string>
+    <string name="playback_layout_skin_about">Rockbox skin, iginuhit na parang sa player</string>
+    <string name="playback_skin_error">Hindi ma-load ang %1$s (linya %2$d): %3$s</string>
+    <string name="playback_skin">Skin ng screen ng pag-play</string>
     <string name="playback_sort_artist">Artist</string>
     <string name="playback_sort_album_artist">Album Artist</string>
     <string name="playback_sort_album">Album</string>

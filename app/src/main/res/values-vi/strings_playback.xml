@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Không có ảnh; chỉ có bài hát, thanh tiến trình, chuyển bài và phát</string>
     <string name="playback_layout_rater">Chấm điểm</string>
     <string name="playback_layout_rater_about">Tối giản, kèm phím chấm bài từ 1 đến 5 sao</string>
+    <string name="playback_layout_skin_about">Skin Rockbox, vẽ như trên máy nghe nhạc</string>
+    <string name="playback_skin_error">Không tải được %1$s (dòng %2$d): %3$s</string>
+    <string name="playback_skin">Skin Màn hình Đang Phát</string>
     <string name="playback_sort_artist">Nghệ sĩ</string>
     <string name="playback_sort_album_artist">Nghệ sĩ album</string>
     <string name="playback_sort_album">Album</string>

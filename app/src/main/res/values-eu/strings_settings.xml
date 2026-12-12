@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Telefonoaren hizkuntza</string>
     <string name="settings_language_not_in_rockbox">Rockbox-ek ez duena: ingelesa</string>
     <string name="settings_other_theme_file">Beste gai fitxategi bat…</string>
+    <string name="settings_install_theme">Instalatu gai-paketea…</string>
+    <string name="settings_installing_theme">Instalatzen…</string>
+    <string name="settings_theme_installed">%1$s instalatu da</string>
+    <string name="settings_theme_install_failed">%1$s ez da instalatu</string>
+    <string name="settings_delete_theme">Ezabatu gaia</string>
+    <string name="settings_theme_deleted">%1$s ezabatu da</string>
     <string name="settings_info_title">Folkbox Informazioa</string>
     <string name="settings_about_title">Folkbox-i buruz</string>
     <string name="settings_about_version">Folkbox %1$s</string>

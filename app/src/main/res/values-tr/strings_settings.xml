@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Telefonun dili</string>
     <string name="settings_language_not_in_rockbox">Rockbox\'ta yok: İngilizce</string>
     <string name="settings_other_theme_file">Başka tema dosyası…</string>
+    <string name="settings_install_theme">Tema paketi yükle…</string>
+    <string name="settings_installing_theme">Yükleniyor…</string>
+    <string name="settings_theme_installed">%1$s yüklendi</string>
+    <string name="settings_theme_install_failed">%1$s yüklenmedi</string>
+    <string name="settings_delete_theme">Temayı sil</string>
+    <string name="settings_theme_deleted">%1$s silindi</string>
     <string name="settings_info_title">Folkbox Bilgisi</string>
     <string name="settings_about_title">Folkbox Hakkında</string>
     <string name="settings_about_version">Folkbox %1$s</string>

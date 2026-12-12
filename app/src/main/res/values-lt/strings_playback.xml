@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Be viršelio; takelis, juosta, praleidimas ir grojimas</string>
     <string name="playback_layout_rater">Vertintojas</string>
     <string name="playback_layout_rater_about">Minimalus, su klavišais takeliui įvertinti 1–5 žvaigždutėmis</string>
+    <string name="playback_layout_skin_about">Rockbox apvalkalas, nupieštas kaip grotuve</string>
+    <string name="playback_skin_error">Nepavyko įkelti %1$s (%2$d eilutė): %3$s</string>
+    <string name="playback_skin">Atkūrimo ekrano apvalkalas</string>
     <string name="playback_sort_artist">Autorius</string>
     <string name="playback_sort_album_artist">Albumo autorius</string>
     <string name="playback_sort_album">Albumas</string>

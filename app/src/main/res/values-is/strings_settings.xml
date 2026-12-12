@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Tungumál símans</string>
     <string name="settings_language_not_in_rockbox">Ekki í Rockbox: enska</string>
     <string name="settings_other_theme_file">Önnur þemaskrá…</string>
+    <string name="settings_install_theme">Setja upp þemapakka…</string>
+    <string name="settings_installing_theme">Set upp…</string>
+    <string name="settings_theme_installed">%1$s sett upp</string>
+    <string name="settings_theme_install_failed">%1$s var ekki sett upp</string>
+    <string name="settings_delete_theme">Eyða þema</string>
+    <string name="settings_theme_deleted">%1$s eytt</string>
     <string name="settings_info_title">Upplýsingar um Folkbox</string>
     <string name="settings_about_title">Um Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

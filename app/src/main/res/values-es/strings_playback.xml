@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Sin carátula; la pista, la barra, saltar y reproducir</string>
     <string name="playback_layout_rater">Valorador</string>
     <string name="playback_layout_rater_about">Mínimo, con teclas para dar de 1 a 5 estrellas a la pista</string>
+    <string name="playback_layout_skin_about">Skin de Rockbox, dibujado como en un reproductor</string>
+    <string name="playback_skin_error">No se pudo cargar %1$s (línea %2$d): %3$s</string>
+    <string name="playback_skin">Skin de la pantalla de reproducción</string>
     <string name="playback_sort_artist">Artista</string>
     <string name="playback_sort_album_artist">Artista del Álbum</string>
     <string name="playback_sort_album">Álbum</string>

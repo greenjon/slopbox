@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Jezik telefona</string>
     <string name="settings_language_not_in_rockbox">Rockbox ga nima: angleščina</string>
     <string name="settings_other_theme_file">Druga datoteka teme…</string>
+    <string name="settings_install_theme">Namesti paket teme…</string>
+    <string name="settings_installing_theme">Nameščanje…</string>
+    <string name="settings_theme_installed">Nameščeno: %1$s</string>
+    <string name="settings_theme_install_failed">%1$s ni bil nameščen</string>
+    <string name="settings_delete_theme">Izbriši temo</string>
+    <string name="settings_theme_deleted">Izbrisano: %1$s</string>
     <string name="settings_info_title">Podatki o Folkbox</string>
     <string name="settings_about_title">O Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

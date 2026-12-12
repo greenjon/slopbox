@@ -49,6 +49,12 @@
     <string name="settings_phone_language">手机语言</string>
     <string name="settings_language_not_in_rockbox">Rockbox 没有的语言：英语</string>
     <string name="settings_other_theme_file">其他主题文件…</string>
+    <string name="settings_install_theme">安装主题包…</string>
+    <string name="settings_installing_theme">正在安装…</string>
+    <string name="settings_theme_installed">已安装 %1$s</string>
+    <string name="settings_theme_install_failed">未能安装 %1$s</string>
+    <string name="settings_delete_theme">删除主题</string>
+    <string name="settings_theme_deleted">已删除 %1$s</string>
     <string name="settings_info_title">Folkbox 信息</string>
     <string name="settings_about_title">关于 Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

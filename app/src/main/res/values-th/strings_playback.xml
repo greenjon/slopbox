@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">ไม่มีภาพ มีแค่เพลง แถบเวลา ข้าม และเล่น</string>
     <string name="playback_layout_rater">ให้คะแนน</string>
     <string name="playback_layout_rater_about">แบบมินิมอล พร้อมปุ่มให้ดาว 1 ถึง 5 ดวงแก่เพลง</string>
+    <string name="playback_layout_skin_about">สกินของ Rockbox วาดเหมือนบนเครื่องเล่น</string>
+    <string name="playback_skin_error">โหลด %1$s ไม่ได้ (บรรทัด %2$d): %3$s</string>
+    <string name="playback_skin">สกินหน้าจอขณะเล่น</string>
     <string name="playback_sort_artist">นักร้อง</string>
     <string name="playback_sort_album_artist">ศิลปิน</string>
     <string name="playback_sort_album">อัลบัม</string>

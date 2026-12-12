@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Lingaedje do télé</string>
     <string name="settings_language_not_in_rockbox">Rockbox n\' l\' a nén: inglès</string>
     <string name="settings_other_theme_file">Ôte fitchî di tinme…</string>
+    <string name="settings_install_theme">Astaler on pacaedje di tinme…</string>
+    <string name="settings_installing_theme">Astalaedje…</string>
+    <string name="settings_theme_installed">%1$s astalé</string>
+    <string name="settings_theme_install_failed">%1$s n\'a nén stî astalé</string>
+    <string name="settings_delete_theme">Disfacer l\'tinme</string>
+    <string name="settings_theme_deleted">%1$s disfacé</string>
     <string name="settings_info_title">Infôrmåcions so Folkbox</string>
     <string name="settings_about_title">Å dfait di Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

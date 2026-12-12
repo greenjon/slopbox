@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Ei kansikuvaa; kappale, palkki, ohitus ja toisto</string>
     <string name="playback_layout_rater">Arvostelu</string>
     <string name="playback_layout_rater_about">Minimaalinen, painikkeilla joilla kappaleelle voi antaa 1–5 tähteä</string>
+    <string name="playback_layout_skin_about">Rockbox-ulkoasu, piirretty kuten soittimessa</string>
+    <string name="playback_skin_error">Tiedostoa %1$s ei voitu ladata (rivi %2$d): %3$s</string>
+    <string name="playback_skin">Soittonäytön ulkoasu</string>
     <string name="playback_sort_artist">Esittäjä</string>
     <string name="playback_sort_album_artist">Albumin esittäjä</string>
     <string name="playback_sort_album">Albumi</string>

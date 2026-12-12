@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Idioma do telemóvel</string>
     <string name="settings_language_not_in_rockbox">Não existe no Rockbox: Inglês</string>
     <string name="settings_other_theme_file">Outro ficheiro de tema…</string>
+    <string name="settings_install_theme">Instalar pacote de tema…</string>
+    <string name="settings_installing_theme">A instalar…</string>
+    <string name="settings_theme_installed">%1$s instalado</string>
+    <string name="settings_theme_install_failed">%1$s não foi instalado</string>
+    <string name="settings_delete_theme">Eliminar tema</string>
+    <string name="settings_theme_deleted">%1$s eliminado</string>
     <string name="settings_info_title">Informação do Folkbox</string>
     <string name="settings_about_title">Acerca do Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

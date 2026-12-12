@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Jazyk telefónu</string>
     <string name="settings_language_not_in_rockbox">Rockbox ho nemá: angličtina</string>
     <string name="settings_other_theme_file">Iný súbor motívu…</string>
+    <string name="settings_install_theme">Inštalovať balík motívu…</string>
+    <string name="settings_installing_theme">Inštaluje sa…</string>
+    <string name="settings_theme_installed">Nainštalované: %1$s</string>
+    <string name="settings_theme_install_failed">%1$s sa nenainštaloval</string>
+    <string name="settings_delete_theme">Vymazať motív</string>
+    <string name="settings_theme_deleted">Vymazané: %1$s</string>
     <string name="settings_info_title">Informácie o Folkbox</string>
     <string name="settings_about_title">O aplikácii Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

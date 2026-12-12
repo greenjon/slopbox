@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Bez omota; pjesma, traka, preskakanje i sviranje</string>
     <string name="playback_layout_rater">Ocjenjivač</string>
     <string name="playback_layout_rater_about">Minimalno, s tipkama za ocjenu pjesme od 1 do 5 zvjezdica</string>
+    <string name="playback_layout_skin_about">Rockbox skin, nacrtan kao na playeru</string>
+    <string name="playback_skin_error">Nije moguće učitati %1$s (redak %2$d): %3$s</string>
+    <string name="playback_skin">Skin ekrana sviranja</string>
     <string name="playback_sort_artist">Izvođač</string>
     <string name="playback_sort_album_artist">Izvođač albuma</string>
     <string name="playback_sort_album">Album</string>

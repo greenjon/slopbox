@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Ngôn ngữ của điện thoại</string>
     <string name="settings_language_not_in_rockbox">Rockbox không có: Tiếng Anh</string>
     <string name="settings_other_theme_file">Tệp giao diện khác…</string>
+    <string name="settings_install_theme">Cài đặt gói giao diện…</string>
+    <string name="settings_installing_theme">Đang cài đặt…</string>
+    <string name="settings_theme_installed">Đã cài đặt %1$s</string>
+    <string name="settings_theme_install_failed">Chưa cài đặt được %1$s</string>
+    <string name="settings_delete_theme">Xóa giao diện</string>
+    <string name="settings_theme_deleted">Đã xóa %1$s</string>
     <string name="settings_info_title">Thông tin Folkbox</string>
     <string name="settings_about_title">Giới thiệu Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

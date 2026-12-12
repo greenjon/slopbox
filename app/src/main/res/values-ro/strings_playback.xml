@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Fără copertă; pista, bara, salt și redare</string>
     <string name="playback_layout_rater">Evaluator</string>
     <string name="playback_layout_rater_about">Minimal, cu taste pentru a da pistei de la 1 la 5 stele</string>
+    <string name="playback_layout_skin_about">Skin Rockbox, desenat ca pe un player</string>
+    <string name="playback_skin_error">Nu s-a putut încărca %1$s (linia %2$d): %3$s</string>
+    <string name="playback_skin">Skin-ul ecranului de redare</string>
     <string name="playback_sort_artist">Artist</string>
     <string name="playback_sort_album_artist">Artistul albumului</string>
     <string name="playback_sort_album">Album</string>

@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Limba telefonului</string>
     <string name="settings_language_not_in_rockbox">Rockbox nu o are: engleză</string>
     <string name="settings_other_theme_file">Alt fișier de temă…</string>
+    <string name="settings_install_theme">Instalează pachet de temă…</string>
+    <string name="settings_installing_theme">Se instalează…</string>
+    <string name="settings_theme_installed">%1$s a fost instalat</string>
+    <string name="settings_theme_install_failed">%1$s nu a fost instalat</string>
+    <string name="settings_delete_theme">Șterge tema</string>
+    <string name="settings_theme_deleted">%1$s a fost șters</string>
     <string name="settings_info_title">Informații Folkbox</string>
     <string name="settings_about_title">Despre Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

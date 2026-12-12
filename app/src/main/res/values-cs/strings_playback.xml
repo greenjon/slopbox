@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Bez obalu; skladba, lišta, přeskočení a přehrávání</string>
     <string name="playback_layout_rater">Hodnocení</string>
     <string name="playback_layout_rater_about">Minimální, s tlačítky pro ohodnocení skladby 1 až 5 hvězdičkami</string>
+    <string name="playback_layout_skin_about">Skin Rockboxu, vykreslený jako na přehrávači</string>
+    <string name="playback_skin_error">Nelze načíst %1$s (řádek %2$d): %3$s</string>
+    <string name="playback_skin">Skin přehrávací obrazovky</string>
     <string name="playback_sort_artist">Autor</string>
     <string name="playback_sort_album_artist">Autor alba</string>
     <string name="playback_sort_album">Album</string>

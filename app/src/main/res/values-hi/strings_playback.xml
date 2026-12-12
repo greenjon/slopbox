@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">आर्ट नहीं; ट्रैक, बार, स्किप और प्ले</string>
     <string name="playback_layout_rater">रेटर</string>
     <string name="playback_layout_rater_about">न्यूनतम, ट्रैक को 1 से 5 स्टार देने वाली कुंजियों के साथ</string>
+    <string name="playback_layout_skin_about">Rockbox स्किन, प्लेयर की तरह बनी हुई</string>
+    <string name="playback_skin_error">%1$s लोड नहीं हो सका (पंक्ति %2$d): %3$s</string>
+    <string name="playback_skin">प्लेइंग स्क्रीन स्किन</string>
     <string name="playback_sort_artist">कलाकार</string>
     <string name="playback_sort_album_artist">एल्बम कलाकार</string>
     <string name="playback_sort_album">एल्बम</string>

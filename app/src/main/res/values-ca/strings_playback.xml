@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Sense portada; la pista, la barra, salta i reprodueix</string>
     <string name="playback_layout_rater">Puntuador</string>
     <string name="playback_layout_rater_about">Mínim, amb tecles per donar a la pista d\'1 a 5 estrelles</string>
+    <string name="playback_layout_skin_about">Aspecte de Rockbox, dibuixat com en un reproductor</string>
+    <string name="playback_skin_error">No s\'ha pogut carregar %1$s (línia %2$d): %3$s</string>
+    <string name="playback_skin">Aspecte de la pantalla de reproducció</string>
     <string name="playback_sort_artist">Artista</string>
     <string name="playback_sort_album_artist">Artista de l\'àlbum</string>
     <string name="playback_sort_album">Àlbum</string>

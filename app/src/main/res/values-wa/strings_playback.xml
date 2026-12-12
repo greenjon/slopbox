@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Sins imådje; li boket, li bare, passer et djouwer</string>
     <string name="playback_layout_rater">Notaedje</string>
     <string name="playback_layout_rater_about">Minimå, avou des tapes po dner 1 a 5 sitoeles å boket</string>
+    <string name="playback_layout_skin_about">Aspect Rockbox, dessinné come so ene djoueuse</string>
+    <string name="playback_skin_error">Nén possibe di tcherdjî %1$s (linne %2$d) : %3$s</string>
+    <string name="playback_skin">Aspect do waitroûle di djouwaedje</string>
     <string name="playback_sort_artist">Årtisse</string>
     <string name="playback_sort_album_artist">Årtisse di l\'albom</string>
     <string name="playback_sort_album">Albom</string>

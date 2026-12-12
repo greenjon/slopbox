@@ -49,6 +49,12 @@
     <string name="settings_phone_language">ภาษาของโทรศัพท์</string>
     <string name="settings_language_not_in_rockbox">ภาษาที่ Rockbox ไม่มี: อังกฤษ</string>
     <string name="settings_other_theme_file">ไฟล์ธีมอื่น…</string>
+    <string name="settings_install_theme">ติดตั้งแพ็กเกจธีม…</string>
+    <string name="settings_installing_theme">กำลังติดตั้ง…</string>
+    <string name="settings_theme_installed">ติดตั้ง %1$s แล้ว</string>
+    <string name="settings_theme_install_failed">ติดตั้ง %1$s ไม่สำเร็จ</string>
+    <string name="settings_delete_theme">ลบธีม</string>
+    <string name="settings_theme_deleted">ลบ %1$s แล้ว</string>
     <string name="settings_info_title">ข้อมูล Folkbox</string>
     <string name="settings_about_title">เกี่ยวกับ Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

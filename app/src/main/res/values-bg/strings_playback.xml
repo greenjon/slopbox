@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Без обложка; записът, лентата, превъртане и пускане</string>
     <string name="playback_layout_rater">Оценяване</string>
     <string name="playback_layout_rater_about">Минимален, с бутони за оценка на записа от 1 до 5 звезди</string>
+    <string name="playback_layout_skin_about">Облик на Rockbox, изчертан като на плейър</string>
+    <string name="playback_skin_error">Не можа да се зареди %1$s (ред %2$d): %3$s</string>
+    <string name="playback_skin">Облик на екрана по време на просвирване</string>
     <string name="playback_sort_artist">Изпълнител</string>
     <string name="playback_sort_album_artist">Албум изпълнител</string>
     <string name="playback_sort_album">Албум</string>

@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Γλώσσα τηλεφώνου</string>
     <string name="settings_language_not_in_rockbox">Δεν υπάρχει στο Rockbox: Αγγλικά</string>
     <string name="settings_other_theme_file">Άλλο αρχείο θέματος…</string>
+    <string name="settings_install_theme">Εγκατάσταση πακέτου θέματος…</string>
+    <string name="settings_installing_theme">Εγκατάσταση…</string>
+    <string name="settings_theme_installed">Εγκαταστάθηκε το %1$s</string>
+    <string name="settings_theme_install_failed">Το %1$s δεν εγκαταστάθηκε</string>
+    <string name="settings_delete_theme">Διαγραφή θέματος</string>
+    <string name="settings_theme_deleted">Διαγράφηκε το %1$s</string>
     <string name="settings_info_title">Πληροφορίες Folkbox</string>
     <string name="settings_about_title">Σχετικά με το Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

@@ -49,6 +49,12 @@
     <string name="settings_phone_language">スマートフォンの言語</string>
     <string name="settings_language_not_in_rockbox">Rockbox にない言語: 英語</string>
     <string name="settings_other_theme_file">その他のテーマファイル…</string>
+    <string name="settings_install_theme">テーマパッケージをインストール…</string>
+    <string name="settings_installing_theme">インストール中…</string>
+    <string name="settings_theme_installed">%1$sをインストールしました</string>
+    <string name="settings_theme_install_failed">%1$sをインストールできませんでした</string>
+    <string name="settings_delete_theme">テーマを削除</string>
+    <string name="settings_theme_deleted">%1$sを削除しました</string>
     <string name="settings_info_title">Folkbox 情報</string>
     <string name="settings_about_title">Folkbox について</string>
     <string name="settings_about_version">Folkbox %1$s</string>

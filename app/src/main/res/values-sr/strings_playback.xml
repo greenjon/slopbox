@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Без слике омота; нумера, трака, прескакање и пуштање</string>
     <string name="playback_layout_rater">Оцењивање</string>
     <string name="playback_layout_rater_about">Минимално, са тастерима за оцену нумере од 1 до 5 звездица</string>
+    <string name="playback_layout_skin_about">Rockbox скин, исцртан као на плејеру</string>
+    <string name="playback_skin_error">Није могуће учитати %1$s (ред %2$d): %3$s</string>
+    <string name="playback_skin">Скин екрана за време репродукције</string>
     <string name="playback_sort_artist">Уметник</string>
     <string name="playback_sort_album_artist">Уметник Албума</string>
     <string name="playback_sort_album">Албум</string>

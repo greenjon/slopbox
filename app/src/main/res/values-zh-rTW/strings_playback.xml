@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">無封面；只有曲目、進度列、跳曲和播放</string>
     <string name="playback_layout_rater">評分</string>
     <string name="playback_layout_rater_about">簡約版面，附有為曲目打 1 到 5 星的按鍵</string>
+    <string name="playback_layout_skin_about">Rockbox 外觀，依播放器樣式繪製</string>
+    <string name="playback_skin_error">無法載入 %1$s（第 %2$d 行）：%3$s</string>
+    <string name="playback_skin">音樂播放介面外觀</string>
     <string name="playback_sort_artist">作者</string>
     <string name="playback_sort_album_artist">專輯作者</string>
     <string name="playback_sort_album">專輯</string>

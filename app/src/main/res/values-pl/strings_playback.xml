@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Bez okładki; utwór, pasek, pomijanie i odtwarzanie</string>
     <string name="playback_layout_rater">Ocenianie</string>
     <string name="playback_layout_rater_about">Minimalny, z przyciskami do oceny utworu od 1 do 5 gwiazdek</string>
+    <string name="playback_layout_skin_about">Skórka Rockboxa, rysowana jak na odtwarzaczu</string>
+    <string name="playback_skin_error">Nie udało się wczytać %1$s (wiersz %2$d): %3$s</string>
+    <string name="playback_skin">Skórka ekranu odtwarzania</string>
     <string name="playback_sort_artist">Wykonawca</string>
     <string name="playback_sort_album_artist">Wykonawca albumu</string>
     <string name="playback_sort_album">Album</string>

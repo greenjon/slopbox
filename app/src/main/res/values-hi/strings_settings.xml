@@ -49,6 +49,12 @@
     <string name="settings_phone_language">फ़ोन की भाषा</string>
     <string name="settings_language_not_in_rockbox">Rockbox में नहीं है: अंग्रेज़ी</string>
     <string name="settings_other_theme_file">दूसरी थीम फ़ाइल…</string>
+    <string name="settings_install_theme">थीम पैकेज इंस्टॉल करें…</string>
+    <string name="settings_installing_theme">इंस्टॉल हो रही है…</string>
+    <string name="settings_theme_installed">%1$s इंस्टॉल हुई</string>
+    <string name="settings_theme_install_failed">%1$s इंस्टॉल नहीं हुई</string>
+    <string name="settings_delete_theme">थीम हटाएँ</string>
+    <string name="settings_theme_deleted">%1$s हटाई गई</string>
     <string name="settings_info_title">Folkbox जानकारी</string>
     <string name="settings_about_title">Folkbox के बारे में</string>
     <string name="settings_about_version">Folkbox %1$s</string>

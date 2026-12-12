@@ -49,6 +49,12 @@
     <string name="settings_phone_language">لغة الهاتف</string>
     <string name="settings_language_not_in_rockbox">غير موجودة في Rockbox: الإنجليزية</string>
     <string name="settings_other_theme_file">ملف سمة آخر…</string>
+    <string name="settings_install_theme">تثبيت حزمة سمة…</string>
+    <string name="settings_installing_theme">جارٍ التثبيت…</string>
+    <string name="settings_theme_installed">تم تثبيت %1$s</string>
+    <string name="settings_theme_install_failed">لم يتم تثبيت %1$s</string>
+    <string name="settings_delete_theme">امسح السمة</string>
+    <string name="settings_theme_deleted">تم مسح %1$s</string>
     <string name="settings_info_title">معلومات Folkbox</string>
     <string name="settings_about_title">حول Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

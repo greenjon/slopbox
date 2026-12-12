@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Bez vāka; dziesma, josla, izlaišana un atskaņošana</string>
     <string name="playback_layout_rater">Vērtētājs</string>
     <string name="playback_layout_rater_about">Minimāls, ar taustiņiem dziesmas vērtēšanai no 1 līdz 5 zvaigznēm</string>
+    <string name="playback_layout_skin_about">Rockbox āda, zīmēta kā atskaņotājā</string>
+    <string name="playback_skin_error">Neizdevās ielādēt %1$s (%2$d. rinda): %3$s</string>
+    <string name="playback_skin">Atskaņotāja skata āda</string>
     <string name="playback_sort_artist">Izpildītājs</string>
     <string name="playback_sort_album_artist">Albuma izpildītājs</string>
     <string name="playback_sort_album">Albums</string>

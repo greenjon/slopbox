@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Kaanepildita; lugu, riba, vahelejätmine ja esitus</string>
     <string name="playback_layout_rater">Hindaja</string>
     <string name="playback_layout_rater_about">Minimaalne, klahvidega loole 1 kuni 5 tähe andmiseks</string>
+    <string name="playback_layout_skin_about">Rockboxi kujundus, joonistatud nagu mängijas</string>
+    <string name="playback_skin_error">Faili %1$s ei saanud laadida (rida %2$d): %3$s</string>
+    <string name="playback_skin">Esituskuva kujundus</string>
     <string name="playback_sort_artist">Esitaja</string>
     <string name="playback_sort_album_artist">Albumi esitaja</string>
     <string name="playback_sort_album">Album</string>

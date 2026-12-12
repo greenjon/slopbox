@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Wika ng telepono</string>
     <string name="settings_language_not_in_rockbox">Wala sa Rockbox: English</string>
     <string name="settings_other_theme_file">Ibang theme file…</string>
+    <string name="settings_install_theme">I-install ang theme package…</string>
+    <string name="settings_installing_theme">Ini-install…</string>
+    <string name="settings_theme_installed">Na-install ang %1$s</string>
+    <string name="settings_theme_install_failed">Hindi na-install ang %1$s</string>
+    <string name="settings_delete_theme">Tanggalin ang theme</string>
+    <string name="settings_theme_deleted">Natanggal ang %1$s</string>
     <string name="settings_info_title">Impormasyon ng Folkbox</string>
     <string name="settings_about_title">Tungkol sa Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

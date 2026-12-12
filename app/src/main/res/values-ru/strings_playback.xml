@@ -19,6 +19,9 @@
     <string name="playback_layout_minimal_about">Без обложки: трек, полоса, перемотка и воспроизведение</string>
     <string name="playback_layout_rater">Оценка</string>
     <string name="playback_layout_rater_about">Минимальный, с кнопками для оценки трека от 1 до 5 звёзд</string>
+    <string name="playback_layout_skin_about">Скин Rockbox, отрисованный как на плеере</string>
+    <string name="playback_skin_error">Не удалось загрузить %1$s (строка %2$d): %3$s</string>
+    <string name="playback_skin">Скин экрана воспроизведения</string>
     <string name="playback_sort_artist">Исполнитель</string>
     <string name="playback_sort_album_artist">Исполнитель альбома</string>
     <string name="playback_sort_album">Альбом</string>

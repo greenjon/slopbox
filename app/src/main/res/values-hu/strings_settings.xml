@@ -49,6 +49,12 @@
     <string name="settings_phone_language">A telefon nyelve</string>
     <string name="settings_language_not_in_rockbox">A Rockboxban nincs: angol</string>
     <string name="settings_other_theme_file">Másik témafájl…</string>
+    <string name="settings_install_theme">Témacsomag telepítése…</string>
+    <string name="settings_installing_theme">Telepítés…</string>
+    <string name="settings_theme_installed">Telepítve: %1$s</string>
+    <string name="settings_theme_install_failed">%1$s telepítése nem sikerült</string>
+    <string name="settings_delete_theme">Téma törlése</string>
+    <string name="settings_theme_deleted">Törölve: %1$s</string>
     <string name="settings_info_title">Folkbox információ</string>
     <string name="settings_about_title">A Folkbox névjegye</string>
     <string name="settings_about_version">Folkbox %1$s</string>

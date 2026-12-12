@@ -49,6 +49,12 @@
     <string name="settings_phone_language">שפת הטלפון</string>
     <string name="settings_language_not_in_rockbox">אין ב-Rockbox: אנגלית</string>
     <string name="settings_other_theme_file">קובץ ערכת נושא אחר…</string>
+    <string name="settings_install_theme">התקנת חבילת ערכת נושא…</string>
+    <string name="settings_installing_theme">מתקין…</string>
+    <string name="settings_theme_installed">%1$s הותקן</string>
+    <string name="settings_theme_install_failed">%1$s לא הותקן</string>
+    <string name="settings_delete_theme">מחק ערכת נושא</string>
+    <string name="settings_theme_deleted">%1$s נמחק</string>
     <string name="settings_info_title">מידע על Folkbox</string>
     <string name="settings_about_title">אודות Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

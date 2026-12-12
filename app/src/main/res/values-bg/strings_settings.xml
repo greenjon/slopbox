@@ -49,6 +49,12 @@
     <string name="settings_phone_language">Език на телефона</string>
     <string name="settings_language_not_in_rockbox">Няма го в Rockbox: английски</string>
     <string name="settings_other_theme_file">Друг файл с тема…</string>
+    <string name="settings_install_theme">Инсталиране на пакет с тема…</string>
+    <string name="settings_installing_theme">Инсталиране…</string>
+    <string name="settings_theme_installed">Инсталирана: %1$s</string>
+    <string name="settings_theme_install_failed">%1$s не беше инсталиран</string>
+    <string name="settings_delete_theme">Изтриване на тема</string>
+    <string name="settings_theme_deleted">Изтрита: %1$s</string>
     <string name="settings_info_title">Информация за Folkbox</string>
     <string name="settings_about_title">Относно Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

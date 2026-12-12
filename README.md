@@ -31,10 +31,9 @@ Much of it is written with AI help, hence the "slop" in its app ID.
 
 ## Status
 
-Get it on [F-Droid](https://f-droid.org/packages/llm.slop.folkbox/) or download
-the APK from [Releases](https://github.com/greenjon/folkbox/releases) (Android 9
-or later, arm64 or x86_64). Both are the same APK signed with the same key, so
-either one updates the other.
+Download the APK from [Releases](https://github.com/greenjon/folkbox/releases)
+(Android 9 or later, arm64 or x86_64), or see
+[folkbox.greenjon.com](https://folkbox.greenjon.com/).
 
 What's in it: Rockbox's codecs and DSP, gapless playback and crossfade;
 Rockbox's whole Settings menu, saved as `config.cfg`; a file browser, the

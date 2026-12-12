@@ -1,0 +1,40 @@
+# MkDocs config for the manual on folkbox.greenjon.com/manual/. scripts/build_website.py stages docs/manual
+# (README.md as the home page, plus docs/DIFFERENCES.md) and fills in docs_dir, site_dir, site_url and repo_url.
+site_name: Folkbox Manual
+site_description: How to use Folkbox, the Android music player built on Rockbox's codecs, sound processing and settings.
+edit_uri: ""
+copyright: >-
+  © 2003–2026 The Rockbox Team and contributors; modifications © 2026 greenjon and the Folkbox contributors.
+  GNU Free Documentation License 1.2 or later. Folkbox is not made, endorsed or supported by the Rockbox project.
+theme:
+  name: material
+  logo: assets/icon.png
+  favicon: assets/favicon.png
+  palette:
+    scheme: slate
+    primary: black
+    accent: amber
+  features:
+    - navigation.footer
+    - search.highlight
+extra_css:
+  - assets/manual.css
+markdown_extensions:
+  - toc:
+      permalink: true
+nav:
+  - Home: index.md
+  - 1. Introduction: 01-introduction.md
+  - 2. Getting started: 02-getting-started.md
+  - 3. The interface: 03-interface.md
+  - 4. The While Playing Screen: 04-while-playing-screen.md
+  - 5. Playlists and bookmarks: 05-playlists-and-bookmarks.md
+  - 6. The database: 06-database.md
+  - 7. Settings: 07-settings.md
+  - 8. Plugins: 08-plugins.md
+  - 9. Files and advanced topics: 09-advanced.md
+  - "Appendix: the Settings menu": menu-tree.md
+  - Differences from Rockbox: differences.md
+  - "← folkbox.greenjon.com": https://folkbox.greenjon.com/
+extra:
+  homepage: https://folkbox.greenjon.com/

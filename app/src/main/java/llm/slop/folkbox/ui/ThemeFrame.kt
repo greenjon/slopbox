@@ -29,7 +29,13 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import llm.slop.folkbox.skin.splash
 import androidx.compose.ui.unit.IntOffset
 import androidx.media3.session.MediaController
 import kotlinx.coroutines.Dispatchers
@@ -237,6 +243,23 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
     val uiDrawn = !(theme.sbs.drawsQuickScreen && nav.top == Screen.QuickScreen)
     androidx.compose.runtime.SideEffect { theme.renderer.uiDrawn = uiDrawn }
     val wpsShown = nav.top == Screen.NowPlaying && pb.s.count > 0
+    // Splashes while Folkbox is in front: the theme's box (Rockbox splash()), until its time is up.
+    var splash by remember { mutableStateOf<Pair<String, Long>?>(null) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(theme, lifecycle) {
+        val show: (String, Long) -> Boolean = { text, ms ->
+            lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+                .also { if (it) splash = text to System.currentTimeMillis() + ms }
+        }
+        Splash.themed = show
+        onDispose { if (Splash.themed === show) Splash.themed = null }
+    }
+    splash?.let { (_, until) ->
+        androidx.compose.runtime.LaunchedEffect(splash) {
+            kotlinx.coroutines.delay(until - System.currentTimeMillis())
+            splash = null
+        }
+    }
     CompositionLocalProvider(LocalTheme provides theme, LocalPlayback provides pb) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             SkinView(theme.renderer, state, pb.tags.art, Modifier.fillMaxSize(), Modifier,
@@ -271,7 +294,35 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
             Box(Modifier.offset { IntOffset(x.roundToInt(), y.roundToInt()) }
                 .size(with(density) { vw.toDp() }, with(density) { vh.toDp() })) {
                 CompositionLocalProvider(LocalThemeLists provides lists) { content() }
+                val text = splash?.first
+                if (text != null && lists != null) SplashBox(lists, text, (vw / k).toInt(), (vh / k).toInt())
             }
         }
+    }
+}
+
+/**
+ * A splash ([Splash]) in the [vw] x [vh] LCD-pixel viewport, drawn as the theme draws it; read out
+ * by TalkBack, and taps go through to what's under it.
+ */
+@Composable
+private fun SplashBox(lists: ThemeLists, text: String, vw: Int, vh: Int) {
+    val k = lists.scale
+    val img = remember(lists, text, vw, vh) { lists.look.splash(vw, vh, text) } ?: return
+    val bitmap = remember(img) {
+        android.graphics.Bitmap.createBitmap(img.px, img.w, img.h, android.graphics.Bitmap.Config.ARGB_8888)
+            .asImageBitmap()
+    }
+    val density = LocalDensity.current
+    androidx.compose.foundation.Canvas(Modifier
+        .offset { IntOffset((img.x * k).roundToInt(), (img.y * k).roundToInt()) }
+        .size(with(density) { (img.w * k).toDp() }, with(density) { (img.h * k).toDp() })
+        .semantics {
+            contentDescription = text
+            liveRegion = LiveRegionMode.Polite
+        }) {
+        drawImage(bitmap, IntOffset.Zero, androidx.compose.ui.unit.IntSize(img.w, img.h), IntOffset.Zero,
+            androidx.compose.ui.unit.IntSize((img.w * k).roundToInt(), (img.h * k).roundToInt()),
+            filterQuality = androidx.compose.ui.graphics.FilterQuality.None)
     }
 }

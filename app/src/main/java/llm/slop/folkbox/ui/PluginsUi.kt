@@ -16,7 +16,6 @@
 package llm.slop.folkbox.ui
 
 import android.content.Context
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,7 +44,7 @@ import llm.slop.folkbox.tr
 import llm.slop.folkbox.SlopText
 
 private fun str(ctx: Context, id: String) = SettingsStore.get(ctx).catalog.str(id)
-private fun toast(ctx: Context, text: String) = Toast.makeText(ctx, text, Toast.LENGTH_SHORT).show()
+private fun toast(ctx: Context, text: String) = Splash.show(ctx, text)
 
 /** The plugins Folkbox has, by Rockbox's plugin folder (apps, demos) and file name. */
 object PluginList {

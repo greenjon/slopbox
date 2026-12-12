@@ -162,7 +162,7 @@ fun DatabaseScreen(controller: MediaController?, nav: Nav, state: DatabaseState,
                     val tree = MusicTree.root(ctx)
                     menu = null
                     if (tree != null && browser.reveal(ctx, tree, single.id)) nav.toFiles()
-                    else android.widget.Toast.makeText(ctx, cat.str("LANG_FILE_NOT_FOUND"), android.widget.Toast.LENGTH_SHORT).show()
+                    else Splash.show(ctx, cat.str("LANG_FILE_NOT_FOUND"))
                 }
             }
         }

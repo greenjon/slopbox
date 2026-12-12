@@ -21,7 +21,6 @@ package llm.slop.folkbox.ui
 import llm.slop.folkbox.tr
 import llm.slop.folkbox.R
 import android.net.Uri
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -70,7 +69,7 @@ object PlaylistsView {
 }
 
 private fun str(ctx: android.content.Context, id: String) = SettingsStore.get(ctx).catalog.str(id)
-private fun toast(ctx: android.content.Context, text: String) = Toast.makeText(ctx, text, Toast.LENGTH_SHORT).show()
+private fun toast(ctx: android.content.Context, text: String) = Splash.show(ctx, text)
 
 /**
  * One folder of the Playlist Catalogue: subfolders, then playlists. Back

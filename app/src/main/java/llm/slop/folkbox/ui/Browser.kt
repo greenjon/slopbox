@@ -183,8 +183,7 @@ fun BrowserScreen(controller: MediaController?, nav: Nav, state: BrowserState, p
         val all = MusicTree.list(ctx, tree, dir.id, hidden = showFiles == 0).filter { FileView.visible(it, showFiles) }
         // Rockbox "Max Entries in File Browser": the rest are left out, with "Dir Buffer is Full!".
         val max = fv.int("max files in dir")
-        if (all.size > max) android.widget.Toast.makeText(ctx, fv.catalog.str("LANG_SHOWDIR_BUFFER_FULL"),
-            android.widget.Toast.LENGTH_SHORT).show()
+        if (all.size > max) Splash.show(ctx, fv.catalog.str("LANG_SHOWDIR_BUFFER_FULL"))
         entries = all.take(max)
         state.remember(ctx)
     }
@@ -354,8 +353,7 @@ private fun BrowserMenuScreen(
     val cat = llm.slop.folkbox.SettingsStore.get(ctx).catalog
     var naming by remember { mutableStateOf(false) }
     var overwriteAsk by remember { mutableStateOf(false) }
-    fun failed(op: String) = android.widget.Toast.makeText(ctx, cat.str(op) + " " + cat.str("LANG_FAILED"),
-        android.widget.Toast.LENGTH_SHORT).show()
+    fun failed(op: String) = Splash.show(ctx, cat.str(op) + " " + cat.str("LANG_FAILED"))
     fun paste(overwrite: Boolean) = scope.launch {
         if (!llm.slop.folkbox.FileOps.paste(ctx, tree, dir.id, overwrite)) failed("LANG_PASTE")
         onClose(true)
@@ -410,7 +408,7 @@ private fun FileViewer(tree: Uri, doc: Doc, nav: Nav, onBack: () -> Unit) {
             "cfg" -> {
                 if (bytes != null) {
                     st.loadCfg(String(bytes, Charsets.UTF_8))
-                    android.widget.Toast.makeText(ctx, st.catalog.str("LANG_SETTINGS_LOADED"), android.widget.Toast.LENGTH_SHORT).show()
+                    Splash.show(ctx, st.catalog.str("LANG_SETTINGS_LOADED"))
                 }
                 onBack()
             }

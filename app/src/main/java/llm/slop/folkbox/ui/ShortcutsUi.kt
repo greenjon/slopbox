@@ -16,7 +16,6 @@
 package llm.slop.folkbox.ui
 
 import android.content.Context
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -46,7 +45,7 @@ import llm.slop.folkbox.Shortcuts.Type
 import llm.slop.folkbox.SlopPlayer
 
 private fun str(ctx: Context, id: String) = SettingsStore.get(ctx).catalog.str(id)
-private fun toast(ctx: Context, text: String) = Toast.makeText(ctx, text, Toast.LENGTH_SHORT).show()
+private fun toast(ctx: Context, text: String) = Splash.show(ctx, text)
 
 /** Rockbox's sleep timer text for "time" shortcuts (format_sleeptimer()). */
 private fun sleepText(ctx: Context, minutes: Int) =

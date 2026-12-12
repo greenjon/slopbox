@@ -458,6 +458,13 @@ Anything new goes here in the same change that introduces it.
   on the theme's screen, and the wheel works as usual. An item with no
   setting reads "ERR", as in Rockbox. For TalkBack, the four items are
   still there, unseen, where Folkbox would draw them.
+- **Splashes and Yes/No in a theme.** Messages Rockbox shows as a splash
+  are Android toasts, except with a theme on: then, while Folkbox is in
+  front, they're Rockbox's splash box (the UI viewport's font and colours,
+  bordered, centred; over the whole screen on the While Playing Screen),
+  for two seconds or three and a half for longer ones, rather than until
+  the next screen update. A Yes/No question's message lines are the
+  theme's text too; Yes and No are list lines to tap, as elsewhere.
 - **Theme packages.** Theme Settings › Browse Theme Files › Install Theme
   Package… takes a Rockbox theme `.zip` and unpacks its `.rockbox/` folder
   into the app's own storage, keeping Rockbox's paths (`/.rockbox/wps/…`).

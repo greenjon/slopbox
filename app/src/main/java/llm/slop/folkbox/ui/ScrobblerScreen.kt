@@ -17,7 +17,6 @@ package llm.slop.folkbox.ui
 
 import android.content.Context
 import android.provider.DocumentsContract
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,7 +43,7 @@ import llm.slop.folkbox.R
 import llm.slop.folkbox.tr
 
 private fun str(ctx: Context, id: String) = SettingsStore.get(ctx).catalog.str(id)
-private fun toast(ctx: Context, text: String) = Toast.makeText(ctx, text, Toast.LENGTH_LONG).show()
+private fun toast(ctx: Context, text: String) = Splash.show(ctx, text, long = true)
 
 /** The playback logs, oldest rotation last as the plugin reads them: playback.log, playback_0001.log, ... */
 private fun playbackLogs(ctx: Context): List<File> {

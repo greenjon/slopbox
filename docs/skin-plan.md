@@ -185,8 +185,9 @@ After S1 and S2 ship (1.6), S3 goes in four parts, each able to ship alone:
 4. **S3-c, `%Lb`.** *Done: `SkinRenderer.renderItem`, `themedItem` in `ui/Lists.kt`; tiles one to a line and
    neighbour offsets are left (DIFFERENCES.md).*
 5. **S3-d, other screens** in the UI viewport. *Quick Screen done: `%QT` and the other `%Q` tags make the status
-   bar draw it (`Skin.drawsQuickScreen`, `QuickItems.tags`, `Theme.lcdTap` for taps off its touch regions); next,
-   yes/no and splash messages as themed text, then Pitch and EQ.*
+   bar draw it (`Skin.drawsQuickScreen`, `QuickItems.tags`, `Theme.lcdTap` for taps off its touch regions).
+   Splashes done: `Splash.show` (in place of toasts) draws `ListLook.splash` in `ThemeFrame`; `ListNote` is a
+   theme line, so Yes/No reads as the theme's text. Next, Pitch and EQ.*
 
 ## Order and size (original)
 

@@ -16,7 +16,6 @@
  */
 package llm.slop.folkbox.ui
 
-import android.widget.Toast
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -130,7 +129,7 @@ fun ColorPicker(store: SettingsStore, which: Int, onDone: () -> Unit) {
 
     fun accept() {
         if (ThemeColours.banned(store, which) == rgb) {
-            Toast.makeText(ctx, cat.str("LANG_COLOR_UNACCEPTABLE"), Toast.LENGTH_SHORT).show()
+            Splash.show(ctx, cat.str("LANG_COLOR_UNACCEPTABLE"))
         } else {
             cat.byCfg[ThemeColours.CFG[which]]?.let { if (store.int(it) != rgb) store.set(it, rgb) }
             onDone()

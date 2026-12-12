@@ -18,7 +18,6 @@ package llm.slop.folkbox.ui
 
 import llm.slop.folkbox.R
 import llm.slop.folkbox.tr
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import kotlinx.coroutines.launch
@@ -109,7 +108,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
             else -> back()
         }
     }
-    fun toast(t: String) = Toast.makeText(ctx, t, Toast.LENGTH_SHORT).show()
+    fun toast(t: String) = Splash.show(ctx, t)
 
     val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult

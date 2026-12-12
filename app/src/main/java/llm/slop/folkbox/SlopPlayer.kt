@@ -1172,9 +1172,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     fun createBookmark(toFile: Boolean = true): Boolean {
         val line = bookmarkLine()
         val ok = line != null && bookmarks.write(line, toFile, toRecent = true, recentMode = setting("use most-recent-bookmarks"))
-        android.widget.Toast.makeText(context,
-            store.catalog.str(if (ok) "LANG_BOOKMARK_CREATE_SUCCESS" else "LANG_BOOKMARK_CREATE_FAILURE"),
-            android.widget.Toast.LENGTH_SHORT).show()
+        llm.slop.folkbox.ui.Splash.show(context, store.catalog.str(if (ok) "LANG_BOOKMARK_CREATE_SUCCESS" else "LANG_BOOKMARK_CREATE_FAILURE"))
         return ok
     }
 
@@ -1192,9 +1190,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
                 askUi?.invoke(ASK_CREATE, listOf(line)) { yes ->
                     if (yes == 1) {
                         val ok = bookmarks.write(line, toFile, true, setting("use most-recent-bookmarks"))
-                        android.widget.Toast.makeText(context, store.catalog.str(
-                            if (ok) "LANG_BOOKMARK_CREATE_SUCCESS" else "LANG_BOOKMARK_CREATE_FAILURE"),
-                            android.widget.Toast.LENGTH_SHORT).show()
+                        llm.slop.folkbox.ui.Splash.show(context, store.catalog.str(
+                            if (ok) "LANG_BOOKMARK_CREATE_SUCCESS" else "LANG_BOOKMARK_CREATE_FAILURE"))
                     }
                 }
             }
@@ -1373,8 +1370,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         val room = (setting("max files in playlist") - already).coerceAtLeast(0)
         if (items.size <= room) return items
         handler.post {
-            android.widget.Toast.makeText(context, store.catalog.str("LANG_PLAYLIST_BUFFER_FULL"),
-                android.widget.Toast.LENGTH_SHORT).show()
+            llm.slop.folkbox.ui.Splash.show(context, store.catalog.str("LANG_PLAYLIST_BUFFER_FULL"))
         }
         return items.take(room)
     }
@@ -1589,7 +1585,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     fun powerOff(done: () -> Unit) {
         autobookmark(promptOk = false)
         if (setting("show shutdown message") != 0) {
-            android.widget.Toast.makeText(context, store.catalog.str("LANG_SHUTTINGDOWN"), android.widget.Toast.LENGTH_SHORT).show()
+            llm.slop.folkbox.ui.Splash.show(context, store.catalog.str("LANG_SHUTTINGDOWN"))
         }
         val fade = setting("volume fade") != 0 && isPlayingNow
         if (engineActive) Engine.setPaused(true, fade)

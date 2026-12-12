@@ -155,7 +155,7 @@ fun MainMenuConfig(onDone: () -> Unit) {
     menuFor?.let { i ->
         Column(Modifier.fillMaxSize()) {
             TitleBar(str("LANG_MAIN_MENU"), onBack = { menuFor = null })
-            fun failed() = android.widget.Toast.makeText(ctx, str("LANG_FAILED"), android.widget.Toast.LENGTH_SHORT).show()
+            fun failed() = Splash.show(ctx, str("LANG_FAILED"))
             RockRow(str("LANG_MOVE_ITEM_UP"), icon = G.Cursor) {
                 if (i == 0) failed() else { items.add(i - 1, items.removeAt(i)); changed = true }
                 menuFor = null

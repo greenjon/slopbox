@@ -90,7 +90,7 @@ class ListLook(
         return px
     }
 
-    private fun text(px: IntArray, w: Int, h: Int, x0: Int, y: Int, s: String, c: Int, limit: Int) {
+    internal fun text(px: IntArray, w: Int, h: Int, x0: Int, y: Int, s: String, c: Int, limit: Int) {
         var x = x0
         var k = 0
         while (k < s.length && x < limit) {

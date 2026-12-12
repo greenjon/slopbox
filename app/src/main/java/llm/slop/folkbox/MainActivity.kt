@@ -114,8 +114,7 @@ class MainActivity : ComponentActivity() {
                             askInitialize = null
                             if (yes) {
                                 TagDb.scan(this@MainActivity, tree, full = true)
-                                android.widget.Toast.makeText(this@MainActivity, cat.str("LANG_TAGCACHE_FORCE_UPDATE_SPLASH"),
-                                    android.widget.Toast.LENGTH_SHORT).show()
+                                llm.slop.folkbox.ui.Splash.show(this@MainActivity, cat.str("LANG_TAGCACHE_FORCE_UPDATE_SPLASH"))
                             }
                         }
                     }

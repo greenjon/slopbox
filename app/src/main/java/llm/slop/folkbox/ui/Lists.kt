@@ -298,6 +298,12 @@ fun RockRow(
 /** Centered grey message for empty or loading lists. */
 @Composable
 fun ListNote(text: String) {
+    // In a theme, a line of the theme's text, as Rockbox puts a message in the UI viewport.
+    LocalThemeLists.current?.let { lists ->
+        Box(Modifier.fillMaxWidth().themedLine(lists, listOf(text), -1, false, false, null, false)
+            .semantics { contentDescription = text })
+        return
+    }
     Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
         BasicText(text, style = Cabbie.small.copy(color = Cabbie.Dim))
     }

@@ -15,7 +15,6 @@
  */
 package llm.slop.folkbox.ui
 
-import android.widget.Toast
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -73,7 +72,7 @@ fun AlarmClockScreen(controller: MediaController?, nav: Nav) {
     val c = controller
     LaunchedEffect(Unit) {
         if (c == null || c.mediaItemCount == 0) {
-            Toast.makeText(ctx, tr(R.string.plugins_alarm_no_track), Toast.LENGTH_LONG).show()
+            Splash.show(ctx, tr(R.string.plugins_alarm_no_track), long = true)
             nav.pop()
         } else c.pause()
     }

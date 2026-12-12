@@ -26,7 +26,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -73,7 +72,7 @@ import java.util.Calendar
 import kotlin.math.log10
 
 private fun str(ctx: Context, id: String) = SettingsStore.get(ctx).catalog.str(id)
-private fun toast(ctx: Context, text: String) = Toast.makeText(ctx, text, Toast.LENGTH_SHORT).show()
+private fun toast(ctx: Context, text: String) = Splash.show(ctx, text)
 
 // ---- Shared pieces ----------------------------------------------------------------
 

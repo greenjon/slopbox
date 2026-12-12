@@ -66,7 +66,7 @@ fun BookmarksMenu(controller: MediaController?, nav: Nav) {
         }
         RockRow(str(ctx, "LANG_BOOKMARK_MENU_LIST"), icon = G.Cursor, enabled = playlist != null) {
             if (Bookmarks(ctx).list(playlist!!).isEmpty()) {
-                android.widget.Toast.makeText(ctx, str(ctx, "LANG_BOOKMARK_LOAD_EMPTY"), android.widget.Toast.LENGTH_SHORT).show()
+                Splash.show(ctx, str(ctx, "LANG_BOOKMARK_LOAD_EMPTY"))
             } else {
                 BookmarkView.playlist = playlist
                 nav.push(Screen.BookmarkList)

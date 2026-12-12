@@ -116,6 +116,21 @@ fun AlarmClockScreen(controller: MediaController?, nav: Nav) {
         if (current == 0) hours = (hours + max + d) % max else minutes = (minutes + max + d) % max
     }
     fun start() { if (remSeconds() < 0) tomorrow = true; waiting = true }
+    // The click wheel: alarmclock.c with the plugin library's iPod keys. Menu (up) leaves,
+    // as on an iPod; the wheel and Play (down) change the value, Left / Right switch field,
+    // Select starts waiting.
+    WheelContext(RbContext.PLUGIN) { a, _ ->
+        if (a == Act.PLA_UP) { nav.pop(); return@WheelContext true }
+        if (waiting) return@WheelContext true
+        when (a) {
+            Act.PLA_UP_REPEAT, Act.PLA_SCROLL_FWD, Act.PLA_SCROLL_FWD_REPEAT -> step(1)
+            Act.PLA_DOWN, Act.PLA_DOWN_REPEAT, Act.PLA_SCROLL_BACK, Act.PLA_SCROLL_BACK_REPEAT -> step(-1)
+            Act.PLA_LEFT, Act.PLA_LEFT_REPEAT, Act.PLA_RIGHT, Act.PLA_RIGHT_REPEAT -> current = (current + 1) % 2
+            Act.PLA_SELECT, Act.PLA_SELECT_REPEAT -> start()
+            else -> {}
+        }
+        true
+    }
     Column(Modifier.fillMaxSize()) {
         TitleBar(tr(R.string.plugins_alarm_clock), onBack = { nav.pop() })
         // TalkBack: the grid's taps as actions on the message, which is read again as it changes

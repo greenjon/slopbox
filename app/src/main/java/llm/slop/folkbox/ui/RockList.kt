@@ -64,6 +64,8 @@ fun RockList(
     modifier: Modifier = Modifier,
     state: LazyListState = rememberLazyListState(),
     label: ((Int) -> String?)? = null,
+    /** For lists that take turns on one screen: the wheel cursor is remembered by this ([ListCursor.key]). */
+    cursorKey: Any? = null,
     content: LazyListScope.() -> Unit,
 ) {
     val ctx = LocalContext.current
@@ -118,13 +120,7 @@ fun RockList(
         }),
     ) {
         // The click wheel's cursor for this list; it takes the wheel from the screen's.
-        val parent = LocalListCursor.current
-        val cursor = remember(state) { ListCursor(state) }
-        DisposableEffect(parent, cursor) {
-            parent?.child = cursor
-            onDispose { if (parent?.child === cursor) parent.child = null }
-        }
-        androidx.compose.runtime.CompositionLocalProvider(LocalListCursor provides cursor) {
+        ProvideListCursor(state, cursorKey) {
             LazyColumn(Modifier.fillMaxSize(), state = state) { IndexingScope(this).content() }
         }
         if (side != 0) {

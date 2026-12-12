@@ -75,6 +75,29 @@ Touch still works everywhere.
 - **Play** (bottom): play or pause on the While Playing Screen; elsewhere it
   opens the While Playing Screen. Hold it to stop.
 
+Other screens follow their Rockbox keys:
+
+- **Setting values**: turn to the value, Select to keep it, Menu or Left to
+  leave it as it was.
+- **Quick Screen**: Menu, Left, Right and Play change the item on that
+  side; the ring sets the volume; Select leaves; holding Select opens
+  Shortcuts.
+- **Yes/No questions**: Select is Yes; anything else is No.
+- **Graphical EQ**: Left and Right pick the band, the ring changes it,
+  Select switches between gain, frequency and Q, Menu leaves.
+- **Colour Picker**: Left and Right pick red, green or blue, the ring
+  changes it, Select keeps the colour, Menu leaves it as it was.
+- **Pitch**: the ring changes the pitch (held turns in bigger steps), Left
+  and Right nudge it while held (with Timestretch on they make it slower
+  and faster instead), Play switches between percent and semitones, hold
+  Select to reset, Select or Menu leaves.
+- **Bookmarks**: hold Menu to delete the bookmark under the cursor.
+- **Playlist viewer**: hold Select on a track for Remove and Move; after
+  Move, Select drops the track at the cursor and Left cancels.
+- **Alarm Clock**: the ring and Play change the hours or minutes, Left and
+  Right switch between them, Select sets the alarm, Menu leaves.
+- **LRC Player**: as on the While Playing Screen; Menu opens its menu.
+
 A touch on a button counts once you hold still for a moment or lift your
 finger; if your thumb moves first, it turns the ring instead.
 *Settings › General Settings › Display › Scrolling › List Wraparound*

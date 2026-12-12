@@ -82,6 +82,11 @@ private fun toast(ctx: Context, text: String) = Toast.makeText(ctx, text, Toast.
 fun YesNo(title: String, lines: List<String> = emptyList(), onAnswer: (Boolean) -> Unit) {
     val ctx = LocalContext.current
     BackHandler { onAnswer(false) }
+    // The click wheel: gui_syncyesno_run(): Select is Yes, any other button No.
+    WheelContext(RbContext.YESNO) { a, _ ->
+        onAnswer(a == Act.YESNO_ACCEPT)
+        true
+    }
     Column(Modifier.fillMaxSize()) {
         TitleBar(title, onBack = { onAnswer(false) })
         lines.forEach { ListNote(it) }

@@ -84,6 +84,9 @@ fun BookmarkListScreen(controller: MediaController?, nav: Nav) {
     var rev by remember { mutableIntStateOf(0) }
     val list = remember(rev, playlist) { if (playlist == null) store.recent() else store.list(playlist) }
     val title = if (playlist == null) str(ctx, "LANG_BOOKMARK_MENU_RECENT_BOOKMARKS") else str(ctx, "LANG_BOOKMARK_SELECT_BOOKMARK")
+    // The click wheel: CONTEXT_BOOKMARKSCREEN, where holding Menu deletes the bookmark under the cursor.
+    val cursor = LocalListCursor.current
+    WheelContext(RbContext.BOOKMARKS) { a, _ -> if (a == Act.BMS_DELETE) { cursor?.active?.context(); true } else false }
     Column(Modifier.fillMaxSize()) {
         TitleBar(title, onBack = { nav.pop() })
         if (list.isEmpty()) ListNote(str(ctx, "LANG_BOOKMARK_LOAD_EMPTY"))

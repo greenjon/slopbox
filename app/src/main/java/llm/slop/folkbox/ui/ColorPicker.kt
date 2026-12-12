@@ -128,6 +128,32 @@ fun ColorPicker(store: SettingsStore, which: Int, onDone: () -> Unit) {
         rgb = (rgb and (0xFF shl shift).inv()) or (v.coerceIn(0, 255) shl shift)
     }
 
+    fun accept() {
+        if (ThemeColours.banned(store, which) == rgb) {
+            Toast.makeText(ctx, cat.str("LANG_COLOR_UNACCEPTABLE"), Toast.LENGTH_SHORT).show()
+        } else {
+            cat.byCfg[ThemeColours.CFG[which]]?.let { if (store.int(it) != rgb) store.set(it, rgb) }
+            onDone()
+        }
+    }
+    // The click wheel: color_picker.c in CONTEXT_SETTINGS_COLOURCHOOSER. Left / Right pick the
+    // slider, the wheel moves it a step of the LCD's 5/6/5 bits, Select accepts, Menu cancels.
+    var slider by remember(which) { mutableIntStateOf(0) }
+    val wheel = wheelOn()
+    WheelContext(RbContext.SETTINGS) { a, _ ->
+        val step = if (slider == 1) 4 else 8
+        when (a) {
+            Act.STD_PREV, Act.STD_PREVREPEAT -> slider = (slider + 2) % 3
+            Act.STD_NEXT, Act.STD_NEXTREPEAT -> slider = (slider + 1) % 3
+            Act.SETTINGS_INC, Act.SETTINGS_INCREPEAT -> setComp(slider, comp(slider) + step)
+            Act.SETTINGS_DEC, Act.SETTINGS_DECREPEAT -> setComp(slider, comp(slider) - step)
+            Act.STD_OK -> accept()
+            Act.STD_CANCEL -> onDone()
+            else -> return@WheelContext false
+        }
+        true
+    }
+
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Preview(which, rgb)
         BasicText(
@@ -144,7 +170,9 @@ fun ColorPicker(store: SettingsStore, which: Int, onDone: () -> Unit) {
             val shift = 16 - 8 * i
             val lo = Color(0xFF000000.toInt() or (rgb and (0xFF shl shift).inv()))
             val hi = Color(0xFF000000.toInt() or rgb or (0xFF shl shift))
-            Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically,
+            Row(Modifier.fillMaxWidth().height(48.dp)
+                .then(if (wheel && i == slider) Modifier.border(2.dp, Cabbie.Gold) else Modifier),
+                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 BasicText(letters[i].toString(), Modifier.width(20.dp).clearAndSetSemantics {}, style = Cabbie.body.copy(fontWeight = FontWeight.Bold))
                 val name = say.colourNames[i]
@@ -159,14 +187,7 @@ fun ColorPicker(store: SettingsStore, which: Int, onDone: () -> Unit) {
         Spacer(Modifier.weight(1f))
         Row(Modifier.fillMaxWidth().height(52.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             PickerButton(tr(R.string.plugins_color_cancel), Modifier.weight(1f)) { onDone() }
-            PickerButton(tr(R.string.plugins_color_ok), Modifier.weight(1f)) {
-                if (ThemeColours.banned(store, which) == rgb) {
-                    Toast.makeText(ctx, cat.str("LANG_COLOR_UNACCEPTABLE"), Toast.LENGTH_SHORT).show()
-                } else {
-                    cat.byCfg[ThemeColours.CFG[which]]?.let { if (store.int(it) != rgb) store.set(it, rgb) }
-                    onDone()
-                }
-            }
+            PickerButton(tr(R.string.plugins_color_ok), Modifier.weight(1f)) { accept() }
         }
     }
 }

@@ -32,7 +32,25 @@ class Nav {
     val stack = mutableStateListOf(Screen.MainMenu)
     val top: Screen get() = stack.last()
 
-    fun push(s: Screen) { stack.add(s) }
+    /**
+     * State a screen leaves when another covers it, for when it's on top again (Rockbox
+     * returns from the Quick Screen into the submenu it was opened from). By depth and screen.
+     */
+    private val kept = mutableMapOf<Pair<Int, Screen>, Any>()
+
+    fun push(s: Screen) {
+        // Anything kept at this depth or deeper is from screens that are gone.
+        kept.keys.removeAll { it.first >= stack.size + 1 }
+        stack.add(s)
+    }
+
+    /** Called as the screen at [depth] leaves the composition: kept only if it was covered, not removed. */
+    fun keep(depth: Int, screen: Screen, state: Any) {
+        if (stack.size > depth && stack.getOrNull(depth - 1) == screen) kept[depth to screen] = state
+    }
+
+    /** What the screen now at the top kept when it was covered, if anything. */
+    fun kept(screen: Screen): Any? = kept.remove(stack.size to screen)
     fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
 
     /** Back to the browser playback was started from (Files or Database), else the main menu. */
@@ -42,7 +60,7 @@ class Nav {
 
     fun toFiles() {
         while (stack.size > 1) stack.removeAt(stack.lastIndex)
-        stack.add(Screen.Browser)
+        push(Screen.Browser)
     }
 
     /** Screens left by [toRoot], for [toPrevious]. */
@@ -66,7 +84,7 @@ class Nav {
         if (Screen.NowPlaying in stack) {
             while (top != Screen.NowPlaying) stack.removeAt(stack.lastIndex)
         } else {
-            stack.add(Screen.NowPlaying)
+            push(Screen.NowPlaying)
         }
     }
 

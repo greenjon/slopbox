@@ -41,10 +41,22 @@ enum class Act {
     TREE_WPS, TREE_STOP,
     WPS_PLAY, WPS_STOP, WPS_SKIPPREV, WPS_SEEKBACK, WPS_STOPSEEK, WPS_SKIPNEXT, WPS_SEEKFWD,
     WPS_VOLDOWN, WPS_VOLUP, WPS_BROWSE, WPS_CONTEXT, WPS_MENU, WPS_QUICKSCREEN,
+    SETTINGS_INC, SETTINGS_INCREPEAT, SETTINGS_DEC, SETTINGS_DECREPEAT,
+    YESNO_ACCEPT, BMS_DELETE,
+    QS_TOP, QS_DOWN, QS_LEFT, QS_RIGHT, QS_VOLUP, QS_VOLDOWN,
+    PS_INC_SMALL, PS_INC_BIG, PS_DEC_SMALL, PS_DEC_BIG, PS_NUDGE_LEFT, PS_NUDGE_LEFTOFF, PS_NUDGE_RIGHT,
+    PS_NUDGE_RIGHTOFF, PS_TOGGLE_MODE, PS_EXIT, PS_RESET, PS_SLOWER, PS_FASTER,
+    PLA_UP, PLA_UP_REPEAT, PLA_DOWN, PLA_DOWN_REPEAT, PLA_LEFT, PLA_LEFT_REPEAT, PLA_RIGHT, PLA_RIGHT_REPEAT,
+    PLA_SCROLL_FWD, PLA_SCROLL_FWD_REPEAT, PLA_SCROLL_BACK, PLA_SCROLL_BACK_REPEAT,
+    PLA_SELECT, PLA_SELECT_REL, PLA_SELECT_REPEAT,
 }
 
 /** Rockbox's button contexts (apps/action.h) that Folkbox's screens use. */
-enum class RbContext { STD, LIST, TREE, MAINMENU, WPS }
+enum class RbContext {
+    STD, LIST, TREE, MAINMENU, WPS, SETTINGS, YESNO, BOOKMARKS, QUICKSCREEN, PITCH,
+    /** The plugin library's main context (apps/plugins/lib/pluginlib_actions.c pla_main_ctx). */
+    PLUGIN,
+}
 
 /**
  * Rockbox's action lookup (apps/action.c get_action_worker()) over the iPod
@@ -143,12 +155,94 @@ class Keymap {
             m(Act.WPS_QUICKSCREEN, Btn.MENU or REP, Btn.MENU),
         ), null)
 
+        // Used for the value screens, the Graphical EQ and the colour picker.
+        val SETTINGS = Table(listOf(
+            m(Act.SETTINGS_INC, Btn.SCROLL_FWD),
+            m(Act.SETTINGS_INCREPEAT, Btn.SCROLL_FWD or REP),
+            m(Act.SETTINGS_DEC, Btn.SCROLL_BACK),
+            m(Act.SETTINGS_DECREPEAT, Btn.SCROLL_BACK or REP),
+            m(Act.STD_PREV, Btn.LEFT),
+            m(Act.STD_PREVREPEAT, Btn.LEFT or REP),
+            m(Act.STD_NEXT, Btn.RIGHT),
+            m(Act.STD_NEXTREPEAT, Btn.RIGHT or REP),
+            m(Act.STD_OK, Btn.SELECT or REL),
+            m(Act.STD_CANCEL, Btn.MENU or REL, Btn.MENU),
+        ), RbContext.STD)
+
+        val YESNO = Table(listOf(
+            m(Act.YESNO_ACCEPT, Btn.SELECT),
+            m(Act.STD_CANCEL, Btn.PLAY),
+        ), RbContext.STD)
+
+        val BOOKMARKS = Table(listOf(
+            m(Act.BMS_DELETE, Btn.MENU or REP, Btn.MENU),
+        ), RbContext.LIST)
+
+        val QUICKSCREEN = Table(listOf(
+            m(Act.QS_TOP, Btn.MENU),
+            m(Act.QS_TOP, Btn.MENU or REP),
+            m(Act.QS_DOWN, Btn.PLAY),
+            m(Act.QS_DOWN, Btn.PLAY or REP),
+            m(Act.QS_LEFT, Btn.LEFT),
+            m(Act.QS_LEFT, Btn.LEFT or REP),
+            m(Act.QS_RIGHT, Btn.RIGHT),
+            m(Act.QS_RIGHT, Btn.RIGHT or REP),
+            m(Act.STD_CANCEL, Btn.SELECT or REL, Btn.SELECT),
+            m(Act.QS_VOLDOWN, Btn.SCROLL_BACK),
+            m(Act.QS_VOLDOWN, Btn.SCROLL_BACK or REP),
+            m(Act.QS_VOLUP, Btn.SCROLL_FWD),
+            m(Act.QS_VOLUP, Btn.SCROLL_FWD or REP),
+        ), RbContext.STD)
+
+        val PITCH = Table(listOf(
+            m(Act.PS_INC_SMALL, Btn.SCROLL_FWD),
+            m(Act.PS_INC_BIG, Btn.SCROLL_FWD or REP),
+            m(Act.PS_DEC_SMALL, Btn.SCROLL_BACK),
+            m(Act.PS_DEC_BIG, Btn.SCROLL_BACK or REP),
+            m(Act.PS_NUDGE_LEFT, Btn.LEFT),
+            m(Act.PS_NUDGE_LEFTOFF, Btn.LEFT or REL),
+            m(Act.PS_NUDGE_RIGHT, Btn.RIGHT),
+            m(Act.PS_NUDGE_RIGHTOFF, Btn.RIGHT or REL),
+            m(Act.PS_TOGGLE_MODE, Btn.PLAY),
+            m(Act.PS_EXIT, Btn.MENU),
+            m(Act.PS_EXIT, Btn.SELECT or REL, Btn.SELECT),
+            m(Act.PS_RESET, Btn.SELECT or REP, Btn.SELECT),
+            m(Act.PS_SLOWER, Btn.LEFT or REP),
+            m(Act.PS_FASTER, Btn.RIGHT or REP),
+        ), RbContext.STD)
+
+        // pla_main_ctx for the iPod pads: Menu and Play are up and down. Not chained to the
+        // standard map (pluginlib_getaction() searches only the contexts it's given).
+        val PLUGIN = Table(listOf(
+            m(Act.PLA_UP, Btn.MENU),
+            m(Act.PLA_DOWN, Btn.PLAY),
+            m(Act.PLA_LEFT, Btn.LEFT),
+            m(Act.PLA_RIGHT, Btn.RIGHT),
+            m(Act.PLA_UP_REPEAT, Btn.MENU or REP),
+            m(Act.PLA_DOWN_REPEAT, Btn.PLAY or REP),
+            m(Act.PLA_LEFT_REPEAT, Btn.LEFT or REP),
+            m(Act.PLA_RIGHT_REPEAT, Btn.RIGHT or REP),
+            m(Act.PLA_SCROLL_BACK, Btn.SCROLL_BACK),
+            m(Act.PLA_SCROLL_FWD, Btn.SCROLL_FWD),
+            m(Act.PLA_SCROLL_BACK_REPEAT, Btn.SCROLL_BACK or REP),
+            m(Act.PLA_SCROLL_FWD_REPEAT, Btn.SCROLL_FWD or REP),
+            m(Act.PLA_SELECT, Btn.SELECT),
+            m(Act.PLA_SELECT_REL, Btn.SELECT or REL, Btn.SELECT),
+            m(Act.PLA_SELECT_REPEAT, Btn.SELECT or REP),
+        ), null)
+
         // get_context_mapping(): the tree and main menu share the tree map (Hold Left/Right
         // for Scroll isn't a Folkbox setting); a list is the standard map.
         fun table(c: RbContext) = when (c) {
             RbContext.WPS -> WPS
             RbContext.TREE, RbContext.MAINMENU -> TREE
             RbContext.STD, RbContext.LIST -> STANDARD
+            RbContext.SETTINGS -> SETTINGS
+            RbContext.YESNO -> YESNO
+            RbContext.BOOKMARKS -> BOOKMARKS
+            RbContext.QUICKSCREEN -> QUICKSCREEN
+            RbContext.PITCH -> PITCH
+            RbContext.PLUGIN -> PLUGIN
         }
     }
 }

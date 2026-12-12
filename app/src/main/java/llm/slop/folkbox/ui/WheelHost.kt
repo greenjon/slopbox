@@ -68,7 +68,7 @@ class WheelHost {
     private val handlers = mutableListOf<WheelHandler>()
 
     /** Where the cursor was on each screen of the stack (depth, screen), to put it back on return. */
-    internal val memory = mutableMapOf<Pair<Int, Screen>, Pair<Int, Int>>()
+    internal val memory = mutableMapOf<Pair<Int, Screen>, MutableMap<Any?, Pair<Int, Int>>>()
 
     /** The screen's cursor, given to the screen by [ProvideWheel]. */
     internal var page = ListCursor(null)
@@ -123,7 +123,8 @@ class WheelHost {
 
     private companion object {
         val LEAVES = setOf(Act.STD_OK, Act.STD_CANCEL, Act.STD_CONTEXT, Act.STD_MENU, Act.STD_QUICKSCREEN,
-            Act.TREE_WPS, Act.WPS_BROWSE, Act.WPS_CONTEXT, Act.WPS_MENU, Act.WPS_QUICKSCREEN)
+            Act.TREE_WPS, Act.WPS_BROWSE, Act.WPS_CONTEXT, Act.WPS_MENU, Act.WPS_QUICKSCREEN,
+            Act.BMS_DELETE, Act.YESNO_ACCEPT, Act.PS_EXIT, Act.PLA_UP)
     }
 }
 
@@ -155,7 +156,7 @@ fun ProvideWheel(host: WheelHost, depth: Int, screen: Screen, content: @Composab
     val cursor = remember(key) {
         // Deeper screens are behind us now (or ahead, new): forget where they were.
         host.memory.keys.removeAll { it.first > depth }
-        ListCursor(null).also { it.restoreTo = host.memory[depth to screen] }
+        ListCursor(null, memory = host.memory.getOrPut(key) { mutableMapOf() }).also { it.restoreTo = it.memory[null] }
     }
     androidx.compose.runtime.SideEffect { host.page = cursor }
     androidx.compose.runtime.CompositionLocalProvider(LocalListCursor provides cursor) { content() }
@@ -163,7 +164,7 @@ fun ProvideWheel(host: WheelHost, depth: Int, screen: Screen, content: @Composab
         if (!host.on) return@LaunchedEffect
         launch {
             // Like Rockbox, a menu keeps its selection while you're in a submenu.
-            snapshotFlow { cursor.active.current }.collect { cursor.active.saved()?.let { host.memory[key] = it } }
+            snapshotFlow { cursor.active.current }.collect { cursor.active.let { a -> a.saved()?.let { cursor.memory[a.key] = it } } }
         }
         snapshotFlow { Triple(cursor.version, cursor.child, cursor.child?.version) }.collect {
             androidx.compose.runtime.withFrameNanos { }

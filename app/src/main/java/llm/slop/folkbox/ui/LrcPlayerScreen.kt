@@ -277,6 +277,39 @@ fun LrcPlayerScreen(controller: MediaController?, nav: Nav) {
         }
     }
 
+    // The click wheel: lrcplayer.c handle_button() in CONTEXT_WPS.
+    var seekStep by remember { mutableLongStateOf(0L) }
+    WheelContext(RbContext.WPS) { a, _ ->
+        val c = controller
+        when (a) {
+            Act.WPS_BROWSE, Act.WPS_STOP -> { prefs.save(); nav.pop() }
+            Act.WPS_PLAY -> gridTap(1, 1)
+            Act.WPS_SKIPPREV -> gridTap(1, 0)
+            Act.WPS_SKIPNEXT -> gridTap(1, 2)
+            Act.WPS_VOLUP -> gridTap(0, 1)
+            Act.WPS_VOLDOWN -> gridTap(2, 1)
+            Act.WPS_MENU -> menu = true
+            Act.WPS_SEEKFWD, Act.WPS_SEEKBACK -> if (c != null && playing) {
+                val fwd = a == Act.WPS_SEEKFWD
+                val pos = seekTo
+                if (pos == null) {
+                    seekTo = elapsed
+                    seekStep = 1000L * store.int("scan min step").coerceAtLeast(1)
+                } else {
+                    val limit = maxOf(500L, (if (fwd) length - pos else pos) * 3 / 100)
+                    if (seekStep > limit) seekStep = limit
+                    seekTo = (pos + if (fwd) seekStep else -seekStep).coerceIn(0, (length - 100).coerceAtLeast(0))
+                    seekStep += seekStep shr (store.int("seek acceleration") + 3)
+                }
+            }
+            Act.WPS_STOPSEEK -> seekTo?.let { c?.seekTo(it); seekTo = null }
+            // ACTION_WPS_CONTEXT opens lrcplayer's editor, which Folkbox doesn't have.
+            Act.WPS_CONTEXT -> {}
+            else -> return@WheelContext false
+        }
+        true
+    }
+
     Column(Modifier.fillMaxSize().pointerInput(controller, prefs.autoscroll) {
         // keymap-touchscreen.c button_context_wps: a 3x3 grid.
         coroutineScope {

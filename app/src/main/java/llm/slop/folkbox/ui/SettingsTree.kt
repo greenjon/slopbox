@@ -58,7 +58,11 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
     val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
     val cat = store.catalog
+    val screen = nav.top
+    val depth = remember { nav.stack.size }
     val stack = remember {
+        @Suppress("UNCHECKED_CAST")
+        (nav.kept(screen) as? List<Page>)?.let { return@remember mutableStateListOf<Page>().apply { addAll(it) } }
         val root = cat.menu
         // The path from the root to the submenu titled [startAt] (searched depth first).
         fun find(m: RbMenuItem, name: String): List<RbMenuItem>? {
@@ -74,6 +78,8 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
     }
     // A "setting" shortcut opens just that setting (Rockbox do_setting_screen()).
     val single = remember { ShortcutView.setting.also { ShortcutView.setting = null } }
+    // Covered by the Quick Screen (say), come back in the same submenu.
+    DisposableEffect(Unit) { onDispose { if (single == null) nav.keep(depth, screen, stack.toList()) } }
     var settingMenu by remember { mutableStateOf<RbMenuItem?>(null) }
     var revision by remember { mutableIntStateOf(0) }
     var confirm by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
@@ -286,7 +292,8 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
         // The folder picker has its own title bar (its back asks to save).
         if (page !is Page.FolderSel && page !is Page.MainMenuCfg) TitleBar(if (page is Page.ContextItem) cat.str("LANG_ONPLAY_MENU_TITLE") else page.title, onBack = ::back)
         when (page) {
-            is Page.Menu -> RockList(Modifier.fillMaxSize()) {
+            // Each submenu its own scroll (they share this place in the composition).
+            is Page.Menu -> RockList(Modifier.fillMaxSize(), state = remember(page) { androidx.compose.foundation.lazy.LazyListState() }, cursorKey = page) {
                 items(page.item.items) { item ->
                     val setting = cat.settings.getOrNull(item.setting)
                     val ctxItem = contextItem(item)
@@ -322,6 +329,8 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                 val current = remember(revision, page) { page.current() }
                 val start = page.labels.indexOfFirst { it.first == current }.coerceAtLeast(0)
                 val state = rememberLazyListState((start - 3).coerceAtLeast(0))
+                // The click wheel: Rockbox's option screen (a list in CONTEXT_LIST), where Menu cancels.
+                WheelContext(RbContext.LIST) { a, _ -> if (a == Act.STD_MENU) { back(); true } else false }
                 page.note?.let { ListNote(it) }
                 RockList(Modifier.fillMaxSize(), state = state) {
                     items(page.labels) { (value, label) ->
@@ -348,7 +357,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                     }
                 }
             }
-            is Page.GraphicalEq -> GraphicalEq(store)
+            is Page.GraphicalEq -> GraphicalEq(store) { back() }
             is Page.Colour -> ColorPicker(store, page.which) { back() }
             is Page.Layouts -> {
                 // Rockbox lists .wps files; Folkbox has built-in layouts under skin names.
@@ -494,10 +503,12 @@ private sealed interface Page {
 @Composable
 private fun Dialog(text: String, buttons: List<Pair<String, () -> Unit>>) {
     androidx.compose.ui.window.Dialog(onDismissRequest = { buttons.last().second() }) {
-        Column(Modifier.background(Cabbie.backdrop)) {
-            ListNote(text)
-            buttons.forEachIndexed { i, (label, action) ->
-                RockRow(label, selected = i == 0, onClick = action)
+        ProvideListCursor {
+            Column(Modifier.background(Cabbie.backdrop)) {
+                ListNote(text)
+                buttons.forEachIndexed { i, (label, action) ->
+                    RockRow(label, selected = i == 0, onClick = action)
+                }
             }
         }
     }

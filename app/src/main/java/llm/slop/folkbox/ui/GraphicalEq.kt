@@ -74,7 +74,7 @@ import llm.slop.folkbox.SettingsStore
  * and repeat while held.
  */
 @Composable
-fun GraphicalEq(store: SettingsStore) {
+fun GraphicalEq(store: SettingsStore, onDone: () -> Unit = {}) {
     fun str(id: String) = store.catalog.str(id)
     var band by remember { mutableIntStateOf(0) }
     var mode by remember { mutableIntStateOf(GAIN) }
@@ -100,10 +100,30 @@ fun GraphicalEq(store: SettingsStore) {
         else -> str("LANG_EQUALIZER_BAND_Q")
     }).replaceFirst("%s", when (mode) { GAIN -> "(dB)"; CUTOFF -> "(Hz)"; else -> "" })
 
+    // The click wheel: eq_menu_graphical() in CONTEXT_SETTINGS_EQ. The wheel changes the value,
+    // Left / Right pick the band (wrapping), Select steps the edit mode, Menu leaves.
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    WheelContext(RbContext.SETTINGS) { a, _ ->
+        when (a) {
+            Act.SETTINGS_INC, Act.SETTINGS_INCREPEAT -> change(1, false)
+            Act.SETTINGS_DEC, Act.SETTINGS_DECREPEAT -> change(-1, false)
+            Act.STD_PREV, Act.STD_PREVREPEAT -> band = (band + SettingsStore.EQ_BANDS - 1) % SettingsStore.EQ_BANDS
+            Act.STD_NEXT, Act.STD_NEXTREPEAT -> band = (band + 1) % SettingsStore.EQ_BANDS
+            Act.STD_OK -> mode = if (mode == Q) TYPE else mode + 1
+            Act.STD_CANCEL -> onDone()
+            else -> return@WheelContext false
+        }
+        true
+    }
+    androidx.compose.runtime.LaunchedEffect(band) {
+        val seen = listState.layoutInfo.visibleItemsInfo
+        if (seen.isNotEmpty() && seen.none { it.index == band && it.offset >= 0 }) listState.animateScrollToItem(band)
+    }
+
     val say = rememberSay()
     Column(Modifier.fillMaxSize()) {
         BasicText(modeLine, Modifier.padding(horizontal = 10.dp, vertical = 6.dp), style = Cabbie.body)
-        RockList(Modifier.weight(1f).fillMaxWidth()) {
+        RockList(Modifier.weight(1f).fillMaxWidth(), state = listState) {
             items((0 until SettingsStore.EQ_BANDS).toList()) { i ->
                 val b = bands[i]
                 val sel = i == band

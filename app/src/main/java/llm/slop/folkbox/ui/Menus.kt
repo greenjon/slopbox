@@ -98,6 +98,8 @@ fun PlaylistScreen(controller: MediaController?, nav: Nav) {
 
     var saving by remember { mutableStateOf(false) }
     BackHandler(enabled = menuFor != null || saving) { menuFor = null; saving = false }
+    // playlist_viewer.c: Cancel while moving a track drops the move rather than leaving.
+    BackHandler(enabled = moving != null && menuFor == null && !saving) { moving = null }
     if (saving) { SavePlaylistScreen(onDone = { saving = false }); return }
     menuFor?.let { i ->
         val item = items.getOrNull(i) ?: run { menuFor = null; return }
@@ -281,6 +283,25 @@ fun QuickScreen(@Suppress("UNUSED_PARAMETER") controller: MediaController?, nav:
             else (if (i == labels.lastIndex) (if (noWrap) i else 0) else i + 1)
         if (labels[j].first != store.int(st)) haptics.tick()
         store.set(st, labels[j].first)
+    }
+
+    // The click wheel: Rockbox's Quick Screen keymap (button_context_quickscreen).
+    WheelContext(RbContext.QUICKSCREEN) { a, _ ->
+        when (a) {
+            Act.QS_TOP -> step(top, false)
+            Act.QS_DOWN -> step(bottom, true)
+            Act.QS_LEFT -> step(left, true)
+            Act.QS_RIGHT -> step(right, false)
+            Act.QS_VOLUP, Act.QS_VOLDOWN -> ctx.getSystemService(android.media.AudioManager::class.java)
+                .adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC,
+                    if (a == Act.QS_VOLUP) android.media.AudioManager.ADJUST_RAISE else android.media.AudioManager.ADJUST_LOWER,
+                    android.media.AudioManager.FLAG_SHOW_UI)
+            Act.STD_CANCEL -> nav.pop()
+            // QUICKSCREEN_GOTO_SHORTCUTS_MENU
+            Act.STD_CONTEXT -> { nav.pop(); nav.push(Screen.Shortcuts) }
+            else -> return@WheelContext false
+        }
+        true
     }
 
     Column(Modifier.fillMaxSize()) {

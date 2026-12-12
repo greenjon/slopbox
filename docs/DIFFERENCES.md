@@ -494,14 +494,25 @@ Anything new goes here in the same change that introduces it.
   - Lines outside a screen's scrolling list (a button above it, say) can't
     be reached with the wheel; tap them.
   - Menu from the main menu returns to the screens it came from, but a
-    settings submenu reopens at the top of Settings.
+    settings submenu reopens at the top of Settings (with the cursor on
+    the submenu you were in).
   - No beep at the end of a list.
   - The cursor (the line selector) is drawn only with the wheel on; with it
     off, lines highlight as before. A list keeps its cursor while you're
     in a screen below it, as Rockbox's do.
-  - The value screens, Quick Screen, Graphical EQ, Pitch, Colour Picker,
-    Bookmarks, Alarm Clock, Lrcplayer and Rater don't take the wheel yet.
-    Use touch there; Left (back) and Menu still work.
+  - Setting value screens are lists as in Rockbox, but the value changes
+    only when Select keeps it, not live as the cursor moves, and holding
+    Select doesn't reset it to the default.
+  - Yes/No questions take Select as Yes and anything else, even a turn
+    of the ring, as No, as Rockbox does; the wheel can't reach the
+    on-screen Yes and No lines.
+  - In the LRC Player, holding Select does nothing: Folkbox has no lyrics
+    editor.
+  - The Alarm Clock and other plugins use the plugin library's iPod keys,
+    where the combinations (Select+Menu to cancel, Select+Play to exit)
+    can't be pressed; Menu leaves the Alarm Clock, as on an iPod.
+  - The Rater's star keys are touch only: the While Playing Screen keeps
+    its Rockbox keys.
   - The wheel is hidden while TalkBack is on.
 - **While Playing Screen layouts.** Folkbox doesn't read `.wps` skins.
   Theme Settings › While Playing Screen picks one of Folkbox's own layouts,

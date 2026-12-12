@@ -140,4 +140,60 @@ class RbButtonsTest {
         assertEquals(0, ListCursor.target(1, -3, 5, wrap = false))
         assertEquals(4, ListCursor.target(0, -1, 5, wrap = true))
     }
+
+    @Test fun settingsScreens() {
+        assertEquals(listOf(Act.SETTINGS_INC, Act.SETTINGS_INCREPEAT, Act.SETTINGS_DEC),
+            actions(RbContext.SETTINGS, Btn.SCROLL_FWD, Btn.SCROLL_FWD or rep, Btn.SCROLL_BACK))
+        assertEquals(Act.STD_PREV, actions(RbContext.SETTINGS, Btn.LEFT)[0])
+        assertEquals(Act.STD_NEXT, actions(RbContext.SETTINGS, Btn.RIGHT)[0])
+        assertEquals(listOf(Act.UNKNOWN, Act.STD_OK), actions(RbContext.SETTINGS, Btn.SELECT, Btn.SELECT or rel))
+        assertEquals(Act.STD_CANCEL, actions(RbContext.SETTINGS, Btn.MENU, Btn.MENU or rel)[1])
+    }
+
+    @Test fun yesNoAcceptsOnSelectPress() {
+        assertEquals(Act.YESNO_ACCEPT, actions(RbContext.YESNO, Btn.SELECT)[0])
+        assertEquals(Act.STD_CANCEL, actions(RbContext.YESNO, Btn.PLAY)[0])
+        // The wheel falls through to the standard map, which the screen treats as No.
+        assertEquals(Act.STD_NEXT, actions(RbContext.YESNO, Btn.SCROLL_FWD)[0])
+    }
+
+    @Test fun bookmarksHeldMenuDeletes() {
+        assertEquals(Act.BMS_DELETE, actions(RbContext.BOOKMARKS, Btn.MENU, Btn.MENU or rep)[1])
+        assertEquals(Act.STD_MENU, actions(RbContext.BOOKMARKS, Btn.MENU, Btn.MENU or rel)[1])
+        // Deleting waits for the release, so holding on deletes only one.
+        val km = Keymap()
+        assertEquals(Act.BMS_DELETE, actions(RbContext.BOOKMARKS, Btn.MENU, Btn.MENU or rep, km = km)[1])
+        km.waitForRelease()
+        assertEquals(listOf(Act.NONE, Act.NONE, Act.STD_NEXT),
+            actions(RbContext.BOOKMARKS, Btn.MENU or rep, Btn.MENU or rel, Btn.SCROLL_FWD, km = km))
+    }
+
+    @Test fun quickScreen() {
+        assertEquals(listOf(Act.QS_TOP, Act.QS_DOWN, Act.QS_LEFT, Act.QS_RIGHT).map { listOf(it) },
+            listOf(Btn.MENU, Btn.PLAY, Btn.LEFT, Btn.RIGHT).map { actions(RbContext.QUICKSCREEN, it) })
+        assertEquals(Act.STD_CANCEL, actions(RbContext.QUICKSCREEN, Btn.SELECT, Btn.SELECT or rel)[1])
+        assertEquals(Act.STD_CONTEXT, actions(RbContext.QUICKSCREEN, Btn.SELECT, Btn.SELECT or rep)[1])
+        assertEquals(Act.QS_VOLUP, actions(RbContext.QUICKSCREEN, Btn.SCROLL_FWD)[0])
+    }
+
+    @Test fun pitchScreen() {
+        assertEquals(listOf(Act.PS_INC_SMALL, Act.PS_INC_BIG),
+            actions(RbContext.PITCH, Btn.SCROLL_FWD, Btn.SCROLL_FWD or rep))
+        assertEquals(listOf(Act.PS_NUDGE_LEFT, Act.PS_SLOWER, Act.PS_NUDGE_LEFTOFF),
+            actions(RbContext.PITCH, Btn.LEFT, Btn.LEFT or rep, Btn.LEFT or rel))
+        assertEquals(Act.PS_TOGGLE_MODE, actions(RbContext.PITCH, Btn.PLAY)[0])
+        assertEquals(Act.PS_EXIT, actions(RbContext.PITCH, Btn.MENU)[0])
+        assertEquals(Act.PS_RESET, actions(RbContext.PITCH, Btn.SELECT, Btn.SELECT or rep)[1])
+        assertEquals(Act.PS_EXIT, actions(RbContext.PITCH, Btn.SELECT, Btn.SELECT or rel)[1])
+    }
+
+    @Test fun pluginContext() {
+        assertEquals(listOf(Act.PLA_UP, Act.PLA_UP_REPEAT), actions(RbContext.PLUGIN, Btn.MENU, Btn.MENU or rep))
+        assertEquals(Act.PLA_DOWN, actions(RbContext.PLUGIN, Btn.PLAY)[0])
+        assertEquals(listOf(Act.PLA_SELECT, Act.PLA_SELECT_REL),
+            actions(RbContext.PLUGIN, Btn.SELECT, Btn.SELECT or rel))
+        assertEquals(Act.PLA_SCROLL_FWD, actions(RbContext.PLUGIN, Btn.SCROLL_FWD)[0])
+        // No standard map behind it.
+        assertEquals(Act.UNKNOWN, actions(RbContext.PLUGIN, Btn.MENU, Btn.MENU or rel)[1])
+    }
 }

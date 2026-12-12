@@ -36,7 +36,16 @@ import androidx.compose.runtime.withFrameNanos
  * on the screen gives its own, which then takes the wheel ([active]).
  */
 @OptIn(ExperimentalFoundationApi::class)
-class ListCursor(private val lazy: LazyListState?) {
+class ListCursor(
+    private val lazy: LazyListState?,
+    /** Names this list among those that take turns on one screen (the Settings submenus), see [memory]. */
+    val key: Any? = null,
+    /**
+     * The screen cursor's record of where each keyed list's cursor was ([saved]), so a submenu
+     * opens where it was left, as Rockbox menus do. Shared with the [WheelHost] for the screen.
+     */
+    val memory: MutableMap<Any?, Pair<Int, Int>> = mutableMapOf(),
+) {
     /** One registered line. */
     class Row {
         /** The item's index in a lazy list, -1 outside one. */
@@ -60,15 +69,23 @@ class ListCursor(private val lazy: LazyListState?) {
     /** Where the cursor was when this screen was last shown ([saved]); it wins over a line's selected. */
     var restoreTo: Pair<Int, Int>? = null
 
-    /** A [RockList]'s cursor on this screen, which takes the wheel (and the place to restore). */
-    private var childState = mutableStateOf<ListCursor?>(null)
-    var child: ListCursor?
-        get() = childState.value
-        set(value) {
-            if (value != null && value.restoreTo == null) { value.restoreTo = restoreTo; restoreTo = null }
-            childState.value = value
-        }
+    /**
+     * Cursors of a [RockList] or a dialog on this screen ([ProvideListCursor]); the newest
+     * takes the wheel, and the first gets the place to restore.
+     */
+    private val children = androidx.compose.runtime.mutableStateListOf<ListCursor>()
+    val child: ListCursor? get() = children.lastOrNull()
     val active: ListCursor get() = child ?: this
+
+    fun attach(c: ListCursor) {
+        if (c.restoreTo == null) {
+            c.restoreTo = if (c.key != null) memory[c.key] else restoreTo
+            if (c.key == null) restoreTo = null
+        }
+        children += c
+    }
+
+    fun detach(c: ListCursor) { children.remove(c) }
 
     /** Rows are registered in composition order; [selected] places the cursor, as Rockbox starts a choice on its value. */
     fun register(row: Row, selected: Boolean) {
@@ -86,13 +103,22 @@ class ListCursor(private val lazy: LazyListState?) {
     private fun ordered() = rows.sortedWith(compareBy<Row>({ it.item }, { it.top }))
 
     /** With no cursor yet, the line [restoreTo] names when it's on screen, else the first. */
-    fun place() {
+    suspend fun place() {
         val saved = restoreTo
         restoreTo = null
         if (current != null) return
-        val list = ordered()
-        current = saved?.let { (item, n) -> if (item >= 0) list.firstOrNull { it.item == item } else list.getOrNull(n) }
-            ?: list.firstOrNull()
+        fun find() = ordered().let { list ->
+            saved?.let { (item, n) -> if (item >= 0) list.firstOrNull { it.item == item } else list.getOrNull(n) }
+        }
+        var row = find()
+        // A lazy list's line that isn't composed: scroll to it first.
+        if (row == null && lazy != null && saved != null && saved.first >= 0) {
+            lazy.scrollToItem(saved.first)
+            withFrameNanos { }
+            if (current != null) return
+            row = find()
+        }
+        current = row ?: ordered().firstOrNull()
     }
 
     /** Where the cursor is, for [place] when the screen comes back: its item and place in order. */
@@ -153,6 +179,21 @@ class ListCursor(private val lazy: LazyListState?) {
             }
         }
     }
+}
+
+/**
+ * Gives [content] its own cursor, which takes the wheel from the screen's while it's
+ * composed: a [RockList], or a dialog drawn over the screen.
+ */
+@Composable
+fun ProvideListCursor(lazy: LazyListState? = null, key: Any? = null, content: @Composable () -> Unit) {
+    val parent = LocalListCursor.current
+    val cursor = androidx.compose.runtime.remember(lazy, key) { ListCursor(lazy, key) }
+    androidx.compose.runtime.DisposableEffect(parent, cursor) {
+        parent?.attach(cursor)
+        onDispose { parent?.detach(cursor) }
+    }
+    CompositionLocalProvider(LocalListCursor provides cursor) { content() }
 }
 
 /** The screen's (or its [RockList]'s) cursor, for [RockRow]. */

@@ -180,6 +180,28 @@ fun PitchScreen(nav: Nav) {
         else -> if (t == Touch.PRESS) Ps.RESET else null
     }
 
+    // The click wheel: Rockbox's pitch screen keymap (button_context_pitchscreen).
+    WheelContext(RbContext.PITCH) { a, _ ->
+        val ps = when (a) {
+            Act.PS_INC_SMALL -> Ps.INC_SMALL
+            Act.PS_INC_BIG -> Ps.INC_BIG
+            Act.PS_DEC_SMALL -> Ps.DEC_SMALL
+            Act.PS_DEC_BIG -> Ps.DEC_BIG
+            Act.PS_NUDGE_LEFT -> Ps.NUDGE_LEFT
+            Act.PS_NUDGE_LEFTOFF -> Ps.NUDGE_LEFTOFF
+            Act.PS_NUDGE_RIGHT -> Ps.NUDGE_RIGHT
+            Act.PS_NUDGE_RIGHTOFF -> Ps.NUDGE_RIGHTOFF
+            Act.PS_SLOWER -> Ps.SLOWER
+            Act.PS_FASTER -> Ps.FASTER
+            Act.PS_RESET -> Ps.RESET
+            Act.PS_TOGGLE_MODE -> Ps.TOGGLE_MODE
+            Act.PS_EXIT -> Ps.EXIT
+            else -> return@WheelContext false
+        }
+        act(ps)
+        true
+    }
+
     @Suppress("UNUSED_EXPRESSION") rev
     val say = rememberSay()
     val semi = semitoneMode()

@@ -5,16 +5,16 @@ Landing page: website/templates/index.html + website/assets, with images made fr
               fastlane/metadata (the store listing's icon, feature graphic and screenshots).
 Manual:       docs/manual, plus docs/DIFFERENCES.md, built with MkDocs Material into <out>/manual/.
 
+Layout, the web ring strip, header and footer come from greenjon-web's kit (a sibling checkout, or $GREENJON_WEB).
 Needs Pillow and PyYAML, and mkdocs with mkdocs-material on PATH.
 Usage: python3 scripts/build_website.py [--out DIR]
 """
 import argparse
-import re
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import date
 from pathlib import Path
 
 import yaml
@@ -26,6 +26,18 @@ GITHUB_URL = "https://github.com/greenjon/folkbox"
 SITE_HOST = "folkbox.greenjon.com"
 SITE_URL = f"https://{SITE_HOST}"
 STORE = ROOT / "fastlane/metadata/android/en-US/images"
+KIT = Path(os.environ.get("GREENJON_WEB", ROOT.parent / "greenjon-web")) / "kit"
+if not (KIT / "sitekit.py").exists():
+    sys.exit(f"greenjon-web's kit not found at {KIT}: clone github.com/greenjon/greenjon-web next to this repo, or set GREENJON_WEB")
+sys.path.insert(0, str(KIT))
+import sitekit  # noqa: E402
+
+SITE = sitekit.Site(
+    id="folkbox", name="Folkbox", host=SITE_HOST,
+    nav=[("Features", "#features"), ("Manual", "manual/"), ("Source", GITHUB_URL)],
+    cta=("Download", "#download"),
+    footer=f"""<p>Folkbox is free software under the GNU General Public License, version 2 or later. The manual is under the GNU FDL. Rockbox's full credits are in the app (System › Credits).</p>
+      <p><a href="{GITHUB_URL}">Source code</a> · <a href="{GITHUB_URL}/issues">Report a problem</a> · <a href="manual/">Manual</a></p>""")
 
 
 def latest_release() -> str:
@@ -86,24 +98,15 @@ def build_manual(out: Path) -> None:
 
 
 def build_landing(out: Path, release: str) -> None:
-    subs = {"{{GITHUB_URL}}": GITHUB_URL, "{{SITE_URL}}": SITE_URL,
-            "{{VERSION}}": release.removeprefix("v"), "{{TAG}}": release, "{{YEAR}}": str(date.today().year)}
-    for name in ("templates/index.html", "static/404.html", "static/robots.txt"):
-        text = (WEB / name).read_text()
-        for k, v in subs.items():
-            text = text.replace(k, v)
-        (out / Path(name).name).write_text(text)
+    subs = sitekit.chrome(SITE) | {"{{GITHUB_URL}}": GITHUB_URL, "{{VERSION}}": release.removeprefix("v"), "{{TAG}}": release}
+    sitekit.write_page(WEB / "templates/index.html", out / "index.html", subs)
     shutil.copytree(WEB / "assets", out / "assets", dirs_exist_ok=True, ignore=shutil.ignore_patterns("manual.css"))
-    (out / "CNAME").write_text(SITE_HOST + "\n")  # GitHub Pages custom domain
-    (out / ".nojekyll").write_text("")
-    pages = [f"{SITE_URL}/", f"{SITE_URL}/manual/"] + [
-        f"{SITE_URL}/manual/{p.parent.relative_to(out / 'manual')}/"
+    pages = ["", "manual/"] + [
+        f"manual/{p.parent.relative_to(out / 'manual')}/"
         for p in sorted((out / "manual").rglob("index.html"))
         if p.parent not in (out / "manual", out / "manual/search")
     ]
-    urls = "\n".join(f"  <url><loc>{u}</loc><lastmod>{date.today()}</lastmod></url>" for u in pages)
-    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
-                                     f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
+    sitekit.finalize(out, SITE, pages)
 
 
 def main() -> int:
@@ -117,9 +120,6 @@ def main() -> int:
     build_manual(out)
     build_landing(out, release)
     build_images(out)
-    left = re.findall(r"\{\{[A-Z_]+\}\}", (out / "index.html").read_text())
-    if left:
-        sys.exit(f"unfilled placeholders in index.html: {left}")
     print(f"Site built in {out} (download button: {release}). Publish with scripts/publish_site.sh.")
     return 0
 

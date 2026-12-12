@@ -1,58 +1,22 @@
-/* folkbox.greenjon.com landing page: black and Folkbox gold, after the logo and the app's cabbiev2 bars. */
+/* folkbox.greenjon.com theme: black and Folkbox gold, after the logo and the app's cabbiev2 bars.
+   The layout is greenjon-web's kit/base.css (assets/kit/base.css); this file sets its colors and adds Folkbox's own sections. */
 :root {
   --bg: #000;
   --panel: #141414;
   --line: #2a2a2a;
   --text: #ececec;
   --muted: #a8a8a8;
-  --gold: #f5b000;
-  --gold-hi: #ffd24a;
-  --radius: 14px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --accent: #f5b000;
+  --accent-hi: #ffd24a;
+  --on-accent: #000;
   color-scheme: dark;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; font-size: 17px; }
-a { color: var(--gold); }
-a:hover { color: var(--gold-hi); }
-:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
-img { max-width: 100%; height: auto; }
-code { background: #222; padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.92em; }
-h1, h2, h3 { line-height: 1.2; }
-h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.4em; text-align: center; }
-h3 { color: var(--gold); margin: 0 0 0.4em; font-size: 1.15rem; }
+code { background: #222; border: 0; }
 
-.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-.narrow { max-width: 760px; }
-.skip { position: absolute; left: -9999px; }
-.skip:focus { left: 12px; top: 12px; background: var(--gold); color: #000; padding: 8px 12px; z-index: 10; }
-
-/* Header */
-.site-header { position: sticky; top: 0; z-index: 5; background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(8px);
-  border-bottom: 3px solid var(--gold); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.2rem; }
-.brand img { border-radius: 7px; }
-nav { display: flex; gap: 22px; align-items: center; }
-nav a { color: var(--text); text-decoration: none; font-weight: 600; }
-nav a:hover { color: var(--gold); }
-.nav-cta { background: var(--gold); color: #000 !important; padding: 6px 14px; border-radius: 999px; }
-
-/* Hero */
-.hero { padding: 48px 0 24px; text-align: center; }
-.hero h1 { margin: 0 auto 24px; max-width: 900px; }
 .hero-logo { display: block; width: 100%; }
-.lede { font-size: 1.25rem; max-width: 720px; margin: 0 auto 28px; color: var(--text); }
-.cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-.fineprint { color: var(--muted); font-size: 0.92rem; margin-top: 18px; }
-
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 999px; font-weight: 700;
-  text-decoration: none; border: 2px solid var(--gold); color: var(--gold); }
-.btn:hover { background: #1c1600; color: var(--gold-hi); }
 .btn-primary { background: linear-gradient(#ffd24a, #f5b000 55%, #d99a00); color: #000; border-color: #d99a00;
   box-shadow: 0 2px 0 #7a5600; }
-.btn-primary:hover { background: linear-gradient(#ffe07a, #ffc21a 55%, #e6a600); color: #000; }
+.btn-primary:hover { background: linear-gradient(#ffe07a, #ffc21a 55%, #e6a600); color: #000; border-color: #d99a00; }
 .ver { font-weight: 500; opacity: 0.75; }
 
 /* Screenshots: a row that scrolls sideways on small screens */
@@ -64,29 +28,10 @@ nav a:hover { color: var(--gold); }
 .shots figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
 @media (max-width: 1150px) { .shots-track { justify-content: flex-start; } }
 
-/* Features and download */
-.features, .download { padding: 64px 0; border-top: 1px solid var(--line); }
-.section-lede { text-align: center; color: var(--muted); font-size: 1.1rem; margin: 0 auto 36px; max-width: 640px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-.grid.single { grid-template-columns: 1fr; max-width: 640px; margin: 28px auto 0; }
-.grid article { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--gold);
-  border-radius: var(--radius); padding: 22px; }
-.grid article p { margin: 0 0 0.8em; }
-.grid article p:last-child { margin-bottom: 0; }
 .next-steps { text-align: center; margin-top: 32px; }
-
-.rockbox { padding: 64px 0; background: var(--panel); border-top: 1px solid var(--line); }
-
-/* Footer */
-.site-footer { padding: 36px 0; border-top: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem; text-align: center; }
-.footer-inner p { margin: 0.4em 0; }
+.rockbox { background: var(--panel); }
 
 @media (max-width: 640px) {
-  body { font-size: 16px; }
-  nav { gap: 14px; }
-  nav a:not(.nav-cta):nth-child(1), nav a:nth-child(3) { display: none; }
-  .hero { padding-top: 28px; }
-  .lede { font-size: 1.1rem; }
   .shots figure { flex-basis: 170px; }
+  .site-nav a:nth-child(1), .site-nav a:nth-child(3) { display: none; }  /* Features, Source: keep Manual and Download */
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

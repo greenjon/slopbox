@@ -230,6 +230,31 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         }
     }
 
+    /** The entry whose length is being read from its tags, by [fillLength]. */
+    private var lengthReading: Entry? = null
+
+    /**
+     * Rockbox knows a track's length from its id3 data before it plays. The engine
+     * only reports it once it opens the track, so a current track it hasn't opened
+     * (restored paused, or chosen while paused) gets it from the file's tags.
+     */
+    private fun fillLength(e: Entry?) {
+        if (e == null || engineActive || e.durationMs != C.TIME_UNSET || lengthReading === e) return
+        if (e.tagsRead) { e.tags?.lengthMs?.takeIf { it > 0 }?.let { e.durationMs = it }; return }
+        lengthReading = e
+        scope.launch {
+            val tags = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                e.uri?.let { RockboxTagFile.read(context, it)?.tags }
+            }
+            if (lengthReading === e) lengthReading = null
+            if (!e.tagsRead) { e.tagsRead = true; e.tags = tags }
+            if (e.durationMs == C.TIME_UNSET && (tags?.lengthMs ?: 0) > 0) {
+                e.durationMs = tags!!.lengthMs
+                invalidateState()
+            }
+        }
+    }
+
     private fun tagsOf(e: Entry): Engine.RockboxTags? {
         if (!e.tagsRead) {
             e.tagsRead = true
@@ -748,6 +773,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             Player.COMMAND_SET_SHUFFLE_MODE,
             Player.COMMAND_SET_REPEAT_MODE,
         ).build()
+        fillLength(entries.getOrNull(index))
         val playlist = entries.map { e ->
             MediaItemData.Builder(e.uid)
                 .setMediaItem(e.item)

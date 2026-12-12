@@ -302,10 +302,9 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
         val info = remember(s.item?.mediaId, s.durationMs) { Engine.trackInfo() }
         val stats = s.item?.mediaId?.let { llm.slop.folkbox.ui.db.TagDb.statsOf(it) }
         val state = llm.slop.folkbox.skin.SkinState(
-            // The player has no duration for a track restored paused until it plays; the tags have it.
-            track = skinTrack(s.item, tags, title, artist, album, s.durationMs.takeIf { it > 0 } ?: tags.lengthMs, info.codec, info.bitrate, info.frequency,
+            track = skinTrack(s.item, tags, title, artist, album, s.durationMs, info.codec, info.bitrate, info.frequency,
                 stats?.playcount ?: 0, stats?.rating ?: 0),
-            next = s.next?.let { skinTrack(it, nextTags, nextTitle, nextArtist, nextTags.album, nextTags.lengthMs, "", 0, 0L, 0, 0) },
+            next = s.next?.let { skinTrack(it, nextTags, nextTitle, nextArtist, nextTags.album, 0L, "", 0, 0L, 0, 0) },
             elapsedMs = preview ?: s.positionMs,
             status = when { s.ended -> 0; s.playing -> 1; else -> 2 },
             position = s.index + 1,

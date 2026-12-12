@@ -17,6 +17,15 @@
     <string name="settings_size_large">Handia</string>
     <string name="settings_size_huge">Erraldoia</string>
     <string name="settings_bottom_nav">Nabigazioa Behean</string>
+    <string name="settings_click_wheel">Klik-gurpila</string>
+    <string name="settings_wheel_side">Gurpilaren aldea horizontalean</string>
+    <string name="settings_side_right">Eskubia</string>
+    <string name="settings_side_left">Ezkerra</string>
+    <string name="settings_side_none">Bat ere ez</string>
+    <string name="settings_wheel_sensitivity">Gurpilaren sentikortasuna</string>
+    <string name="settings_sens_low">Baxua</string>
+    <string name="settings_sens_normal">Normala</string>
+    <string name="settings_sens_high">Altua</string>
     <string name="settings_rater_skip_rated">Baloratzailea: Saltatu Baloratutako Pistak</string>
     <string name="settings_rater_next">Baloratzailea: Hurrengo Pista Baloratu Ondoren</string>
     <string name="settings_min_stars">Gutxieneko Izarrak</string>

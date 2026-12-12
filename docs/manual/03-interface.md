@@ -55,6 +55,33 @@ Every menu and browser is a list.
 - **Dimmed lines** in the Settings menu are settings Folkbox doesn't act on
   yet. You can still change them and they're saved.
 
+## The click wheel
+
+*Settings › Theme Settings › Folkbox › Click Wheel* puts a scroll wheel
+below the screen (beside it in landscape), worked as Rockbox works an iPod.
+Touch still works everywhere.
+
+- **Turn the ring** to move the cursor through a list. Turn fast and it
+  speeds up. On the While Playing Screen the ring sets the volume.
+- **Select** (the middle): open the line under the cursor. Hold it for the
+  line's context menu. On the While Playing Screen, Select goes back to
+  browsing, and holding it opens the context menu.
+- **Menu** (top): to the main menu; from the main menu, back where you
+  were. Hold it for the Quick Screen.
+- **Left**: back. On the While Playing Screen, the previous track; hold it
+  to rewind.
+- **Right**: open, like Select. On the While Playing Screen, the next track;
+  hold it to fast-forward.
+- **Play** (bottom): play or pause on the While Playing Screen; elsewhere it
+  opens the While Playing Screen. Hold it to stop.
+
+A touch on a button counts once you hold still for a moment or lift your
+finger; if your thumb moves first, it turns the ring instead.
+*Settings › General Settings › Display › Scrolling › List Wraparound*
+decides whether a list goes round from the last line to the first.
+With *Voice Menus* on, each line is spoken as the cursor reaches it.
+The wheel is hidden while TalkBack is on.
+
 ## The mini-player
 
 While something is loaded, a strip at the bottom of the list screens shows

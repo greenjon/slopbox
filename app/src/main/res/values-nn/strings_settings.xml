@@ -17,6 +17,15 @@
     <string name="settings_size_large">Stor</string>
     <string name="settings_size_huge">Enorm</string>
     <string name="settings_bottom_nav">Navigasjon nedst</string>
+    <string name="settings_click_wheel">Klikkhjul</string>
+    <string name="settings_wheel_side">Sida til hjulet i liggjande modus</string>
+    <string name="settings_side_right">Høgre</string>
+    <string name="settings_side_left">Venstre</string>
+    <string name="settings_side_none">Ingen</string>
+    <string name="settings_wheel_sensitivity">Kjensla til hjulet</string>
+    <string name="settings_sens_low">Låg</string>
+    <string name="settings_sens_normal">Vanleg</string>
+    <string name="settings_sens_high">Høg</string>
     <string name="settings_rater_skip_rated">Vurdering: hopp over vurderte spor</string>
     <string name="settings_rater_next">Vurdering: neste spor etter vurdering</string>
     <string name="settings_min_stars">Minimum stjerner</string>

@@ -17,6 +17,15 @@
     <string name="settings_size_large">ใหญ่</string>
     <string name="settings_size_huge">ใหญ่มาก</string>
     <string name="settings_bottom_nav">แถบนำทางด้านล่าง</string>
+    <string name="settings_click_wheel">ล้อคลิก</string>
+    <string name="settings_wheel_side">ด้านของล้อในแนวนอน</string>
+    <string name="settings_side_right">ขวา</string>
+    <string name="settings_side_left">ซ้าย</string>
+    <string name="settings_side_none">ไม่มี</string>
+    <string name="settings_wheel_sensitivity">ความไวของล้อ</string>
+    <string name="settings_sens_low">ต่ำ</string>
+    <string name="settings_sens_normal">ปกติ</string>
+    <string name="settings_sens_high">สูง</string>
     <string name="settings_rater_skip_rated">ให้คะแนน: ข้ามเพลงที่ให้คะแนนแล้ว</string>
     <string name="settings_rater_next">ให้คะแนน: เพลงถัดไปหลังให้คะแนน</string>
     <string name="settings_min_stars">ดาวขั้นต่ำ</string>

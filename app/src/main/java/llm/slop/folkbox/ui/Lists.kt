@@ -42,6 +42,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -168,7 +171,24 @@ fun RockRow(
     val pressed by source.collectIsPressedAsState()
     val haptics = rememberHaptics()
     val say = rememberSay()
-    val hit = (selected || pressed) && enabled
+    // The click wheel's cursor: the line registers while it's on screen; with the wheel on,
+    // the cursor (which [selected] places at first) is the highlighted line, and a touch moves it.
+    val cursor = LocalListCursor.current
+    val wheel = wheelOn() && cursor != null
+    val row = if (cursor != null) remember(cursor) { ListCursor.Row() } else null
+    if (row != null) {
+        row.item = LocalLazyIndex.current
+        row.enabled = enabled
+        row.text = text
+        row.onClick = onClick
+        row.onLongClick = onLongClick
+        androidx.compose.runtime.DisposableEffect(cursor, row) {
+            cursor!!.register(row, selected)
+            onDispose { cursor.unregister(row) }
+        }
+        androidx.compose.runtime.LaunchedEffect(pressed) { if (pressed && wheel) cursor!!.current = row }
+    }
+    val hit = (if (wheel) cursor!!.current === row || pressed else selected || pressed) && enabled
     // Rockbox Line Selector Type: a bar (inverse, solid or gradient), or Pointer (a cursor, no bar).
     val selBrush = Cabbie.selector
     val bar = hit && selBrush != null
@@ -181,6 +201,9 @@ fun RockRow(
     Column {
         Row(
             Modifier
+                .then(if (row != null) Modifier
+                    .bringIntoViewRequester(row.bring)
+                    .onGloballyPositioned { row.top = it.positionInRoot().y } else Modifier)
                 .fillMaxWidth()
                 .heightIn(min = 56.dp * Cabbie.scale.coerceAtLeast(1f))
                 .then(if (bar) Modifier.background(selBrush!!) else Modifier)

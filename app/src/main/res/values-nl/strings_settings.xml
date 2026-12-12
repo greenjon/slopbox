@@ -17,6 +17,15 @@
     <string name="settings_size_large">Groot</string>
     <string name="settings_size_huge">Enorm</string>
     <string name="settings_bottom_nav">Navigatie onderaan</string>
+    <string name="settings_click_wheel">Klikwiel</string>
+    <string name="settings_wheel_side">Wielkant in liggende stand</string>
+    <string name="settings_side_right">Rechts</string>
+    <string name="settings_side_left">Links</string>
+    <string name="settings_side_none">Geen</string>
+    <string name="settings_wheel_sensitivity">Gevoeligheid van het wiel</string>
+    <string name="settings_sens_low">Laag</string>
+    <string name="settings_sens_normal">Normaal</string>
+    <string name="settings_sens_high">Hoog</string>
     <string name="settings_rater_skip_rated">Beoordelaar: beoordeelde nummers overslaan</string>
     <string name="settings_rater_next">Beoordelaar: volgend nummer na beoordeling</string>
     <string name="settings_min_stars">Minimum aantal sterren</string>

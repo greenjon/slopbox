@@ -17,6 +17,15 @@
     <string name="settings_size_large">Stór</string>
     <string name="settings_size_huge">Mjög stór</string>
     <string name="settings_bottom_nav">Yfirlitsstika neðst</string>
+    <string name="settings_click_wheel">Smellihjól</string>
+    <string name="settings_wheel_side">Hlið hjólsins í láréttri stöðu</string>
+    <string name="settings_side_right">Hægri</string>
+    <string name="settings_side_left">Vinstri</string>
+    <string name="settings_side_none">Ekkert</string>
+    <string name="settings_wheel_sensitivity">Næmi hjólsins</string>
+    <string name="settings_sens_low">Lítið</string>
+    <string name="settings_sens_normal">Venjulegur</string>
+    <string name="settings_sens_high">Mikið</string>
     <string name="settings_rater_skip_rated">Mat: sleppa metnum lögum</string>
     <string name="settings_rater_next">Mat: næsta lag eftir mat</string>
     <string name="settings_min_stars">Lágmarksstjörnur</string>

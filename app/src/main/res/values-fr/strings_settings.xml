@@ -17,6 +17,15 @@
     <string name="settings_size_large">Grande</string>
     <string name="settings_size_huge">Très grande</string>
     <string name="settings_bottom_nav">Navigation en bas</string>
+    <string name="settings_click_wheel">Molette cliquable</string>
+    <string name="settings_wheel_side">Côté de la molette en paysage</string>
+    <string name="settings_side_right">Droite</string>
+    <string name="settings_side_left">Gauche</string>
+    <string name="settings_side_none">Aucun</string>
+    <string name="settings_wheel_sensitivity">Sensibilité de la molette</string>
+    <string name="settings_sens_low">Faible</string>
+    <string name="settings_sens_normal">Normale</string>
+    <string name="settings_sens_high">Élevée</string>
     <string name="settings_rater_skip_rated">Notation : ignorer les pistes notées</string>
     <string name="settings_rater_next">Notation : piste suivante après la note</string>
     <string name="settings_min_stars">Étoiles minimum</string>

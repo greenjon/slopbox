@@ -17,6 +17,15 @@
     <string name="settings_size_large">كبير</string>
     <string name="settings_size_huge">ضخم</string>
     <string name="settings_bottom_nav">التنقل في الأسفل</string>
+    <string name="settings_click_wheel">عجلة النقر</string>
+    <string name="settings_wheel_side">جهة العجلة في الوضع الأفقي</string>
+    <string name="settings_side_right">يمين</string>
+    <string name="settings_side_left">يسار</string>
+    <string name="settings_side_none">لا شيء</string>
+    <string name="settings_wheel_sensitivity">حساسية العجلة</string>
+    <string name="settings_sens_low">منخفضة</string>
+    <string name="settings_sens_normal">عادي</string>
+    <string name="settings_sens_high">عالية</string>
     <string name="settings_rater_skip_rated">المقيِّم: تخطي المقاطع المقيَّمة</string>
     <string name="settings_rater_next">المقيِّم: المقطع التالي بعد التقييم</string>
     <string name="settings_min_stars">الحد الأدنى للنجوم</string>

@@ -17,6 +17,15 @@
     <string name="settings_size_large">Malaki</string>
     <string name="settings_size_huge">Napakalaki</string>
     <string name="settings_bottom_nav">Nasa Ibaba ang Nabigasyon</string>
+    <string name="settings_click_wheel">Click Wheel</string>
+    <string name="settings_wheel_side">Gilid ng Wheel sa Landscape</string>
+    <string name="settings_side_right">Kanan</string>
+    <string name="settings_side_left">Kaliwa</string>
+    <string name="settings_side_none">Wala</string>
+    <string name="settings_wheel_sensitivity">Sensitivity ng Wheel</string>
+    <string name="settings_sens_low">Mababa</string>
+    <string name="settings_sens_normal">Karaniwan</string>
+    <string name="settings_sens_high">Mataas</string>
     <string name="settings_rater_skip_rated">Rater: Laktawan ang mga Na-rate na Track</string>
     <string name="settings_rater_next">Rater: Susunod na Track Pagkatapos Mag-rate</string>
     <string name="settings_min_stars">Pinakamababang Bituin</string>

@@ -17,6 +17,15 @@
     <string name="settings_size_large">Veľká</string>
     <string name="settings_size_huge">Obrovská</string>
     <string name="settings_bottom_nav">Navigácia dole</string>
+    <string name="settings_click_wheel">Klikacie koliesko</string>
+    <string name="settings_wheel_side">Strana kolieska na šírku</string>
+    <string name="settings_side_right">Vpravo</string>
+    <string name="settings_side_left">Vľavo</string>
+    <string name="settings_side_none">Žiadna</string>
+    <string name="settings_wheel_sensitivity">Citlivosť kolieska</string>
+    <string name="settings_sens_low">Nízka</string>
+    <string name="settings_sens_normal">Normálna</string>
+    <string name="settings_sens_high">Vysoká</string>
     <string name="settings_rater_skip_rated">Hodnotenie: preskakovať hodnotené stopy</string>
     <string name="settings_rater_next">Hodnotenie: nasledujúca stopa po hodnotení</string>
     <string name="settings_min_stars">Minimum hviezdičiek</string>

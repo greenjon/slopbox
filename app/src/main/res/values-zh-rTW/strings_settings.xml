@@ -17,6 +17,15 @@
     <string name="settings_size_large">大</string>
     <string name="settings_size_huge">特大</string>
     <string name="settings_bottom_nav">導覽列置於底部</string>
+    <string name="settings_click_wheel">點按式轉盤</string>
+    <string name="settings_wheel_side">橫向時轉盤位置</string>
+    <string name="settings_side_right">靠右</string>
+    <string name="settings_side_left">靠左</string>
+    <string name="settings_side_none">無</string>
+    <string name="settings_wheel_sensitivity">轉盤靈敏度</string>
+    <string name="settings_sens_low">低</string>
+    <string name="settings_sens_normal">正常</string>
+    <string name="settings_sens_high">高</string>
     <string name="settings_rater_skip_rated">評分：略過已評分曲目</string>
     <string name="settings_rater_next">評分：評分後播放下一首</string>
     <string name="settings_min_stars">最低星級</string>

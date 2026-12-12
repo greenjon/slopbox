@@ -17,6 +17,15 @@
     <string name="settings_size_large">Didelis</string>
     <string name="settings_size_huge">Milžiniškas</string>
     <string name="settings_bottom_nav">Naršymas apačioje</string>
+    <string name="settings_click_wheel">Spaudžiamas ratukas</string>
+    <string name="settings_wheel_side">Ratuko pusė gulsčiai</string>
+    <string name="settings_side_right">Dešinėje</string>
+    <string name="settings_side_left">Kairėje</string>
+    <string name="settings_side_none">Nėra</string>
+    <string name="settings_wheel_sensitivity">Ratuko jautrumas</string>
+    <string name="settings_sens_low">Mažas</string>
+    <string name="settings_sens_normal">Normalus</string>
+    <string name="settings_sens_high">Didelis</string>
     <string name="settings_rater_skip_rated">Vertintojas: praleisti įvertintus takelius</string>
     <string name="settings_rater_next">Vertintojas: kitas takelis po įvertinimo</string>
     <string name="settings_min_stars">Mažiausias žvaigždučių skaičius</string>

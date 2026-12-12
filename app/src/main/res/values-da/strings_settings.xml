@@ -17,6 +17,15 @@
     <string name="settings_size_large">Stor</string>
     <string name="settings_size_huge">Enorm</string>
     <string name="settings_bottom_nav">Navigation nederst</string>
+    <string name="settings_click_wheel">Klikhjul</string>
+    <string name="settings_wheel_side">Hjulets side i liggende format</string>
+    <string name="settings_side_right">Højre</string>
+    <string name="settings_side_left">Venstre</string>
+    <string name="settings_side_none">Ingen</string>
+    <string name="settings_wheel_sensitivity">Hjulets følsomhed</string>
+    <string name="settings_sens_low">Lav</string>
+    <string name="settings_sens_normal">Normal</string>
+    <string name="settings_sens_high">Høj</string>
     <string name="settings_rater_skip_rated">Bedømmer: spring bedømte numre over</string>
     <string name="settings_rater_next">Bedømmer: næste nummer efter bedømmelse</string>
     <string name="settings_min_stars">Minimum stjerner</string>

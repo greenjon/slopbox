@@ -17,6 +17,15 @@
     <string name="settings_size_large">Μεγάλο</string>
     <string name="settings_size_huge">Τεράστιο</string>
     <string name="settings_bottom_nav">Πλοήγηση στο κάτω μέρος</string>
+    <string name="settings_click_wheel">Τροχός κλικ</string>
+    <string name="settings_wheel_side">Πλευρά τροχού σε οριζόντιο προσανατολισμό</string>
+    <string name="settings_side_right">Δεξιά</string>
+    <string name="settings_side_left">Αριστερά</string>
+    <string name="settings_side_none">Καμία</string>
+    <string name="settings_wheel_sensitivity">Ευαισθησία τροχού</string>
+    <string name="settings_sens_low">Χαμηλή</string>
+    <string name="settings_sens_normal">Κανονικό</string>
+    <string name="settings_sens_high">Υψηλή</string>
     <string name="settings_rater_skip_rated">Βαθμολόγηση: παράλειψη κομματιών με βαθμολογία</string>
     <string name="settings_rater_next">Βαθμολόγηση: επόμενο κομμάτι μετά τη βαθμολόγηση</string>
     <string name="settings_min_stars">Ελάχιστα αστέρια</string>

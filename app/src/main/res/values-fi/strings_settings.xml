@@ -17,6 +17,15 @@
     <string name="settings_size_large">Suuri</string>
     <string name="settings_size_huge">Valtava</string>
     <string name="settings_bottom_nav">Navigointi alhaalla</string>
+    <string name="settings_click_wheel">Klikkauspyörä</string>
+    <string name="settings_wheel_side">Pyörän puoli vaakatilassa</string>
+    <string name="settings_side_right">Oikea</string>
+    <string name="settings_side_left">Vasen</string>
+    <string name="settings_side_none">Ei mitään</string>
+    <string name="settings_wheel_sensitivity">Pyörän herkkyys</string>
+    <string name="settings_sens_low">Matala</string>
+    <string name="settings_sens_normal">Normaali</string>
+    <string name="settings_sens_high">Korkea</string>
     <string name="settings_rater_skip_rated">Arvostelu: ohita arvostellut kappaleet</string>
     <string name="settings_rater_next">Arvostelu: seuraava kappale arvostelun jälkeen</string>
     <string name="settings_min_stars">Tähtiä vähintään</string>

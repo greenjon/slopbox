@@ -17,6 +17,15 @@
     <string name="settings_size_large">Large</string>
     <string name="settings_size_huge">Huge</string>
     <string name="settings_bottom_nav">Navigation at Bottom</string>
+    <string name="settings_click_wheel">Click Wheel</string>
+    <string name="settings_wheel_side">Wheel Side in Landscape</string>
+    <string name="settings_side_right">Right</string>
+    <string name="settings_side_left">Left</string>
+    <string name="settings_side_none">None</string>
+    <string name="settings_wheel_sensitivity">Wheel Sensitivity</string>
+    <string name="settings_sens_low">Low</string>
+    <string name="settings_sens_normal">Normal</string>
+    <string name="settings_sens_high">High</string>
     <string name="settings_rater_skip_rated">Rater: Skip Rated Tracks</string>
     <string name="settings_rater_next">Rater: Next Track After Rating</string>
     <string name="settings_min_stars">Minimum Stars</string>

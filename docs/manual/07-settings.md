@@ -242,6 +242,11 @@ doesn't have:
   text.
 - **Navigation at Bottom**: moves each screen's title bar to the bottom of
   the screen.
+- **Click Wheel**: shows a scroll wheel below the screen for one-thumb use,
+  driven as Rockbox drives an iPod. Off by default. See [The click
+  wheel](03-interface.md#the-click-wheel).
+- **Wheel Side in Landscape**: Right, Left, or None (no wheel in landscape).
+- **Wheel Sensitivity**: how far to turn for each step: Low, Normal or High.
 - **Rater: Skip Rated Tracks**, **Rater: Next Track After Rating**: the
   [Rater layout](04-while-playing-screen.md#the-rater-layout)'s two
   settings, also in its context menu. On by default.

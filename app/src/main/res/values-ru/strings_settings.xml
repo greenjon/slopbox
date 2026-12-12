@@ -17,6 +17,15 @@
     <string name="settings_size_large">Большой</string>
     <string name="settings_size_huge">Огромный</string>
     <string name="settings_bottom_nav">Навигация внизу</string>
+    <string name="settings_click_wheel">Колесо прокрутки</string>
+    <string name="settings_wheel_side">Сторона колеса в альбомной ориентации</string>
+    <string name="settings_side_right">Справа</string>
+    <string name="settings_side_left">Слева</string>
+    <string name="settings_side_none">Нет</string>
+    <string name="settings_wheel_sensitivity">Чувствительность колеса</string>
+    <string name="settings_sens_low">Низкая</string>
+    <string name="settings_sens_normal">Нормальный</string>
+    <string name="settings_sens_high">Высокая</string>
     <string name="settings_rater_skip_rated">Оценка: пропускать оценённые треки</string>
     <string name="settings_rater_next">Оценка: следующий трек после оценки</string>
     <string name="settings_min_stars">Минимум звёзд</string>

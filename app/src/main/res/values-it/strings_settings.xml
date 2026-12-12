@@ -17,6 +17,15 @@
     <string name="settings_size_large">Grande</string>
     <string name="settings_size_huge">Enorme</string>
     <string name="settings_bottom_nav">Navigazione in Basso</string>
+    <string name="settings_click_wheel">Rotella cliccabile</string>
+    <string name="settings_wheel_side">Lato della rotella in orizzontale</string>
+    <string name="settings_side_right">Destra</string>
+    <string name="settings_side_left">Sinistra</string>
+    <string name="settings_side_none">Nessuno</string>
+    <string name="settings_wheel_sensitivity">Sensibilità della rotella</string>
+    <string name="settings_sens_low">Bassa</string>
+    <string name="settings_sens_normal">Normale</string>
+    <string name="settings_sens_high">Alta</string>
     <string name="settings_rater_skip_rated">Valutatore: Salta le Tracce Valutate</string>
     <string name="settings_rater_next">Valutatore: Traccia Successiva dopo la Valutazione</string>
     <string name="settings_min_stars">Stelle Minime</string>

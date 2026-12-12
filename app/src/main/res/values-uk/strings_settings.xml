@@ -17,6 +17,15 @@
     <string name="settings_size_large">Великий</string>
     <string name="settings_size_huge">Величезний</string>
     <string name="settings_bottom_nav">Навігація внизу</string>
+    <string name="settings_click_wheel">Колесо прокрутки</string>
+    <string name="settings_wheel_side">Бік колеса в альбомній орієнтації</string>
+    <string name="settings_side_right">Справа</string>
+    <string name="settings_side_left">Зліва</string>
+    <string name="settings_side_none">Немає</string>
+    <string name="settings_wheel_sensitivity">Чутливість колеса</string>
+    <string name="settings_sens_low">Низька</string>
+    <string name="settings_sens_normal">Нормальний</string>
+    <string name="settings_sens_high">Висока</string>
     <string name="settings_rater_skip_rated">Оцінювання: пропускати оцінені треки</string>
     <string name="settings_rater_next">Оцінювання: наступний трек після оцінки</string>
     <string name="settings_min_stars">Мінімум зірок</string>

@@ -468,7 +468,41 @@ Anything new goes here in the same change that introduces it.
   −/+ button, Quick Screen changes, edge volume steps and each new letter
   while dragging the scroll bar (Theme Settings › Folkbox › Haptic
   Feedback, on by default; Android's own touch vibration setting applies
-  too).
+  too). With the click wheel it also ticks for each step of the wheel and
+  each button press, in place of Rockbox's Keyclick, which Folkbox doesn't
+  play.
+- **Click wheel.** A Folkbox addition (Theme Settings › Folkbox › Click
+  Wheel, off by default): an on-screen scroll wheel driven as Rockbox
+  drives an iPod. The buttons follow Rockbox's iPod keymap
+  (`keymap-ipod.c`) and its action lookup, including the pre-button rules,
+  so a short press and a hold do different things. Presses repeat at
+  Rockbox's timing. Scrolling steps every 15° as the iPod's driver does,
+  and lists accelerate on fast turns with its curve. Wheel Sensitivity
+  changes the step: Low is 22.5° (the iPod nano's), High 10°. Wheel Side in
+  Landscape puts the wheel right, left or nowhere. Where it differs:
+  - The wheel can't be clicked, so a touch on a button counts as a press
+    once it has stayed still for a moment (0.12 s, 0.06 s for Select) or is
+    lifted. A touch that moves first turns the wheel. Holds therefore take
+    that much longer than on a player.
+  - Select+Play (the hotkey) isn't available: the wheel takes one touch at a
+    time.
+  - Every list uses the file browser's keymap, where Play opens the While
+    Playing Screen and holding it stops playback. Rockbox's setting value
+    lists use the standard keymap, where holding Play goes back. Stop
+    pauses and returns to the start of the track, as holding Folkbox's Play
+    button does.
+  - Lines outside a screen's scrolling list (a button above it, say) can't
+    be reached with the wheel; tap them.
+  - Menu from the main menu returns to the screens it came from, but a
+    settings submenu reopens at the top of Settings.
+  - No beep at the end of a list.
+  - The cursor (the line selector) is drawn only with the wheel on; with it
+    off, lines highlight as before. A list keeps its cursor while you're
+    in a screen below it, as Rockbox's do.
+  - The value screens, Quick Screen, Graphical EQ, Pitch, Colour Picker,
+    Bookmarks, Alarm Clock, Lrcplayer and Rater don't take the wheel yet.
+    Use touch there; Left (back) and Menu still work.
+  - The wheel is hidden while TalkBack is on.
 - **While Playing Screen layouts.** Folkbox doesn't read `.wps` skins.
   Theme Settings › While Playing Screen picks one of Folkbox's own layouts,
   saved in the `wps` setting under a skin name: Cabbie (`cabbiev2`, the

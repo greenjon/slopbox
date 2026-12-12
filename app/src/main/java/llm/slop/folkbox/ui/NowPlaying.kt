@@ -241,6 +241,54 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
         else -> null
     }
     var showTotal by remember { mutableStateOf(false) }
+
+    // Holding previous / next (or the wheel's Left / Right) seeks; the release goes there.
+    var seeking by remember { mutableStateOf<G?>(null) }
+    var ffStep by remember { mutableStateOf(1000L) }
+    fun seekHold(dir: Int) {
+        haptics.tick()
+        seeking = if (dir < 0) G.Prev else G.Next
+        val dur = s.durationMs
+        // Rockbox gui/wps.c ffwd_rew(): start at "FF/RW Min Step", grow by
+        // step >> (accel + 3) each repeat, capped at 3% of what's left.
+        val base = preview ?: s.positionMs
+        if (preview == null) {
+            ffStep = 1000L * store.int("scan min step")
+        } else {
+            val room = if (dir > 0) (if (dur > 0) dur - base else Long.MAX_VALUE / 4) else base
+            val maxStep = maxOf(room * 3 / 100, 500L)
+            if (ffStep > maxStep) ffStep = maxStep
+        }
+        preview = (base + dir * ffStep).coerceIn(0, if (dur > 0) dur else Long.MAX_VALUE)
+        ffStep += ffStep shr (store.int("seek acceleration") + 3)
+    }
+    fun seekRelease() {
+        seeking = null
+        preview?.let { controller?.seekTo(it) }
+        preview = null
+    }
+
+    // The click wheel, as Rockbox's While Playing Screen keymap (button_context_wps).
+    WheelContext(RbContext.WPS) { act, _ ->
+        when (act) {
+            Act.WPS_PLAY -> controller?.let { if (it.isPlaying || it.playWhenReady) it.pause() else it.play() }
+            Act.WPS_SKIPPREV -> controller?.seekToPrevious()
+            Act.WPS_SKIPNEXT -> controller?.seekToNext()
+            Act.WPS_SEEKBACK -> seekHold(-1)
+            Act.WPS_SEEKFWD -> seekHold(1)
+            Act.WPS_STOPSEEK -> seekRelease()
+            Act.WPS_VOLUP, Act.WPS_VOLDOWN -> {
+                ctx.getSystemService(AudioManager::class.java).adjustStreamVolume(AudioManager.STREAM_MUSIC,
+                    if (act == Act.WPS_VOLUP) AudioManager.ADJUST_RAISE else AudioManager.ADJUST_LOWER, 0)
+                volumeAt = System.currentTimeMillis()
+                now = volumeAt
+            }
+            Act.WPS_BROWSE -> openFiles(ctx, nav)
+            Act.WPS_CONTEXT -> nav.push(Screen.ContextMenu)
+            else -> return@WheelContext false
+        }
+        true
+    }
     val landscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation ==
         android.content.res.Configuration.ORIENTATION_LANDSCAPE
 
@@ -408,9 +456,6 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
         if (layout == WpsLayout.RATER) RaterKeys(controller, s.item?.mediaId)
 
         // Bottom row.
-        var seeking by remember { mutableStateOf<G?>(null) }
-        var ffStep by remember { mutableStateOf(1000L) }
-        val settings = remember { llm.slop.folkbox.SettingsStore.get(ctx) }
         val big = layout == WpsLayout.LARGE
         val glyph = if (big) 52.dp else 36.dp
         Row(Modifier.fillMaxWidth().height(if (big) 92.dp else 64.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -418,27 +463,8 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
                 SeekButton(
                     g, if (dir < 0) say.prevTrack else say.nextTrack, Modifier.weight(1f), glyph,
                     onTap = { if (dir < 0) controller?.seekToPrevious() else controller?.seekToNext() },
-                    onHold = { _ ->
-                        haptics.tick()
-                        seeking = g
-                        // Rockbox gui/wps.c ffwd_rew(): start at "FF/RW Min Step", grow by
-                        // step >> (accel + 3) each repeat, capped at 3% of what's left.
-                        val base = preview ?: s.positionMs
-                        if (preview == null) {
-                            ffStep = 1000L * settings.int("scan min step")
-                        } else {
-                            val room = if (dir > 0) (if (dur > 0) dur - base else Long.MAX_VALUE / 4) else base
-                            val maxStep = maxOf(room * 3 / 100, 500L)
-                            if (ffStep > maxStep) ffStep = maxStep
-                        }
-                        preview = (base + dir * ffStep).coerceIn(0, if (dur > 0) dur else Long.MAX_VALUE)
-                        ffStep += ffStep shr (settings.int("seek acceleration") + 3)
-                    },
-                    onRelease = {
-                        seeking = null
-                        preview?.let { controller?.seekTo(it) }
-                        preview = null
-                    },
+                    onHold = { _ -> seekHold(dir) },
+                    onRelease = { seekRelease() },
                 )
             }
             Spacer(Modifier.weight(0.5f))
@@ -721,7 +747,7 @@ private fun SeekButton(g: G, label: String, modifier: Modifier, glyph: Dp, onTap
 }
 
 /** Rockbox "Follow Playlist" (browse_current): the file browser opens at the playing track. */
-private fun openFiles(ctx: Context, nav: Nav) {
+internal fun openFiles(ctx: Context, nav: Nav) {
     val id = llm.slop.folkbox.SlopPlayer.current?.currentMediaItem?.mediaId
     if (llm.slop.folkbox.SettingsStore.get(ctx).int("follow playlist") != 0 && id != null) {
         FollowPlaylist.pending = id
@@ -730,7 +756,7 @@ private fun openFiles(ctx: Context, nav: Nav) {
 }
 
 /** Rockbox "Use Shortcuts Menu Instead of Quick Screen". */
-private fun openQuick(ctx: Context, nav: Nav) =
+internal fun openQuick(ctx: Context, nav: Nav) =
     nav.push(if (llm.slop.folkbox.SettingsStore.get(ctx).int("shortcuts instead of quickscreen") != 0)
         Screen.Shortcuts else Screen.QuickScreen)
 

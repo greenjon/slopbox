@@ -17,6 +17,15 @@
     <string name="settings_size_large">Lớn</string>
     <string name="settings_size_huge">Rất lớn</string>
     <string name="settings_bottom_nav">Điều hướng ở dưới</string>
+    <string name="settings_click_wheel">Bánh xe bấm</string>
+    <string name="settings_wheel_side">Phía đặt bánh xe khi xoay ngang</string>
+    <string name="settings_side_right">Phải</string>
+    <string name="settings_side_left">Trái</string>
+    <string name="settings_side_none">Không có</string>
+    <string name="settings_wheel_sensitivity">Độ nhạy bánh xe</string>
+    <string name="settings_sens_low">Thấp</string>
+    <string name="settings_sens_normal">Bình thường</string>
+    <string name="settings_sens_high">Cao</string>
     <string name="settings_rater_skip_rated">Chấm điểm: Bỏ qua bài đã chấm</string>
     <string name="settings_rater_next">Chấm điểm: Bài kế tiếp sau khi chấm</string>
     <string name="settings_min_stars">Số sao tối thiểu</string>

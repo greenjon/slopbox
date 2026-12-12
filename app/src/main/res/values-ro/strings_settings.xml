@@ -17,6 +17,15 @@
     <string name="settings_size_large">Mare</string>
     <string name="settings_size_huge">Uriașă</string>
     <string name="settings_bottom_nav">Navigare jos</string>
+    <string name="settings_click_wheel">Rotiță cu clic</string>
+    <string name="settings_wheel_side">Partea rotiței în modul peisaj</string>
+    <string name="settings_side_right">Dreapta</string>
+    <string name="settings_side_left">Stânga</string>
+    <string name="settings_side_none">Niciuna</string>
+    <string name="settings_wheel_sensitivity">Sensibilitatea rotiței</string>
+    <string name="settings_sens_low">Scăzută</string>
+    <string name="settings_sens_normal">Normală</string>
+    <string name="settings_sens_high">Ridicată</string>
     <string name="settings_rater_skip_rated">Evaluator: sari peste piesele evaluate</string>
     <string name="settings_rater_next">Evaluator: pista următoare după evaluare</string>
     <string name="settings_min_stars">Stele minime</string>

@@ -17,6 +17,15 @@
     <string name="settings_size_large">크게</string>
     <string name="settings_size_huge">아주 크게</string>
     <string name="settings_bottom_nav">내비게이션을 아래에 표시</string>
+    <string name="settings_click_wheel">클릭 휠</string>
+    <string name="settings_wheel_side">가로 모드에서 휠 위치</string>
+    <string name="settings_side_right">오른쪽</string>
+    <string name="settings_side_left">왼쪽</string>
+    <string name="settings_side_none">없음</string>
+    <string name="settings_wheel_sensitivity">휠 감도</string>
+    <string name="settings_sens_low">낮음</string>
+    <string name="settings_sens_normal">보통</string>
+    <string name="settings_sens_high">높음</string>
     <string name="settings_rater_skip_rated">평가: 평가한 트랙 건너뛰기</string>
     <string name="settings_rater_next">평가: 평가 후 다음 트랙</string>
     <string name="settings_min_stars">최소 별점</string>

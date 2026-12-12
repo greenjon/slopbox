@@ -17,6 +17,15 @@
     <string name="settings_size_large">Büyük</string>
     <string name="settings_size_huge">Çok büyük</string>
     <string name="settings_bottom_nav">Gezinme Altta</string>
+    <string name="settings_click_wheel">Tıklama Tekerleği</string>
+    <string name="settings_wheel_side">Yatay Modda Tekerlek Tarafı</string>
+    <string name="settings_side_right">Sağ</string>
+    <string name="settings_side_left">Sol</string>
+    <string name="settings_side_none">Yok</string>
+    <string name="settings_wheel_sensitivity">Tekerlek Hassasiyeti</string>
+    <string name="settings_sens_low">Düşük</string>
+    <string name="settings_sens_normal">Normal</string>
+    <string name="settings_sens_high">Yüksek</string>
     <string name="settings_rater_skip_rated">Puanlayıcı: Puanlanmış Parçaları Atla</string>
     <string name="settings_rater_next">Puanlayıcı: Puanlamadan Sonra Sonraki Parça</string>
     <string name="settings_min_stars">En Az Yıldız</string>

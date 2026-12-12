@@ -565,6 +565,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.SWIPE_TRACKS, FolkboxSettings.SWIPE_PLAYLIST, FolkboxSettings.DOUBLE_TAP,
             FolkboxSettings.LONG_PRESS, FolkboxSettings.EDGE_VOLUME, FolkboxSettings.HAPTICS,
             FolkboxSettings.ART_ACCENT, "wps", FolkboxSettings.FLAT, FolkboxSettings.TEXT_SIZE, FolkboxSettings.BOTTOM_NAV,
+            FolkboxSettings.WHEEL, FolkboxSettings.WHEEL_SIDE, FolkboxSettings.WHEEL_SENSITIVITY, "list wraparound",
             FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT,
             FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED, FolkboxSettings.HEADSET_MULTI_PRESS,
         )
@@ -620,6 +621,9 @@ object FolkboxSettings {
     const val FLAT = "folkbox flat style"
     const val TEXT_SIZE = "folkbox text size"
     const val BOTTOM_NAV = "folkbox navigation at bottom"
+    const val WHEEL = "folkbox click wheel"
+    const val WHEEL_SIDE = "folkbox wheel side"
+    const val WHEEL_SENSITIVITY = "folkbox wheel sensitivity"
     const val RATER_SKIP_RATED = "folkbox rater skip rated"
     const val RATER_NEXT = "folkbox rater next after rating"
     const val MIN_STARS = "folkbox minimum stars"
@@ -638,6 +642,12 @@ object FolkboxSettings {
         Choice(TEXT_SIZE, R.string.settings_text_size,
             listOf(R.string.settings_size_small, R.string.settings_size_normal, R.string.settings_size_large, R.string.settings_size_huge), listOf("small", "normal", "large", "huge"), 1),
         Bool(BOTTOM_NAV, R.string.settings_bottom_nav, false),
+        // The click wheel (ui/ClickWheel.kt); sensitivity indexes WheelMotion.STEP_DEGREES.
+        Bool(WHEEL, R.string.settings_click_wheel, false),
+        Choice(WHEEL_SIDE, R.string.settings_wheel_side,
+            listOf(R.string.settings_side_right, R.string.settings_side_left, R.string.settings_side_none), listOf("right", "left", "none"), 0),
+        Choice(WHEEL_SENSITIVITY, R.string.settings_wheel_sensitivity,
+            listOf(R.string.settings_sens_low, R.string.settings_sens_normal, R.string.settings_sens_high), listOf("low", "normal", "high"), 1),
         // The Rater While Playing Screen's two settings (also in its context menu).
         Bool(RATER_SKIP_RATED, R.string.settings_rater_skip_rated, true),
         Bool(RATER_NEXT, R.string.settings_rater_next, true),

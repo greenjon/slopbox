@@ -17,6 +17,15 @@
     <string name="settings_size_large">Велико</string>
     <string name="settings_size_huge">Огромно</string>
     <string name="settings_bottom_nav">Навигација при дну</string>
+    <string name="settings_click_wheel">Точкић за клик</string>
+    <string name="settings_wheel_side">Страна точкића у положеном режиму</string>
+    <string name="settings_side_right">Десно</string>
+    <string name="settings_side_left">Лево</string>
+    <string name="settings_side_none">Ниједна</string>
+    <string name="settings_wheel_sensitivity">Осетљивост точкића</string>
+    <string name="settings_sens_low">Ниска</string>
+    <string name="settings_sens_normal">Нормално</string>
+    <string name="settings_sens_high">Висока</string>
     <string name="settings_rater_skip_rated">Оцењивање: прескочи оцењене нумере</string>
     <string name="settings_rater_next">Оцењивање: наредна нумера након оцењивања</string>
     <string name="settings_min_stars">Минимум звездица</string>

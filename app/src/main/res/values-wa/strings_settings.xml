@@ -17,6 +17,15 @@
     <string name="settings_size_large">Grand</string>
     <string name="settings_size_huge">Foirt grand</string>
     <string name="settings_bottom_nav">Navigåcion å fond</string>
+    <string name="settings_click_wheel">Rowe a clitchî</string>
+    <string name="settings_wheel_side">Costé del rowe e houte</string>
+    <string name="settings_side_right">Droete</string>
+    <string name="settings_side_left">Hintche</string>
+    <string name="settings_side_none">Nole</string>
+    <string name="settings_wheel_sensitivity">Sensibilité del rowe</string>
+    <string name="settings_sens_low">Basse</string>
+    <string name="settings_sens_normal">Normål</string>
+    <string name="settings_sens_high">Hôte</string>
     <string name="settings_rater_skip_rated">Notaedje: passer les bokets notés</string>
     <string name="settings_rater_next">Notaedje: boket shuvant après l\' note</string>
     <string name="settings_min_stars">Minimom d\' sitoeles</string>

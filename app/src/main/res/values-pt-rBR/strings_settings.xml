@@ -17,6 +17,15 @@
     <string name="settings_size_large">Grande</string>
     <string name="settings_size_huge">Enorme</string>
     <string name="settings_bottom_nav">Navegação em Baixo</string>
+    <string name="settings_click_wheel">Roda de clique</string>
+    <string name="settings_wheel_side">Lado da roda na horizontal</string>
+    <string name="settings_side_right">Direita</string>
+    <string name="settings_side_left">Esquerda</string>
+    <string name="settings_side_none">Nenhum</string>
+    <string name="settings_wheel_sensitivity">Sensibilidade da roda</string>
+    <string name="settings_sens_low">Baixa</string>
+    <string name="settings_sens_normal">Normal</string>
+    <string name="settings_sens_high">Alta</string>
     <string name="settings_rater_skip_rated">Classificador: Pular Faixas Classificadas</string>
     <string name="settings_rater_next">Classificador: Próxima Faixa Após Classificar</string>
     <string name="settings_min_stars">Mínimo de Estrelas</string>

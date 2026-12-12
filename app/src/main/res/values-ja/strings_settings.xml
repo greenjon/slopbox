@@ -17,6 +17,15 @@
     <string name="settings_size_large">大</string>
     <string name="settings_size_huge">特大</string>
     <string name="settings_bottom_nav">ナビゲーションを下部に表示</string>
+    <string name="settings_click_wheel">クリックホイール</string>
+    <string name="settings_wheel_side">横向き時のホイールの位置</string>
+    <string name="settings_side_right">右</string>
+    <string name="settings_side_left">左</string>
+    <string name="settings_side_none">なし</string>
+    <string name="settings_wheel_sensitivity">ホイールの感度</string>
+    <string name="settings_sens_low">低</string>
+    <string name="settings_sens_normal">通常</string>
+    <string name="settings_sens_high">高</string>
     <string name="settings_rater_skip_rated">レーター: 評価済みトラックをスキップ</string>
     <string name="settings_rater_next">レーター: 評価後に次のトラックへ</string>
     <string name="settings_min_stars">最小の星数</string>

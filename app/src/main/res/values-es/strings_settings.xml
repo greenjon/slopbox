@@ -17,6 +17,15 @@
     <string name="settings_size_large">Grande</string>
     <string name="settings_size_huge">Enorme</string>
     <string name="settings_bottom_nav">Navegación abajo</string>
+    <string name="settings_click_wheel">Rueda de clic</string>
+    <string name="settings_wheel_side">Lado de la rueda en horizontal</string>
+    <string name="settings_side_right">Derecha</string>
+    <string name="settings_side_left">Izquierda</string>
+    <string name="settings_side_none">Ninguno</string>
+    <string name="settings_wheel_sensitivity">Sensibilidad de la rueda</string>
+    <string name="settings_sens_low">Baja</string>
+    <string name="settings_sens_normal">Normal</string>
+    <string name="settings_sens_high">Alta</string>
     <string name="settings_rater_skip_rated">Valorador: omitir pistas valoradas</string>
     <string name="settings_rater_next">Valorador: pista siguiente tras valorar</string>
     <string name="settings_min_stars">Estrellas mínimas</string>

@@ -45,6 +45,23 @@ class Nav {
         stack.add(Screen.Browser)
     }
 
+    /** Screens left by [toRoot], for [toPrevious]. */
+    private var beforeRoot: List<Screen> = emptyList()
+
+    /** Rockbox GO_TO_ROOT: the main menu, remembering where we were. */
+    fun toRoot() {
+        if (stack.size <= 1) return
+        beforeRoot = stack.drop(1)
+        while (stack.size > 1) stack.removeAt(stack.lastIndex)
+    }
+
+    /** Rockbox GO_TO_PREVIOUS from the main menu: back to where [toRoot] left. */
+    fun toPrevious() {
+        if (stack.size != 1 || beforeRoot.isEmpty()) return
+        stack.addAll(beforeRoot)
+        beforeRoot = emptyList()
+    }
+
     fun toNowPlaying() {
         if (Screen.NowPlaying in stack) {
             while (top != Screen.NowPlaying) stack.removeAt(stack.lastIndex)
@@ -122,12 +139,24 @@ fun SlopApp(
         store.addListener(l)
         onDispose { store.removeListener(l) }
     }
+    // The click wheel (Theme Settings › Folkbox › Click Wheel).
+    val wheel = androidx.compose.runtime.remember { WheelHost() }
+    TrackWheelSetting(wheel)
+    wheel.ctx = ctx
+    wheel.nav = nav
+    wheel.controller = controller
+    wheel.scope = androidx.compose.runtime.rememberCoroutineScope()
+    wheel.back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     Backdrop {
+      androidx.compose.runtime.CompositionLocalProvider(LocalWheelHost provides wheel) {
+      Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+      WheelFrame(wheel) {
         // Rockbox's Status Bar setting places the mini-player: Off, Top or Bottom.
         val bar = statusBarPlace()
-        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+        Column(Modifier.fillMaxSize()) {
           if (bar == 1) MiniPlayer(controller, nav, atTop = true)
           Box(Modifier.weight(1f).fillMaxWidth()) {
+           ProvideWheel(wheel, nav.stack.size, nav.top) {
             when (nav.top) {
                 Screen.MainMenu -> MainMenu(controller, nav)
                 Screen.Browser -> BrowserScreen(controller, nav, browser, pickRoot)
@@ -156,9 +185,13 @@ fun SlopApp(
                 Screen.PluginAlarm -> AlarmClockScreen(controller, nav)
                 Screen.System -> SystemMenu(nav)
             }
+           }
           }
           BottomNav.bar?.let { if (Cabbie.palette.bottomNav) it() }
           if (bar == 2) MiniPlayer(controller, nav, atTop = false)
         }
+      }
+      }
+      }
     }
 }

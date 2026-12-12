@@ -17,6 +17,15 @@
     <string name="settings_size_large">Granda</string>
     <string name="settings_size_huge">Grandega</string>
     <string name="settings_bottom_nav">Navigado malsupre</string>
+    <string name="settings_click_wheel">Klakrado</string>
+    <string name="settings_wheel_side">Flanko de la rado horizontale</string>
+    <string name="settings_side_right">Dekstre</string>
+    <string name="settings_side_left">Maldekstre</string>
+    <string name="settings_side_none">Neniu</string>
+    <string name="settings_wheel_sensitivity">Sentemo de la rado</string>
+    <string name="settings_sens_low">Malalta</string>
+    <string name="settings_sens_normal">Normala</string>
+    <string name="settings_sens_high">Alta</string>
     <string name="settings_rater_skip_rated">Taksilo: preterpasi taksitajn kantojn</string>
     <string name="settings_rater_next">Taksilo: sekva kanto post taksado</string>
     <string name="settings_min_stars">Minimuma nombro de steloj</string>

@@ -17,6 +17,15 @@
     <string name="settings_size_large">Velika</string>
     <string name="settings_size_huge">Ogromna</string>
     <string name="settings_bottom_nav">Navigacija pri dnu</string>
+    <string name="settings_click_wheel">Kotačić za klik</string>
+    <string name="settings_wheel_side">Strana kotačića u vodoravnom položaju</string>
+    <string name="settings_side_right">Desno</string>
+    <string name="settings_side_left">Lijevo</string>
+    <string name="settings_side_none">Nijedna</string>
+    <string name="settings_wheel_sensitivity">Osjetljivost kotačića</string>
+    <string name="settings_sens_low">Niska</string>
+    <string name="settings_sens_normal">Normalna</string>
+    <string name="settings_sens_high">Visoka</string>
     <string name="settings_rater_skip_rated">Ocjenjivač: preskoči ocijenjene pjesme</string>
     <string name="settings_rater_next">Ocjenjivač: sljedeća pjesma nakon ocjenjivanja</string>
     <string name="settings_min_stars">Najmanje zvjezdica</string>

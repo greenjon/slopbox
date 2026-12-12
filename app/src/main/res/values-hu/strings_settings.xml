@@ -17,6 +17,15 @@
     <string name="settings_size_large">Nagy</string>
     <string name="settings_size_huge">Hatalmas</string>
     <string name="settings_bottom_nav">Navigáció alul</string>
+    <string name="settings_click_wheel">Kattintókerék</string>
+    <string name="settings_wheel_side">A kerék oldala fekvő módban</string>
+    <string name="settings_side_right">Jobbra</string>
+    <string name="settings_side_left">Balra</string>
+    <string name="settings_side_none">Nincs</string>
+    <string name="settings_wheel_sensitivity">Kerékérzékenység</string>
+    <string name="settings_sens_low">Alacsony</string>
+    <string name="settings_sens_normal">Normál</string>
+    <string name="settings_sens_high">Magas</string>
     <string name="settings_rater_skip_rated">Értékelő: értékelt számok kihagyása</string>
     <string name="settings_rater_next">Értékelő: következő szám értékelés után</string>
     <string name="settings_min_stars">Minimum csillag</string>

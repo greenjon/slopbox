@@ -17,6 +17,15 @@
     <string name="settings_size_large">Groß</string>
     <string name="settings_size_huge">Riesig</string>
     <string name="settings_bottom_nav">Navigation unten</string>
+    <string name="settings_click_wheel">Klickrad</string>
+    <string name="settings_wheel_side">Radseite im Querformat</string>
+    <string name="settings_side_right">Rechts</string>
+    <string name="settings_side_left">Links</string>
+    <string name="settings_side_none">Keine</string>
+    <string name="settings_wheel_sensitivity">Radempfindlichkeit</string>
+    <string name="settings_sens_low">Niedrig</string>
+    <string name="settings_sens_normal">Normal</string>
+    <string name="settings_sens_high">Hoch</string>
     <string name="settings_rater_skip_rated">Bewerter: Bewertete Titel überspringen</string>
     <string name="settings_rater_next">Bewerter: Nächster Titel nach Bewertung</string>
     <string name="settings_min_stars">Mindeststerne</string>

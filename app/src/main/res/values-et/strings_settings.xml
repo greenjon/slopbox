@@ -17,6 +17,15 @@
     <string name="settings_size_large">Suur</string>
     <string name="settings_size_huge">Väga suur</string>
     <string name="settings_bottom_nav">Navigeerimine all</string>
+    <string name="settings_click_wheel">Klikiratas</string>
+    <string name="settings_wheel_side">Ratta pool rõhtpaigutuses</string>
+    <string name="settings_side_right">Parem</string>
+    <string name="settings_side_left">Vasak</string>
+    <string name="settings_side_none">Puudub</string>
+    <string name="settings_wheel_sensitivity">Ratta tundlikkus</string>
+    <string name="settings_sens_low">Madal</string>
+    <string name="settings_sens_normal">Tavaline</string>
+    <string name="settings_sens_high">Kõrge</string>
     <string name="settings_rater_skip_rated">Hindaja: jäta hinnatud lood vahele</string>
     <string name="settings_rater_next">Hindaja: järgmine lugu pärast hindamist</string>
     <string name="settings_min_stars">Tähti vähemalt</string>

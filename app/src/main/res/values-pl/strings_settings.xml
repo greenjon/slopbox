@@ -17,6 +17,15 @@
     <string name="settings_size_large">Duży</string>
     <string name="settings_size_huge">Ogromny</string>
     <string name="settings_bottom_nav">Nawigacja na dole</string>
+    <string name="settings_click_wheel">Kółko klikające</string>
+    <string name="settings_wheel_side">Strona kółka w poziomie</string>
+    <string name="settings_side_right">Do prawej</string>
+    <string name="settings_side_left">Do lewej</string>
+    <string name="settings_side_none">Brak</string>
+    <string name="settings_wheel_sensitivity">Czułość kółka</string>
+    <string name="settings_sens_low">Niska</string>
+    <string name="settings_sens_normal">Normalny</string>
+    <string name="settings_sens_high">Wysoka</string>
     <string name="settings_rater_skip_rated">Ocenianie: pomijaj ocenione utwory</string>
     <string name="settings_rater_next">Ocenianie: następny utwór po ocenie</string>
     <string name="settings_min_stars">Minimum gwiazdek</string>

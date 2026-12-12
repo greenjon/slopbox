@@ -17,6 +17,15 @@
     <string name="settings_size_large">बड़ा</string>
     <string name="settings_size_huge">बहुत बड़ा</string>
     <string name="settings_bottom_nav">नेविगेशन नीचे</string>
+    <string name="settings_click_wheel">क्लिक व्हील</string>
+    <string name="settings_wheel_side">लैंडस्केप में व्हील की तरफ़</string>
+    <string name="settings_side_right">दाएँ</string>
+    <string name="settings_side_left">बाएँ</string>
+    <string name="settings_side_none">कोई नहीं</string>
+    <string name="settings_wheel_sensitivity">व्हील संवेदनशीलता</string>
+    <string name="settings_sens_low">कम</string>
+    <string name="settings_sens_normal">सामान्य</string>
+    <string name="settings_sens_high">ज़्यादा</string>
     <string name="settings_rater_skip_rated">रेटर: रेटिंग वाले ट्रैक छोड़ें</string>
     <string name="settings_rater_next">रेटर: रेटिंग के बाद अगला ट्रैक</string>
     <string name="settings_min_stars">न्यूनतम स्टार</string>

@@ -17,6 +17,15 @@
     <string name="settings_size_large">Голям</string>
     <string name="settings_size_huge">Огромен</string>
     <string name="settings_bottom_nav">Навигация отдолу</string>
+    <string name="settings_click_wheel">Колело с щракане</string>
+    <string name="settings_wheel_side">Страна на колелото в хоризонтален режим</string>
+    <string name="settings_side_right">Дясно</string>
+    <string name="settings_side_left">Ляво</string>
+    <string name="settings_side_none">Без</string>
+    <string name="settings_wheel_sensitivity">Чувствителност на колелото</string>
+    <string name="settings_sens_low">Ниска</string>
+    <string name="settings_sens_normal">Нормален</string>
+    <string name="settings_sens_high">Висока</string>
     <string name="settings_rater_skip_rated">Оценяване: пропускане на оценените записи</string>
     <string name="settings_rater_next">Оценяване: следващ запис след оценяване</string>
     <string name="settings_min_stars">Минимум звезди</string>

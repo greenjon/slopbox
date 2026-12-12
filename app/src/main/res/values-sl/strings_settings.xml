@@ -17,6 +17,15 @@
     <string name="settings_size_large">Velika</string>
     <string name="settings_size_huge">Ogromna</string>
     <string name="settings_bottom_nav">Navigacija spodaj</string>
+    <string name="settings_click_wheel">Klikalno kolesce</string>
+    <string name="settings_wheel_side">Stran kolesca v ležečem načinu</string>
+    <string name="settings_side_right">Desno</string>
+    <string name="settings_side_left">Levo</string>
+    <string name="settings_side_none">Brez</string>
+    <string name="settings_wheel_sensitivity">Občutljivost kolesca</string>
+    <string name="settings_sens_low">Nizka</string>
+    <string name="settings_sens_normal">Običajna</string>
+    <string name="settings_sens_high">Visoka</string>
     <string name="settings_rater_skip_rated">Ocenjevalnik: preskoči ocenjene skladbe</string>
     <string name="settings_rater_next">Ocenjevalnik: naslednja skladba po ocenjevanju</string>
     <string name="settings_min_stars">Najmanj zvezdic</string>

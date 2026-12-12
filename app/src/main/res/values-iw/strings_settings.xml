@@ -17,6 +17,15 @@
     <string name="settings_size_large">גדול</string>
     <string name="settings_size_huge">ענק</string>
     <string name="settings_bottom_nav">ניווט בתחתית</string>
+    <string name="settings_click_wheel">גלגל לחיצה</string>
+    <string name="settings_wheel_side">צד הגלגל במצב לרוחב</string>
+    <string name="settings_side_right">ימין</string>
+    <string name="settings_side_left">שמאל</string>
+    <string name="settings_side_none">ללא</string>
+    <string name="settings_wheel_sensitivity">רגישות הגלגל</string>
+    <string name="settings_sens_low">נמוכה</string>
+    <string name="settings_sens_normal">רגיל</string>
+    <string name="settings_sens_high">גבוהה</string>
     <string name="settings_rater_skip_rated">מדרג: דילוג על שירים מדורגים</string>
     <string name="settings_rater_next">מדרג: השיר הבא אחרי דירוג</string>
     <string name="settings_min_stars">מינימום כוכבים</string>

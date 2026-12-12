@@ -1,6 +1,6 @@
 # Folkbox click wheel
 
-Status: planned 2026-12-11, not started. Rockbox themes follow in `docs/skin-plan.md`; the steps marked
+Status: phase 1 built 2026-12-11 (wheel, keymap, list cursor, Now Playing, layout, settings, docs); phase 2 not started. Rockbox themes follow in `docs/skin-plan.md`; the steps marked
 "(themes)" below leave room for them.
 
 ## Goal

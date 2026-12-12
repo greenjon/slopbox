@@ -17,6 +17,15 @@
     <string name="settings_size_large">Liels</string>
     <string name="settings_size_huge">Milzīgs</string>
     <string name="settings_bottom_nav">Navigācija apakšā</string>
+    <string name="settings_click_wheel">Klikšķa ritenis</string>
+    <string name="settings_wheel_side">Riteņa puse ainavas režīmā</string>
+    <string name="settings_side_right">Pa labi</string>
+    <string name="settings_side_left">Pa kreisi</string>
+    <string name="settings_side_none">Nav</string>
+    <string name="settings_wheel_sensitivity">Riteņa jutība</string>
+    <string name="settings_sens_low">Zema</string>
+    <string name="settings_sens_normal">Normāls</string>
+    <string name="settings_sens_high">Augsta</string>
     <string name="settings_rater_skip_rated">Vērtētājs: izlaist novērtētās dziesmas</string>
     <string name="settings_rater_next">Vērtētājs: nākamā dziesma pēc vērtēšanas</string>
     <string name="settings_min_stars">Minimālais zvaigžņu skaits</string>

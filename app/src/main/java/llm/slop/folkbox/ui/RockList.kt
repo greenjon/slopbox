@@ -117,7 +117,16 @@ fun RockList(
             }
         }),
     ) {
-        LazyColumn(Modifier.fillMaxSize(), state = state, content = content)
+        // The click wheel's cursor for this list; it takes the wheel from the screen's.
+        val parent = LocalListCursor.current
+        val cursor = remember(state) { ListCursor(state) }
+        DisposableEffect(parent, cursor) {
+            parent?.child = cursor
+            onDispose { if (parent?.child === cursor) parent.child = null }
+        }
+        androidx.compose.runtime.CompositionLocalProvider(LocalListCursor provides cursor) {
+            LazyColumn(Modifier.fillMaxSize(), state = state) { IndexingScope(this).content() }
+        }
         if (side != 0) {
             val thumb = Cabbie.gold
             val track = Cabbie.Separator.copy(alpha = 0.25f)
